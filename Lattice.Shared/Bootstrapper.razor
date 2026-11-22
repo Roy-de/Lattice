@@ -6,16 +6,26 @@
 @using Microsoft.Extensions.Logging
 
 @inject ColorInitializer ColorInitializer
+@inject ColorRegistry ColorRegistry
+@inject ColorToneGenerator ColorToneGenerator
+@inject PrimitiveColorCssGenerator PrimitiveColorCssGenerator
+@inject PrimitiveColorCssRegistry PrimitiveColorCssRegistry
+
 @inject FontInitializer FontInitializer
-@inject TokenInitializer TokenInitializer
 @inject TypographyCssRegistry TypographyCssRegistry
-@inject TokenCssGenerator TokenCssGenerator
 @inject FontRegistry FontRegistry
+
+@inject TokenInitializer TokenInitializer
+@inject TokenCssGenerator TokenCssGenerator
+@inject TokenCssRegistry TokenCssRegistry
+
 @inject ILogger<Bootstrapper> Logger
 
 @if (_initialized)
 {
-    @ChildContent
+    <div class="lattice-root" data-theme="@ActiveColorTheme">
+        @ChildContent
+    </div>
 }
 else
 {
@@ -26,24 +36,40 @@ else
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    // Track the two initialization stages independently.
-    private bool _resourcesInitialized;
-    private bool _fontsActivated;
-    private bool _semanticTokensActivated;
-    private bool _initialized;
+    [Parameter]
+    public string ActiveColorTheme { get; set; } = "light";
 
-    // Initially use Ledger. This should eventually come from
-    // your typography theme selection service.
     [Parameter]
     public string ActiveTypographyTheme { get; set; } = "Lattice";
+
+    [Parameter]
+    public string SemanticDocumentId { get; set; } = "lattice.semantic-tokens";
+
+    private bool _resourcesInitialized;
+
+    private bool _primitiveColorsActivated;
+    private bool _fontsActivated;
+    private bool _semanticTokensActivated;
+
+    private bool _initialized;
+
+    // =========================================================
+    // STAGE 1: RESOURCE INITIALIZATION
+    // =========================================================
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
+            Logger.LogInformation(
+                "Starting Lattice resource initialization");
+
             await ColorInitializer.InitializeAsync();
+
             await FontInitializer.InitializeAsync();
+
             await TokenInitializer.InitializeAsync();
+
             _resourcesInitialized = true;
 
             Logger.LogInformation(
@@ -59,51 +85,125 @@ else
         }
     }
 
+    // =========================================================
+    // STAGE 2: BROWSER RESOURCE ACTIVATION
+    // =========================================================
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || !_resourcesInitialized || _fontsActivated || _semanticTokensActivated)
+        if (!firstRender || !_resourcesInitialized || _initialized)
             return;
 
         try
         {
-            // Stage 2: Activate browser-dependent resources.
-            if (!FontInitializer.Themes.TryGetValue(ActiveTypographyTheme, out var theme))
+            Logger.LogInformation(
+                "Starting Lattice browser resource activation");
+
+            // 1. Primitive colors
+            await ActivatePrimitiveColorsAsync();
+
+            // 2. Typography
+            await ActivateTypographyAsync();
+
+            // 3. Semantic tokens
+            await ActivateSemanticTokensAsync();
+
+            _initialized =
+                _primitiveColorsActivated &&
+                _fontsActivated &&
+                _semanticTokensActivated;
+
+            if (!_initialized)
             {
-                throw new InvalidOperationException($"Typography theme '{ActiveTypographyTheme}' was not found.");
+                throw new InvalidOperationException(
+                    "Lattice browser resources were not fully activated.");
             }
 
-            foreach (var (family, definition) in theme.Fonts)
-            {
-                await RegisterVariantAsync(
-                    family,
-                    definition.Normal,
-                    "normal");
-
-                await RegisterVariantAsync(
-                    family,
-                    definition.Italic,
-                    "italic");
-            }
-
-            // Generate CSS and inject it directly into the WebView.
-            await TypographyCssRegistry.ApplyAsync(theme);
-            
-            _fontsActivated = true;
-            _initialized = true;
-
-            Logger.LogInformation("Lattice initialized using typography theme '{Theme}'", ActiveTypographyTheme);
+            Logger.LogInformation(
+                "Lattice browser resource activation completed");
 
             await InvokeAsync(StateHasChanged);
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Failed to activate Lattice typography");
+            Logger.LogError(
+                ex,
+                "Failed to activate Lattice browser resources");
+
             throw;
         }
-        
     }
 
-    private async Task RegisterVariantAsync(string family, FontVariantDefinition? variant, string style)
+    // =========================================================
+    // PRIMITIVE COLORS
+    // =========================================================
+
+    private async Task ActivatePrimitiveColorsAsync()
+    {
+        if (_primitiveColorsActivated)
+            return;
+
+        // The ColorInitializer has already completed.
+        // It is now safe to retrieve the generated theme.
+
+        var theme = ColorRegistry.GetTheme(ActiveColorTheme);
+
+        var css = PrimitiveColorCssGenerator.Generate(
+            theme,
+            themeKey: ActiveColorTheme);
+
+        await PrimitiveColorCssRegistry.ApplyAsync(css);
+
+        _primitiveColorsActivated = true;
+
+        Logger.LogInformation(
+            "Primitive color CSS activated for theme '{Theme}'",
+            ActiveColorTheme);
+    }
+
+    // =========================================================
+    // TYPOGRAPHY
+    // =========================================================
+
+    private async Task ActivateTypographyAsync()
+    {
+        if (_fontsActivated)
+            return;
+
+        if (!FontInitializer.Themes.TryGetValue(
+                ActiveTypographyTheme,
+                out var theme))
+        {
+            throw new InvalidOperationException(
+                $"Typography theme '{ActiveTypographyTheme}' was not found.");
+        }
+
+        foreach (var (family, definition) in theme.Fonts)
+        {
+            await RegisterVariantAsync(
+                family,
+                definition.Normal,
+                "normal");
+
+            await RegisterVariantAsync(
+                family,
+                definition.Italic,
+                "italic");
+        }
+
+        await TypographyCssRegistry.ApplyAsync(theme);
+
+        _fontsActivated = true;
+
+        Logger.LogInformation(
+            "Typography CSS activated for theme '{Theme}'",
+            ActiveTypographyTheme);
+    }
+
+    private async Task RegisterVariantAsync(
+        string family,
+        FontVariantDefinition? variant,
+        string style)
     {
         if (variant is null)
             return;
@@ -133,5 +233,33 @@ else
                 weight,
                 style);
         }
+    }
+
+    // =========================================================
+    // SEMANTIC TOKENS
+    // =========================================================
+
+    private async Task ActivateSemanticTokensAsync()
+    {
+        if (_semanticTokensActivated)
+            return;
+
+        // TokenInitializer has already loaded the documents.
+
+        var document = TokenInitializer.GetDocument(
+            SemanticDocumentId);
+
+        var css = TokenCssGenerator.Generate(
+            document,
+            ActiveColorTheme);
+
+        await TokenCssRegistry.ApplyAsync(css);
+
+        _semanticTokensActivated = true;
+
+        Logger.LogInformation(
+            "Semantic tokens activated for document '{Document}' and theme '{Theme}'",
+            SemanticDocumentId,
+            ActiveColorTheme);
     }
 }

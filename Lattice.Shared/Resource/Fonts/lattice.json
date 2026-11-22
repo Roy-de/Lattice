@@ -70,153 +70,134 @@
       }
     }
   },
-
-  "textStyles": {
-    "display-xl": {
-      "family": "Vadodara",
-      "weight": 700,
-      "desktop": { "size": "72px", "lineHeight": "76px", "letterSpacing": "-0.03em" },
-      "mobile":  { "size": "40px", "lineHeight": "44px", "letterSpacing": "-0.02em" }
-    },
-
-    "display": {
-      "family": "Vadodara",
-      "weight": 700,
-      "desktop": { "size": "56px", "lineHeight": "60px", "letterSpacing": "-0.02em" },
-      "mobile":  { "size": "32px", "lineHeight": "38px", "letterSpacing": "-0.01em" }
-    },
-
-    "h1": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "48px", "lineHeight": "56px", "letterSpacing": "-0.02em" },
-      "mobile":  { "size": "32px", "lineHeight": "40px", "letterSpacing": "-0.01em" }
-    },
-
-    "h2": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "40px", "lineHeight": "48px", "letterSpacing": "-0.02em" },
-      "mobile":  { "size": "28px", "lineHeight": "36px", "letterSpacing": "-0.01em" }
-    },
-
-    "h3": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "32px", "lineHeight": "40px", "letterSpacing": "-0.01em" },
-      "mobile":  { "size": "24px", "lineHeight": "32px", "letterSpacing": "0em" }
-    },
-
-    "h4": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "24px", "lineHeight": "32px", "letterSpacing": "-0.01em" },
-      "mobile":  { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" }
-    },
-
-    "h5": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" },
-      "mobile":  { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" }
-    },
-
-    "h6": {
-      "family": "Geist",
-      "weight": 600,
-      "desktop": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" },
-      "mobile":  { "size": "16px", "lineHeight": "24px", "letterSpacing": "0em" }
-    },
-
-    "body1": {
-      "family": "Vadodara",
-      "weight": 400,
-      "desktop": { "size": "18px", "lineHeight": "28px", "letterSpacing": "0em" },
-      "mobile":  { "size": "16px", "lineHeight": "26px", "letterSpacing": "0em" }
-    },
-
-    "body2": {
-      "family": "Vadodara",
-      "weight": 400,
-      "desktop": { "size": "16px", "lineHeight": "24px", "letterSpacing": "0em" },
-      "mobile":  { "size": "15px", "lineHeight": "23px", "letterSpacing": "0em" }
-    },
-
-    "body3": {
-      "family": "Vadodara",
-      "weight": 400,
-      "desktop": { "size": "14px", "lineHeight": "22px", "letterSpacing": "0em" },
-      "mobile":  { "size": "14px", "lineHeight": "22px", "letterSpacing": "0em" }
-    },
-
-    "label": {
-      "family": "Vadodara",
-      "weight": 500,
-      "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" },
-      "mobile":  { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" }
-    },
-
-    "overline": {
-      "family": "Vadodara",
-      "weight": 600,
-      "desktop": { "size": "12px", "lineHeight": "16px", "letterSpacing": "0.08em" },
-      "mobile":  { "size": "12px", "lineHeight": "16px", "letterSpacing": "0.08em" }
-    },
-
-    "button1": {
-      "family": "Vadodara",
-      "weight": 600,
-      "desktop": { "size": "16px", "lineHeight": "20px", "letterSpacing": "0.01em" },
-      "mobile":  { "size": "16px", "lineHeight": "20px", "letterSpacing": "0.01em" }
-    },
-
-    "button2": {
-      "family": "Vadodara",
-      "weight": 600,
-      "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" },
-      "mobile":  { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" }
-    },
-
-    "button3": {
-      "family": "Vadodara",
-      "weight": 600,
-      "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.02em" },
-      "mobile":  { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.02em" }
-    },
-
-    "caption1": {
-      "family": "Vadodara",
-      "weight": 400,
-      "desktop": { "size": "13px", "lineHeight": "20px", "letterSpacing": "0em" },
-      "mobile":  { "size": "13px", "lineHeight": "20px", "letterSpacing": "0em" }
-    },
-
-    "caption2": {
-      "family": "Vadodara",
-      "weight": 400,
-      "desktop": { "size": "12px", "lineHeight": "18px", "letterSpacing": "0em" },
-      "mobile":  { "size": "12px", "lineHeight": "18px", "letterSpacing": "0em" }
-    },
-
-    "number-sm": {
-      "family": "Manrope",
-      "weight": 500,
-      "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0em" },
-      "mobile":  { "size": "14px", "lineHeight": "20px", "letterSpacing": "0em" }
-    },
-
-    "number-md": {
-      "family": "Manrope",
-      "weight": 600,
-      "desktop": { "size": "20px", "lineHeight": "26px", "letterSpacing": "-0.01em" },
-      "mobile":  { "size": "18px", "lineHeight": "24px", "letterSpacing": "0em" }
-    },
-
-    "number-lg": {
-      "family": "Manrope",
-      "weight": 700,
-      "desktop": { "size": "32px", "lineHeight": "36px", "letterSpacing": "-0.02em" },
-      "mobile":  { "size": "24px", "lineHeight": "28px", "letterSpacing": "-0.01em" }
+  
+    "textStyles": {
+      "display-xl": {
+        "family": "Vadodara",
+        "weight": 700,
+        "desktop": { "size": "72px", "lineHeight": "76px", "letterSpacing": "-0.03em" },
+        "mobile": { "size": "44px", "lineHeight": "50px", "letterSpacing": "-0.02em" }
+      },
+      "display": {
+        "family": "Vadodara",
+        "weight": 700,
+        "desktop": { "size": "56px", "lineHeight": "60px", "letterSpacing": "-0.02em" },
+        "mobile": { "size": "38px", "lineHeight": "44px", "letterSpacing": "-0.01em" }
+      },
+      "h1": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "48px", "lineHeight": "56px", "letterSpacing": "-0.02em" },
+        "mobile": { "size": "34px", "lineHeight": "42px", "letterSpacing": "-0.01em" }
+      },
+      "h2": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "40px", "lineHeight": "48px", "letterSpacing": "-0.02em" },
+        "mobile": { "size": "30px", "lineHeight": "38px", "letterSpacing": "-0.01em" }
+      },
+      "h3": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "32px", "lineHeight": "40px", "letterSpacing": "-0.01em" },
+        "mobile": { "size": "26px", "lineHeight": "34px", "letterSpacing": "0em" }
+      },
+      "h4": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "24px", "lineHeight": "32px", "letterSpacing": "-0.01em" },
+        "mobile": { "size": "22px", "lineHeight": "30px", "letterSpacing": "0em" }
+      },
+      "h5": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" },
+        "mobile": { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" }
+      },
+      "h6": {
+        "family": "Geist",
+        "weight": 600,
+        "desktop": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" },
+        "mobile": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" }
+      },
+      "body1": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" },
+        "mobile": { "size": "20px", "lineHeight": "28px", "letterSpacing": "0em" }
+      },
+      "body2": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "18px", "lineHeight": "24px", "letterSpacing": "0em" },
+        "mobile": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" }
+      },
+      "body3": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "16px", "lineHeight": "22px", "letterSpacing": "0em" },
+        "mobile": { "size": "16px", "lineHeight": "24px", "letterSpacing": "0em" }
+      },
+      "label": {
+        "family": "Vadodara",
+        "weight": 500,
+        "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" },
+        "mobile": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0.01em" }
+      },
+      "overline": {
+        "family": "Vadodara",
+        "weight": 600,
+        "desktop": { "size": "12px", "lineHeight": "16px", "letterSpacing": "0.08em" },
+        "mobile": { "size": "12px", "lineHeight": "16px", "letterSpacing": "0.08em" }
+      },
+      "button1": {
+        "family": "Vadodara",
+        "weight": 600,
+        "desktop": { "size": "24px", "lineHeight": "20px", "letterSpacing": "0.01em" },
+        "mobile": { "size": "24px", "lineHeight": "22px", "letterSpacing": "0.01em" }
+      },
+      "button2": {
+        "family": "Vadodara",
+        "weight": 500,
+        "desktop": { "size": "20px", "lineHeight": "20px", "letterSpacing": "0.01em" },
+        "mobile": { "size": "20px", "lineHeight": "21px", "letterSpacing": "0.01em" }
+      },
+      "button3": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "16px", "lineHeight": "20px", "letterSpacing": "0.02em" },
+        "mobile": { "size": "16px", "lineHeight": "21px", "letterSpacing": "0.02em" }
+      },
+      "caption1": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "13px", "lineHeight": "20px", "letterSpacing": "0em" },
+        "mobile": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0em" }
+      },
+      "caption2": {
+        "family": "Vadodara",
+        "weight": 400,
+        "desktop": { "size": "12px", "lineHeight": "18px", "letterSpacing": "0em" },
+        "mobile": { "size": "13px", "lineHeight": "18px", "letterSpacing": "0em" }
+      },
+      "number-sm": {
+        "family": "Manrope",
+        "weight": 500,
+        "desktop": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0em" },
+        "mobile": { "size": "15px", "lineHeight": "21px", "letterSpacing": "0em" }
+      },
+      "number-md": {
+        "family": "Manrope",
+        "weight": 600,
+        "desktop": { "size": "20px", "lineHeight": "26px", "letterSpacing": "-0.01em" },
+        "mobile": { "size": "19px", "lineHeight": "26px", "letterSpacing": "0em" }
+      },
+      "number-lg": {
+        "family": "Manrope",
+        "weight": 700,
+        "desktop": { "size": "32px", "lineHeight": "36px", "letterSpacing": "-0.02em" },
+        "mobile": { "size": "26px", "lineHeight": "32px", "letterSpacing": "-0.01em" }
+      }
     }
-  }
+  
 }

@@ -1,5 +1,55 @@
-﻿<h3>Buttons</h3>
+﻿@using Lattice.Shared.DesignSystem.Components.Icons
+@namespace Lattice.Shared.DesignSystem.Components.Buttons
 
-@code {
-    
-}
+<button
+    @ref="_buttonElement"
+    type="@Type"
+    class="@CssClass"
+    style="@($"{SizeStyle} {Style}")"
+    disabled="@(Disabled || Loading)"
+    aria-busy="@Loading"
+    aria-label="@AccessibleLabel"
+    @onclick="HandleClickAsync"
+    @attributes="AdditionalAttributes">
+
+    @if (Loading)
+    {
+        <span @key="@($"spinner-{Label}")" class="button__spinner" aria-hidden="true">
+            <Icon Name="loader-circle" Size="@IconSize" StrokeWidth="@StrokeSize" />
+        </span>
+    }
+    else if (!string.IsNullOrWhiteSpace(LeadingIcon))
+    {
+        <span
+            @key="@($"icon-{LeadingIcon}")"
+            class="button__icon button__icon--leading button__element-enter">
+            <Icon Name="@LeadingIcon" Size="@IconSize" StrokeWidth="@StrokeSize" />
+        </span>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Label) || ChildContent is not null)
+    {
+        <span class="button__label-viewport">
+            <span
+                @key="Label"
+                class="@($"{TypographyClass} button__label button__element-enter")">
+
+                @if (ChildContent is not null)
+                {
+                    @ChildContent
+                }
+                else
+                {
+                    @Label
+                }
+            </span>
+        </span>
+    }
+    @if (!Loading && !string.IsNullOrWhiteSpace(TrailingIcon))
+    {
+        <span class="button__icon button__icon--trailing">
+            <Icon Name="@TrailingIcon" Size="@IconSize" />
+        </span>
+    }
+
+</button>

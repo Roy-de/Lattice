@@ -143,7 +143,7 @@
       "role": "color",
       "default": {
         "light": "neutral-1.50",
-        "dark": "neutral-1.50"
+        "dark": "neutral-1.950"
       }
     },
     {
@@ -1827,6 +1827,510 @@
       }
     },
     {
+      "id": "button.primary.background.solid",
+      "category": "button",
+      "name": "Primary Solid Background",
+      "description": "Background color of the primary solid button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.1000",
+        "dark": "tertiary.1000"
+      }
+    },
+    {
+      "id": "button.primary.text.solid",
+      "category": "button",
+      "name": "Primary Solid Text",
+      "description": "Text color of the primary solid button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.50",
+        "dark": "tertiary.50"
+      }
+    },
+    {
+      "id": "button.primary.hover.solid",
+      "category": "button",
+      "name": "Primary Solid Hover",
+      "description": "Background color when the primary solid button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.950",
+        "dark": "tertiary.950"
+      }
+    },
+    {
+      "id": "button.primary.background.hover",
+      "category": "button",
+      "name": "Primary Hover Background",
+      "description": "Background color of the primary hover appearance",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.200",
+        "dark": "tertiary.200"
+      }
+    },
+    {
+      "id": "button.primary.text.hover",
+      "category": "button",
+      "name": "Primary Hover Text",
+      "description": "Text color of the primary hover appearance",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.1000",
+        "dark": "tertiary.1000"
+      }
+    },
+    {
+      "id": "button.primary.hover.hover",
+      "category": "button",
+      "name": "Primary Hover Appearance Hover",
+      "description": "Background color when the primary hover appearance is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.300",
+        "dark": "tertiary.300"
+      }
+    },
+    {
+      "id": "button.primary.background.outline",
+      "category": "button",
+      "name": "Primary Outline Background",
+      "description": "Background color of the primary outline button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.0",
+        "dark": "tertiary.0"
+      }
+    },
+    {
+      "id": "button.primary.text.outline",
+      "category": "button",
+      "name": "Primary Outline Text",
+      "description": "Text and border color of the primary outline button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.1000",
+        "dark": "tertiary.1000"
+      }
+    },
+    {
+      "id": "button.primary.hover.outline",
+      "category": "button",
+      "name": "Primary Outline Hover",
+      "description": "Background color when the primary outline button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.0",
+        "dark": "tertiary.0"
+      }
+    },
+    {
+      "id": "button.primary.background.ghost",
+      "category": "button",
+      "name": "Primary Ghost Background",
+      "description": "Background color of the primary ghost button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.0",
+        "dark": "tertiary.0"
+      }
+    },
+    {
+      "id": "button.primary.text.ghost",
+      "category": "button",
+      "name": "Primary Ghost Text",
+      "description": "Text color of the primary ghost button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.1000",
+        "dark": "tertiary.1000"
+      }
+    },
+    {
+      "id": "button.primary.hover.ghost",
+      "category": "button",
+      "name": "Primary Ghost Hover",
+      "description": "Background color when the primary ghost button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.0",
+        "dark": "tertiary.0"
+      }
+    },
+    {
+      "id": "button.accent.background.solid",
+      "category": "button",
+      "name": "Accent Solid Background",
+      "description": "Background color of the accent solid button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.1000",
+        "dark": "accent.1000"
+      }
+    },
+    {
+      "id": "button.accent.text.solid",
+      "category": "button",
+      "name": "Accent Solid Text",
+      "description": "Text color of the accent solid button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.50",
+        "dark": "accent.50"
+      }
+    },
+    {
+      "id": "button.accent.hover.solid",
+      "category": "button",
+      "name": "Accent Solid Hover",
+      "description": "Background color when the accent solid button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.950",
+        "dark": "accent.950"
+      }
+    },
+    {
+      "id": "button.accent.background.hover",
+      "category": "button",
+      "name": "Accent Hover Background",
+      "description": "Background color of the accent hover appearance",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.200",
+        "dark": "accent.200"
+      }
+    },
+    {
+      "id": "button.accent.text.hover",
+      "category": "button",
+      "name": "Accent Hover Text",
+      "description": "Text color of the accent hover appearance",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.1000",
+        "dark": "accent.1000"
+      }
+    },
+    {
+      "id": "button.accent.hover.hover",
+      "category": "button",
+      "name": "Accent Hover Appearance Hover",
+      "description": "Background color when the accent hover appearance is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.300",
+        "dark": "accent.300"
+      }
+    },
+    {
+      "id": "button.accent.background.outline",
+      "category": "button",
+      "name": "Accent Outline Background",
+      "description": "Background color of the accent outline button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.0",
+        "dark": "accent.0"
+      }
+    },
+    {
+      "id": "button.accent.text.outline",
+      "category": "button",
+      "name": "Accent Outline Text",
+      "description": "Text and border color of the accent outline button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.1000",
+        "dark": "accent.1000"
+      }
+    },
+    {
+      "id": "button.accent.hover.outline",
+      "category": "button",
+      "name": "Accent Outline Hover",
+      "description": "Background color when the accent outline button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.0",
+        "dark": "accent.0"
+      }
+    },
+    {
+      "id": "button.accent.background.ghost",
+      "category": "button",
+      "name": "Accent Ghost Background",
+      "description": "Background color of the accent ghost button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.0",
+        "dark": "accent.0"
+      }
+    },
+    {
+      "id": "button.accent.text.ghost",
+      "category": "button",
+      "name": "Accent Ghost Text",
+      "description": "Text color of the accent ghost button",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.1000",
+        "dark": "accent.1000"
+      }
+    },
+    {
+      "id": "button.accent.hover.ghost",
+      "category": "button",
+      "name": "Accent Ghost Hover",
+      "description": "Background color when the accent ghost button is hovered",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.0",
+        "dark": "accent.0"
+      }
+    },
+    {
       "id": "feedback.success.background",
       "category": "feedback",
       "name": "Success background",
@@ -3382,6 +3886,30 @@
         "action.destructive.border.hover": "error.700",
         "action.destructive.border.pressed": "error.700",
         "action.destructive.border.disabled": "neutral-2.200",
+        "button.primary.background.solid": "tertiary.1000",
+        "button.primary.text.solid": "tertiary.50",
+        "button.primary.hover.solid": "tertiary.950",
+        "button.primary.background.hover": "tertiary.200",
+        "button.primary.text.hover": "tertiary.1000",
+        "button.primary.hover.hover": "tertiary.300",
+        "button.primary.background.outline": "tertiary.0",
+        "button.primary.text.outline": "tertiary.1000",
+        "button.primary.hover.outline": "tertiary.0",
+        "button.primary.background.ghost": "tertiary.0",
+        "button.primary.text.ghost": "tertiary.1000",
+        "button.primary.hover.ghost": "tertiary.0",
+        "button.accent.background.solid": "accent.1000",
+        "button.accent.text.solid": "accent.50",
+        "button.accent.hover.solid": "accent.950",
+        "button.accent.background.hover": "accent.200",
+        "button.accent.text.hover": "accent.1000",
+        "button.accent.hover.hover": "accent.300",
+        "button.accent.background.outline": "accent.0",
+        "button.accent.text.outline": "accent.1000",
+        "button.accent.hover.outline": "accent.0",
+        "button.accent.background.ghost": "accent.0",
+        "button.accent.text.ghost": "accent.1000",
+        "button.accent.hover.ghost": "accent.0",
         "feedback.success.background": "success.50",
         "feedback.success.foreground": "success.800",
         "feedback.success.border": "success.300",
@@ -3534,6 +4062,30 @@
         "action.destructive.border.hover": "error.700",
         "action.destructive.border.pressed": "error.700",
         "action.destructive.border.disabled": "neutral-1.300",
+        "button.primary.background.solid": "tertiary.1000",
+        "button.primary.text.solid": "tertiary.50",
+        "button.primary.hover.solid": "tertiary.950",
+        "button.primary.background.hover": "tertiary.200",
+        "button.primary.text.hover": "tertiary.1000",
+        "button.primary.hover.hover": "tertiary.300",
+        "button.primary.background.outline": "tertiary.0",
+        "button.primary.text.outline": "tertiary.1000",
+        "button.primary.hover.outline": "tertiary.0",
+        "button.primary.background.ghost": "tertiary.0",
+        "button.primary.text.ghost": "tertiary.1000",
+        "button.primary.hover.ghost": "tertiary.0",
+        "button.accent.background.solid": "accent.1000",
+        "button.accent.text.solid": "accent.50",
+        "button.accent.hover.solid": "accent.950",
+        "button.accent.background.hover": "accent.200",
+        "button.accent.text.hover": "accent.1000",
+        "button.accent.hover.hover": "accent.300",
+        "button.accent.background.outline": "accent.0",
+        "button.accent.text.outline": "accent.1000",
+        "button.accent.hover.outline": "accent.0",
+        "button.accent.background.ghost": "accent.0",
+        "button.accent.text.ghost": "accent.1000",
+        "button.accent.hover.ghost": "accent.0",
         "feedback.success.background": "success.950",
         "feedback.success.foreground": "success.200",
         "feedback.success.border": "success.700",

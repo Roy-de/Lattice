@@ -1,69 +1,377 @@
-﻿@using Lattice.Shared.DesignSystem.Components.Icons
+﻿
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Buttons
 @inherits LayoutComponentBase
 
-<div class="lattice-design-system-shell">
+<div class="ds-showcase">
 
-    <!-- ============ HERO / SYSTEM TITLE ============ -->
-    <h1 class="display">Lattice</h1>
-    <h2 class="h1">Design with intention</h2>
-    <p class="body1">Make complexity feel simple.</p>
+    <header class="ds-header">
+        <div>
+            <span class="ds-eyebrow">LATTICE / DESIGN SYSTEM</span>
+            <h1 class="display">Lattice</h1>
+            <h2 class="h1">Design with intention</h2>
+            <p class="body1">Generated design tokens showcase.</p>
+        </div>
+    </header>
 
-    <hr class="lattice-rule" />
+    <hr class="ds-rule" />
 
-    <!-- ============ TEXT STYLES SPECIMEN ============ -->
-    <section class="lattice-section">
-        <h3 class="h5">Text Styles Specimen</h3>
+    @* =========================================================
+       PRIMITIVE COLORS
+       ========================================================= *@
 
-        <p class="display">display — Garamond/Vadodara 700 · 56/63</p>
-        <p class="h1">h1 — Geist 600 · 96/104</p>
-        <p class="h2">h2 — Geist 600 · 64/72</p>
-        <p class="h3">h3 — Geist 500 · 48/56</p>
-        <p class="h4">h4 — Geist 400 · 40/48</p>
-        <p class="h5">h5 — Geist 500 · 32/40</p>
-        <p class="h6">h6 — Geist 500 · 24/32</p>
-        <p class="h7">h7 — Geist 600 · 20/28</p>
+    <section class="ds-section">
+        <div class="ds-section-heading">
+            <div>
+                <span class="ds-eyebrow">FOUNDATIONS / COLORS</span>
+                <h2 class="h3">Primitive colors</h2>
+                <p class="body2">
+                    Direct previews of generated primitive CSS variables.
+                </p>
+            </div>
+        </div>
 
-        <p class="body1">body1 — Vadodara 400 · 20/28 · +0.04em</p>
-        <p class="body2">body2 — Vadodara 400 · 16/22</p>
-        <p class="body3">body3 — Vadodara 400 · 14/19</p>
+        @foreach (var family in PrimitiveFamilies)
+        {
+            <div class="ds-color-family">
+                <div class="ds-family-heading">
+                    <h3 class="h6">@family</h3>
+                    <span class="caption1">
+                        --primitive-@family-*
+                    </span>
+                </div>
 
-        <p><button class="button1">Button 1</button></p>
-        <p><button class="button2">Button 2</button></p>
-        <p><button class="button3">Button 3</button></p>
+                <div class="ds-tone-grid">
+                    @foreach (var tone in Tones)
+                    {
+                        <div class="ds-tone">
+                            <div class="ds-swatch"
+                                 style="@($"background: var(--primitive-{family}-{tone}, transparent)")">
+                            </div>
 
-        <p class="caption1">caption1 — Vadodara 500 · 13/28 · +0.04em</p>
-        <p class="caption2">caption2 — Vadodara 400 · 10/16 · +0.04em</p>
-
-        <p class="number-sm">number-sm — Manrope 500 · 16/19 · 1,234.56</p>
-        <p class="number-md">number-md — Manrope 600 · 20/33 · 1,234.56</p>
-        <p class="number-lg">number-lg — Manrope 700 · 32/55 · 1,234.56</p>
+                            <span class="caption1">@tone</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
     </section>
 
+    <hr class="ds-rule" />
+
+    @* =========================================================
+       SEMANTIC COLORS
+       ========================================================= *@
+
+    <section class="ds-section">
+        <span class="ds-eyebrow">FOUNDATIONS / SEMANTICS</span>
+        <h2 class="h3">Semantic colors</h2>
+
+        @foreach (var group in SemanticColorGroups)
+        {
+            <div class="ds-semantic-group">
+                <h3 class="h6">@group.Name</h3>
+
+                <div class="ds-semantic-grid">
+                    @foreach (var token in group.Tokens)
+                    {
+                        <div class="ds-semantic-item">
+                            <div class="ds-semantic-swatch"
+                                 style="@($"background: var(--{token})")">
+                            </div>
+
+                            <div>
+                                <span class="body3">@token</span>
+                                <span class="caption2">var(--@token)</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+
+    <hr class="ds-rule" />
+
+    @* =========================================================
+       SEMANTIC DIMENSIONS
+       ========================================================= *@
+
+    <section class="ds-section">
+        <span class="ds-eyebrow">FOUNDATIONS / SEMANTICS</span>
+        <h2 class="h3">Dimensions and appearance</h2>
+
+        <div class="ds-preview-grid">
+
+            <div class="ds-preview-card">
+                <h3 class="h6">Spacing</h3>
+
+                <div class="ds-spacing-preview">
+                    @foreach (var token in SpacingTokens)
+                    {
+                        <div class="ds-spacing-item">
+                            <div style="@($"width: var(--{token}, 0px)")"
+                                 class="ds-spacing-bar">
+                            </div>
+                            <span class="caption2">@token</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="ds-preview-card">
+                <h3 class="h6">Border radius</h3>
+
+                <div class="ds-radius-preview">
+                    @foreach (var token in RadiusTokens)
+                    {
+                        <div class="ds-radius-item">
+                            <div style="@($"border-radius: var(--{token}, 0px)")">
+                            </div>
+                            <span class="caption2">@token</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="ds-preview-card">
+                <h3 class="h6">Elevation</h3>
+
+                <div class="ds-elevation-preview">
+                    @foreach (var token in ElevationTokens)
+                    {
+                        <div class="ds-elevation-item"
+                             style="@($"box-shadow: var(--{token}, none)")">
+                            <span class="caption2">@token</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="ds-rule" />
+
+    @* =========================================================
+       TYPOGRAPHY
+       ========================================================= *@
+
+    <section class="ds-section">
+        <span class="ds-eyebrow">FOUNDATIONS / TYPOGRAPHY</span>
+        <h2 class="h3">Typography specimen</h2>
+
+        <div class="ds-type-list">
+            <p class="display">Display — Garamond / Vadodara</p>
+            <p class="h1">Heading 1 — Geist</p>
+            <p class="h2">Heading 2 — Geist</p>
+            <p class="h3">Heading 3 — Geist</p>
+            <p class="h4">Heading 4 — Geist</p>
+            <p class="h5">Heading 5 — Geist</p>
+            <p class="h6">Heading 6 — Geist</p>
+            <p class="h7">Heading 7 — Geist</p>
+
+            <p class="body1">Body 1 — Vadodara</p>
+            <p class="body2">Body 2 — Vadodara</p>
+            <p class="body3">Body 3 — Vadodara</p>
+
+            <button class="button1">Button 1</button>
+            <button class="button2">Button 2</button>
+            <button class="button3">Button 3</button>
+
+            <p class="caption1">Caption 1</p>
+            <p class="caption2">Caption 2</p>
+
+            <p class="number-sm">1,234.56</p>
+            <p class="number-md">1,234.56</p>
+            <p class="number-lg">1,234.56</p>
+        </div>
+    </section>
+
+    <hr class="ds-rule" />
+
+    @* =========================================================
+       ICONS
+       ========================================================= *@
+
+    <section class="ds-section">
+        <span class="ds-eyebrow">FOUNDATIONS / ICONOGRAPHY</span>
+        <h2 class="h3">Icons</h2>
+
+        <div class="ds-icon-grid">
+            <div><Icon Name="house" Size="24" /><span>House</span></div>
+            <div><Icon Name="settings" Size="24" /><span>Settings</span></div>
+            <div><Icon Name="search" Size="24" /><span>Search</span></div>
+            <div><Icon Name="heart" Size="24" /><span>Heart</span></div>
+            <div><Icon Name="activity" Size="24" /><span>Activity</span></div>
+        </div>
+    </section>
     
-    <Icon Name="house" />
-
-    <Icon Name="settings" Size="20" />
-
-    <Icon Name="search"
-                 Size="24"
-                 Stroke="#808267"
-                 StrokeWidth="1.5" />
-
-    <Icon Name="heart"
-          Size="32"
-          Stroke="#BB541A"
-          StrokeWidth="2.5" />
+    <Buttons
+        Variant="ButtonVariant.Primary"
+        Appearance="ButtonAppearance.Solid"
+        Size="ButtonSize.Medium"
+        Shape="ButtonShape.Pill"
+        LeadingIcon="scan"/>
     
-    <Icon
-        Name="activity"
-        Size="32"
-        Stroke="#BB541A"
-        StrokeWidth="1.5"
-        vector-effect="non-scaling-stroke"
-        opacity="0.85"
-        class="dashboard-icon" />
+    <div class="demo-container">
+
+        <Buttons
+            Variant="ButtonVariant.Primary"
+            Appearance="ButtonAppearance.Solid"
+            Size="ButtonSize.Medium"
+            Shape="ButtonShape.Pill"
+            Label="@ButtonLabel"
+            LeadingIcon="@ButtonIcon"
+            Loading="@IsLoading"
+            Disabled="@IsOrderPlaced"
+            OnClick="PlaceOrderAsync" />
+
+        @if (IsLoading)
+        {
+            <p>Processing your order</p>
+        }
+
+        <button @onclick="ResetDemo">
+            Reset demo
+        </button>
+
+    </div>
+
 </div>
 
 @code {
+    private static readonly int[] Tones =
+    [
+        50, 100, 200, 300, 400, 500,
+        600, 700, 800, 900, 950, 1000
+    ];
 
+    private static readonly string[] PrimitiveFamilies =
+    [
+        "primary",
+        "secondary",
+        "tertiary",
+        "accent",
+        "neutral-1",
+        "neutral-2",
+        "neutral-3",
+        "info",
+        "success",
+        "warning",
+        "error"
+    ];
+
+    private static readonly SemanticGroup[] SemanticColorGroups =
+    [
+        new("Surface",
+        [
+            "surface-canvas",
+            "surface-primary",
+            "surface-secondary",
+            "surface-tertiary"
+        ]),
+
+        new("Content",
+        [
+            "content-primary",
+            "content-secondary",
+            "content-tertiary",
+            "content-disabled"
+        ]),
+
+        new("Border",
+        [
+            "border-subtle",
+            "border-default",
+            "border-strong"
+        ]),
+
+        new("Actions",
+        [
+            "action-primary-background-rest",
+            "action-primary-background-hover",
+        "action-primary-secondary-rest",
+        "action-primary-secondary-hover"
+        ]),
+
+        new("Feedback",
+        [
+            "feedback-info-background",
+            "feedback-info-foreground",
+            "feedback-success-foreground",
+            "feedback-success-background",
+            "feedback-warning-foreground",
+            "feedback-warning-background",
+            "feedback-error-foreground",
+            "feedback-error-background"
+        ])
+    ];
+
+    private static readonly string[] SpacingTokens =
+    [
+        "spacing-inline-xs",
+        "spacing-inline-sm",
+        "spacing-inline-md",
+        "spacing-inline-lg",
+    ];
+
+    private static readonly string[] RadiusTokens =
+    [
+        "shape-radius-sm",
+        "shape-radius-md",
+        "shape-radius-lg",
+        "shape-radius-xl"
+    ];
+
+    private static readonly string[] ElevationTokens =
+    [
+        "elevation-level-1",
+        "elevation-level-2",
+        "elevation-level-3"
+    ];
+
+    private sealed record SemanticGroup(
+        string Name,
+        string[] Tokens);
+    
+    private bool IsLoading { get; set; }
+    private bool IsOrderPlaced { get; set; }
+
+    private string ButtonLabel =>
+        IsLoading ? "Placing order" :
+        IsOrderPlaced ? "Order placed" :
+        "Place order";
+    
+    private string ButtonIcon =>
+        IsOrderPlaced ? "check" :
+            "shopping-bag";
+
+    private async Task PlaceOrderAsync()
+    {
+        if (IsLoading || IsOrderPlaced)
+        {
+            return;
+        }
+
+        try
+        {
+            IsLoading = true;
+
+            // Simulate an API request.
+            await Task.Delay(5000);
+
+            IsOrderPlaced = true;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private void ResetDemo()
+    {
+        IsLoading = false;
+        IsOrderPlaced = false;
+    }
 }

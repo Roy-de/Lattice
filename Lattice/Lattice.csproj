@@ -32,7 +32,7 @@
         <ApplicationTitle>Lattice</ApplicationTitle>
 
         <!-- App Identifier -->
-        <ApplicationId>com.companyname.lattice</ApplicationId>
+        <ApplicationId>com.sdui.lattice</ApplicationId>
 
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

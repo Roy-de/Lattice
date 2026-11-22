@@ -1,1 +1,298 @@
 ﻿
+.button {
+    --hover-x: 50%;
+    --hover-y: 50%;
+    --button-hover-fill: transparent;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: none;
+    line-height: normal;
+    cursor: pointer;
+
+    transition:
+            width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            box-shadow 180ms ease;
+}
+
+/* =========================================
+   CURSOR-ORIGIN HOVER FILL
+========================================= */
+
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: var(--button-hover-fill);
+
+    clip-path: circle(
+            0% at var(--hover-x) var(--hover-y)
+    );
+
+    transition:
+            clip-path 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.button:hover:not(:disabled)::before {
+    clip-path: circle(
+            150% at var(--hover-x) var(--hover-y)
+    );
+}
+
+/* Keep outline border visible above the fill */
+.button--outline::before {
+    inset: 2px;
+    border-radius: inherit;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+/* Solid */
+.button--primary.button--solid {
+    background: var(--button-primary-background-solid);
+    color: var(--button-primary-text-solid);
+}
+
+.button--primary.button--solid:hover:not(:disabled) {
+    --button-hover-fill: var(--button-primary-hover-solid);
+}
+
+/* Outline */
+.button--primary.button--outline {
+    background: var(--button-primary-background-outline);
+    color: var(--button-primary-text-outline);
+    border: 2px solid var(--button-primary-text-outline);
+}
+
+.button--primary.button--outline:hover:not(:disabled) {
+    --button-hover-fill: var(--button-primary-hover-outline);
+}
+
+/* Ghost */
+.button--primary.button--ghost {
+    background: var(--button-primary-background-ghost);
+    color: var(--button-primary-text-ghost);
+}
+
+.button--primary.button--ghost:hover:not(:disabled) {
+    --button-hover-fill: var(--button-primary-hover-ghost);
+}
+
+/* Ghost2 */
+.button--primary.button--ghost2 {
+    background: var(--button-primary-background-hover);
+    color: var(--button-primary-text-hover);
+}
+
+.button--primary.button--ghost2:hover:not(:disabled) {
+    --button-hover-fill: var(--button-primary-hover-hover);
+}
+
+/* =========================================
+   ACCENT BUTTON
+========================================= */
+
+/* Solid */
+.button--accent.button--solid {
+    background: var(--button-accent-background-solid);
+    color: var(--button-accent-text-solid);
+}
+
+.button--accent.button--solid:hover:not(:disabled) {
+    --button-hover-fill: var(--button-accent-hover-solid);
+}
+
+/* Outline */
+.button--accent.button--outline {
+    background: var(--button-accent-background-outline);
+    color: var(--button-accent-text-outline);
+    border: 2px solid var(--button-accent-text-outline);
+}
+
+.button--accent.button--outline:hover:not(:disabled) {
+    --button-hover-fill: var(--button-accent-hover-outline);
+}
+
+/* Ghost */
+.button--accent.button--ghost {
+    background: var(--button-accent-background-ghost);
+    color: var(--button-accent-text-ghost);
+}
+
+.button--accent.button--ghost:hover:not(:disabled) {
+    --button-hover-fill: var(--button-accent-hover-ghost);
+}
+
+/* Ghost2 */
+.button--accent.button--ghost2 {
+    background: var(--button-accent-background-hover);
+    color: var(--button-accent-text-hover);
+}
+
+.button--accent.button--ghost2:hover:not(:disabled) {
+    --button-hover-fill: var(--button-accent-hover-hover);
+}
+
+/* =========================================
+   BUTTON CONTENT
+========================================= */
+
+.button > :not(.ripple) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Press interaction */
+.button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Disabled state */
+.button:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RIPPLE
+========================================= */
+
+.button ::deep .ripple {
+    position: absolute;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    transform: scale(0);
+    animation: button-ripple 800ms ease-out forwards;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes button-ripple {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.button__spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    animation: button-spinner 800ms linear infinite;
+}
+
+@keyframes button-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.button__label-viewport {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.button__label {
+    display: block;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+/* =========================================
+   STAGGERED CONTENT ENTRANCE
+========================================= */
+
+.button__element-enter {
+    animation:
+            button-element-enter
+            300ms
+            cubic-bezier(0.2, 0.8, 0.2, 1)
+            both;
+}
+
+.button__icon--leading.button__element-enter {
+    animation-delay: 0ms;
+}
+
+.button__label.button__element-enter {
+    animation-delay: 70ms;
+}
+
+@keyframes button-element-enter {
+    from {
+        transform: translateY(70%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+
+    .button::before {
+        transition: none;
+    }
+
+    .button:active:not(:disabled) {
+        transform: none;
+    }
+
+    .button__spinner {
+        animation: none;
+    }
+
+    .button__element-enter {
+        animation: none;
+    }
+
+    .button ::deep .ripple {
+        animation-duration: 1ms;
+    }
+}

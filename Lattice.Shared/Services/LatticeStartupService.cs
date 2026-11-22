@@ -17,7 +17,7 @@ public sealed class LatticeStartupService(
     {
         logger.LogInformation("Starting Lattice resource initialization");
 
-        await colorInitializer.InitializeAsync();
+        await colorInitializer.InitializeAsync(cancellationToken);
         await fontInitializer.InitializeAsync(cancellationToken);
         await tokenInitializer.InitializeAsync(cancellationToken);
         logger.LogInformation("Lattice resource initialization completed");

@@ -1,23 +1,28 @@
-﻿using System.Text.Json;
+﻿
+using System.Text.Json;
 using Lattice.Shared.Resource;
 using Microsoft.Extensions.Logging;
 
 namespace Lattice.Shared.DesignSystem.Colors;
 
-public class ColorInitializer(
+public sealed class ColorInitializer(
     IResourceLoader resources,
+    ColorRegistry registry,
+    ColorToneGenerator generator,
     ILogger<ColorInitializer>? logger = null)
 {
     private readonly JsonSerializerOptions _options = new()
     {
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true
     };
 
-    public async Task InitializeAsync()
+    public async Task InitializeAsync(CancellationToken ct = default)
     {
         try
         {
-            var files = await resources.ListAsync("Colors/");
+            var files = await resources.ListAsync("Colors/", ct);
 
             var colorFiles = files
                 .Where(f => f.EndsWith(
@@ -29,47 +34,45 @@ public class ColorInitializer(
                 "Found {Count} color token files",
                 colorFiles.Count);
 
-            if (colorFiles.Count == 0)
-            {
-                logger?.LogWarning("No color token JSON file found");
-                return;
-            }
-
             foreach (var file in colorFiles)
             {
-                try
+                ct.ThrowIfCancellationRequested();
+
+                await using var stream =
+                    await resources.OpenAsync(file, ct);
+
+                var collection =
+                    await JsonSerializer.DeserializeAsync<ColorThemeCollection>(
+                        stream,
+                        _options,
+                        ct);
+
+                if (collection is null)
                 {
-                    await using var stream = await resources.OpenAsync(file);
-
-                    var loadedToken =
-                        await JsonSerializer.DeserializeAsync<ColorThemeCollection>(
-                            stream,
-                            _options);
-
-                    if (loadedToken is null)
-                    {
-                        throw new InvalidOperationException(
-                            $"Failed to deserialize color token '{file}'.");
-                    }
-
-                    var tokenName = Path.GetFileNameWithoutExtension(file);
-
-                    logger?.LogInformation(
-                        "Successfully loaded color token '{Token}'",
-                        tokenName);
-
-                    // Register/store loadedToken in your color registry here.
+                    throw new InvalidOperationException(
+                        $"Failed to deserialize color token file '{file}'.");
                 }
-                catch (Exception ex)
+
+                if (collection.Themes.Count == 0)
                 {
-                    logger?.LogError(
-                        ex,
-                        "Failed to load color token '{File}'",
-                        file);
-
-                    throw;
+                    throw new InvalidOperationException(
+                        $"Color token file '{file}' contains no themes.");
                 }
+
+                // Generate the tonal palettes and register them.
+                registry.Register(collection, generator);
+
+                logger?.LogInformation(
+                    "Registered {Count} color themes from '{File}': {Themes}",
+                    collection.Themes.Count,
+                    file,
+                    string.Join(", ", collection.Themes.Keys));
             }
+
+            logger?.LogInformation(
+                "Color initialization completed. Registered {Count} themes: {Themes}",
+                registry.Themes.Count,
+                string.Join(", ", registry.Themes.Keys));
         }
         catch (Exception ex)
         {

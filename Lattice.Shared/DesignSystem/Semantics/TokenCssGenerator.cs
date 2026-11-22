@@ -48,12 +48,29 @@ public sealed class TokenCssGenerator(TokenResolver resolver)
     private static string CssVariableName(string tokenId) =>
         NormalizeIdentifier(tokenId.Replace('.', '-'));
 
+    
+    private static readonly Regex PrimitiveReferenceRegex = new(
+        @"^(?<family>[a-z0-9-]+)\.(?<tone>\d+)$",
+        RegexOptions.Compiled |
+        RegexOptions.CultureInvariant |
+        RegexOptions.IgnoreCase);
+
     private static string FormatValue(Token token, string value)
     {
-        if (token.Type == "color" && Regex.IsMatch(value, @"^[a-z]+-\d+\.\d+$"))
-            return $"var(--primitive-{value.Replace('.', '-')})";
-        return value;
+        if (token.Type != "color")
+            return value;
+
+        var match = PrimitiveReferenceRegex.Match(value.Trim());
+
+        if (!match.Success)
+            return value;
+
+        var family = match.Groups["family"].Value.ToLowerInvariant();
+        var tone = match.Groups["tone"].Value;
+
+        return $"var(--primitive-{family}-{tone})";
     }
+
 
     private static string NormalizeIdentifier(string value)
     {

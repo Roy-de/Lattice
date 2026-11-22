@@ -14,7 +14,8 @@ public sealed class ColorToneGenerator
         700,
         800,
         900,
-        950
+        950,
+        1000
     ];
 
     private const string LightBackground = "#FFFFFF";
@@ -30,15 +31,11 @@ public sealed class ColorToneGenerator
 
         var background = GetBackground(theme.Mode);
 
-        var generatedPrimitives =
-            new Dictionary<string, Dictionary<int, string>>(
-                StringComparer.OrdinalIgnoreCase);
+        var generatedPrimitives = new Dictionary<string, Dictionary<int, string>>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var (family, baseColor) in theme.Primitives)
         {
-            var palette = GeneratePalette(
-                baseColor,
-                background);
+            var palette = GeneratePalette(baseColor, background);
 
             generatedPrimitives.Add(family, palette);
         }
@@ -52,13 +49,11 @@ public sealed class ColorToneGenerator
         };
     }
 
-    public Dictionary<string, GeneratedColorTheme> GenerateAll(
-        ColorThemeCollection collection)
+    public Dictionary<string, GeneratedColorTheme> GenerateAll(ColorThemeCollection collection)
     {
         ArgumentNullException.ThrowIfNull(collection);
 
-        var result = new Dictionary<string, GeneratedColorTheme>(
-            StringComparer.OrdinalIgnoreCase);
+        var result = new Dictionary<string, GeneratedColorTheme>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var (themeKey, themeDefinition) in collection.Themes)
         {
@@ -81,10 +76,7 @@ public sealed class ColorToneGenerator
         {
             var opacity = level / 1000.0;
 
-            var tone = Blend(
-                baseRgb,
-                backgroundRgb,
-                opacity);
+            var tone = Blend(baseRgb, backgroundRgb, opacity);
 
             palette.Add(level, ToHex(tone));
         }
@@ -92,42 +84,22 @@ public sealed class ColorToneGenerator
         return palette;
     }
 
-    private static RgbColor Blend(
-        RgbColor foreground,
-        RgbColor background,
-        double opacity)
+    private static RgbColor Blend(RgbColor foreground, RgbColor background, double opacity)
     {
-        var red = BlendChannel(
-            foreground.R,
-            background.R,
-            opacity);
+        var red = BlendChannel(foreground.R, background.R, opacity);
 
-        var green = BlendChannel(
-            foreground.G,
-            background.G,
-            opacity);
+        var green = BlendChannel(foreground.G, background.G, opacity);
 
-        var blue = BlendChannel(
-            foreground.B,
-            background.B,
-            opacity);
+        var blue = BlendChannel(foreground.B, background.B, opacity);
 
         return new RgbColor(red, green, blue);
     }
 
-    private static byte BlendChannel(
-        byte foreground,
-        byte background,
-        double opacity)
+    private static byte BlendChannel(byte foreground, byte background, double opacity)
     {
-        var value =
-            foreground * opacity +
-            background * (1.0 - opacity);
+        var value = foreground * opacity + background * (1.0 - opacity);
 
-        return (byte)Math.Clamp(
-            Math.Round(value),
-            0,
-            255);
+        return (byte)Math.Clamp(Math.Round(value), 0, 255);
     }
 
     private static RgbColor ParseHex(string hex)
@@ -143,18 +115,15 @@ public sealed class ColorToneGenerator
 
         if (value.Length != 6)
         {
-            throw new FormatException(
-                $"Invalid HEX color '{hex}'. Expected #RRGGBB.");
+            throw new FormatException($"Invalid HEX color '{hex}'. Expected #RRGGBB.");
         }
 
-        if (!int.TryParse(
-                value,
+        if (!int.TryParse(value,
                 System.Globalization.NumberStyles.HexNumber,
                 null,
                 out var color))
         {
-            throw new FormatException(
-                $"Invalid HEX color '{hex}'.");
+            throw new FormatException($"Invalid HEX color '{hex}'.");
         }
 
         var red = (byte)((color >> 16) & 0xFF);
@@ -176,9 +145,7 @@ public sealed class ColorToneGenerator
             "light" => LightBackground,
             "dark" => DarkBackground,
 
-            _ => throw new InvalidOperationException(
-                $"Unsupported theme mode '{mode}'. " +
-                "Expected 'light' or 'dark'.")
+            _ => throw new InvalidOperationException($"Unsupported theme mode '{mode}'. " + "Expected 'light' or 'dark'.")
         };
     }
 
@@ -189,16 +156,14 @@ public sealed class ColorToneGenerator
 
         if (theme.Primitives.Count == 0)
         {
-            throw new InvalidOperationException(
-                $"Theme '{theme.Name}' has no primitive colors.");
+            throw new InvalidOperationException($"Theme '{theme.Name}' has no primitive colors.");
         }
 
         foreach (var (family, value) in theme.Primitives)
         {
             if (string.IsNullOrWhiteSpace(family))
             {
-                throw new InvalidOperationException(
-                    "A primitive color family has an empty name.");
+                throw new InvalidOperationException("A primitive color family has an empty name.");
             }
 
             // Also validates the HEX value.

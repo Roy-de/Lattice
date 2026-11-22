@@ -9,5 +9,5 @@ public sealed class GeneratedColorTheme
     public string Background { get; init; } = string.Empty;
 
     // Family -> Tone level -> HEX value
-    public Dictionary<string, Dictionary<int, string>> Primitives { get; init; } = new();
+    public Dictionary<string, Dictionary<int, string>> Primitives { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
