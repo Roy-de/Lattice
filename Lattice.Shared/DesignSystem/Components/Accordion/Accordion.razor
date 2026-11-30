@@ -1,4 +1,6 @@
-﻿
+﻿@using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.DesignSystem.Components.Icons
+
 @namespace Lattice.Shared.DesignSystem.Components.Accordion
 
 <div @ref="_rootElement"
@@ -25,7 +27,6 @@
                         aria-expanded="@expanded.ToString().ToLowerInvariant()"
                         aria-controls="@panelId"
                         data-expanded="@ToAria(expanded)"
-                        aria-hidden="@ToAria(!expanded)"
                         aria-disabled="@(!CanToggle(item)).ToString().ToLowerInvariant()"
                         disabled="@(!CanToggle(item))"
                         @onclick="() => ToggleItem(item.Id)">
@@ -36,37 +37,35 @@
                     }
                     else if (!string.IsNullOrWhiteSpace(item.LeadingIcon))
                     {
-                        <span class="accordion__leading-icon"
-                              data-icon="@item.LeadingIcon"
-                              aria-hidden="true">
-                            @item.LeadingIcon
-                        </span>
+                        
+                        <Icon Name="@item.LeadingIcon"
+                              Size="18"
+                              aria-hidden="true"
+                              Stroke="currentColor"
+                              StrokeWidth="1.8"
+                              Class="accordion__leading-icon" />
                     }
 
                     <span class="accordion__header-content">
-                        <span class="accordion__title">
-                            @item.Title
-                        </span>
+                            <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.H6">
+                                
+                                @item.Title
+                            </Lattice.Shared.DesignSystem.Components.Text.Text>
 
                         @if (!string.IsNullOrWhiteSpace(item.Description))
                         {
-                            <span class="accordion__description">
+                            <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body2">
                                 @item.Description
-                            </span>
+                            </Lattice.Shared.DesignSystem.Components.Text.Text>
                         }
                     </span>
 
-                    <span class="accordion__indicator"
-                          aria-hidden="true">
-                        <svg viewBox="0 0 24 24"
-                             fill="none"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6 9L12 15L18 9"
-                                  stroke="currentColor"
-                                  stroke-width="1.8"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round" />
-                        </svg>
+                    <span class="accordion__indicator" aria-hidden="true">
+                        <Icon Name="chevron-down"
+                              Size="18"
+                              Stroke="currentColor"
+                              StrokeWidth="1.8"
+                              Class="accordion__indicator-icon" />
                     </span>
                 </button>
             </h3>
@@ -74,17 +73,29 @@
             <div id="@panelId"
                  class="accordion__panel"
                  data-accordion-panel
-                 data-expanded="@expanded.ToString().ToLowerInvariant()"
+                 data-expanded="@ToAria(expanded)"
                  role="region"
                  aria-labelledby="@GetTriggerId(item.Id)"
-                 aria-hidden="@(!expanded).ToString().ToLowerInvariant()"
-                 inert="@(!expanded)">
+                 aria-hidden="@ToAria(!expanded)">
 
-                <div class="accordion__content">
+                <div class="accordion__panel-inner">
+
                     @if (ItemContent is not null)
                     {
-                        @ItemContent(item)
+                        <div class="accordion__content-viewport">
+                            <div class="accordion__content">
+                                @ItemContent(item)
+                            </div>
+                        </div>
                     }
+
+                    @if (ItemActions is not null)
+                    {
+                        <div class="accordion__actions">
+                            @ItemActions(item)
+                        </div>
+                    }
+
                 </div>
             </div>
         </section>

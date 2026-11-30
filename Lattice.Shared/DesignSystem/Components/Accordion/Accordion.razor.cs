@@ -40,6 +40,9 @@ public partial class Accordion : ComponentBase, IAsyncDisposable
     public RenderFragment<AccordionItem>? ItemContent { get; set; }
 
     [Parameter]
+    public RenderFragment<AccordionItem>? ItemActions { get; set; }
+
+    [Parameter]
     public RenderFragment<AccordionItem>? HeaderLeadingContent { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]

@@ -42,7 +42,7 @@ public partial class InAppBrowserPage : ContentPage
 
     private async void OnMoreClicked(object sender, EventArgs e)
     {
-        string? action = await DisplayActionSheet(
+        string? action = await DisplayActionSheetAsync(
             "Browser options",
             "Cancel",
             null,
@@ -86,7 +86,7 @@ public partial class InAppBrowserPage : ContentPage
         EventArgs e)
     {
         if (sender is VisualElement element)
-            await element.ScaleTo(0.9, 80, Easing.CubicOut);
+            await element.ScaleToAsync(0.9, 80, Easing.CubicOut);
     }
 
     private async void OnFloatingButtonReleased(
@@ -94,6 +94,6 @@ public partial class InAppBrowserPage : ContentPage
         EventArgs e)
     {
         if (sender is VisualElement element)
-            await element.ScaleTo(1, 120, Easing.CubicOut);
+            await element.ScaleToAsync(1, 120, Easing.CubicOut);
     }
 }

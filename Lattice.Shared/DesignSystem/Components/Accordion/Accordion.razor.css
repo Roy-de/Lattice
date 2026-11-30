@@ -117,14 +117,11 @@
             var(--motion-easing-standard);
 }
 
-.accordion__indicator svg {
+.accordion__indicator-icon {
     display: block;
-    width: 18px;
-    height: 18px;
 }
 
-.accordion__item[data-expanded="true"]
-.accordion__indicator {
+.accordion__item[data-expanded="true"] .accordion__indicator {
     transform: rotate(180deg);
 }
 
@@ -135,15 +132,68 @@
 .accordion__panel {
     height: 0;
     overflow: hidden;
-    will-change: height;
+}
+
+.accordion__panel-inner {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Scrollable content */
+.accordion__content-viewport {
+    position: relative;
+
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+
+    padding: 0 16px;
 }
 
 .accordion__content {
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    gap: 12px;
 
-    padding: 0 0 16px;
+    min-width: 0;
+    padding: 12px 0 16px;
+}
+
+/* Actions remain outside the scrollable viewport */
+.accordion__actions {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 20px 16px 16px;
+}
+
+/* Fade separating content and actions */
+.accordion__actions::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 20px;
+
+    background: linear-gradient(
+            to bottom,
+            transparent,
+            var(--surface-primary)
+    );
+
+    transform: translateY(-100%);
+    pointer-events: none;
 }
 
 /* =========================================

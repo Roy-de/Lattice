@@ -1,0 +1,89 @@
+﻿.paragraph {
+    display: flex;
+    flex-direction: column;
+    gap: var(--paragraph-gap, 12px);
+    margin: 0;
+}
+
+/* Sizes */
+
+.paragraph--small {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.paragraph--medium {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.paragraph--large {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Weights */
+
+.paragraph--regular {
+    font-weight: 400;
+}
+
+.paragraph--medium.paragraph--medium {
+    font-weight: 500;
+}
+
+.paragraph--semibold {
+    font-weight: 600;
+}
+
+/* Spacing */
+
+.paragraph--spacing-none {
+    margin-block: 0;
+}
+
+.paragraph--spacing-compact {
+    margin-block: 0 8px;
+}
+
+.paragraph--spacing-normal {
+    margin-block: 0 16px;
+}
+
+.paragraph--spacing-relaxed {
+    margin-block: 0 24px;
+}
+
+/* Alignment */
+
+.paragraph--align-start {
+    text-align: start;
+}
+
+.paragraph--align-center {
+    text-align: center;
+}
+
+.paragraph--align-end {
+    text-align: end;
+}
+
+.paragraph--align-justify {
+    text-align: justify;
+}
+
+/* Clamping */
+
+.paragraph--clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.paragraph--clamped {
+    -webkit-line-clamp: var(--paragraph-max-lines, 3);
+}
+
+.paragraph--medium.paragraph--medium {
+    font-weight: 500;
+}

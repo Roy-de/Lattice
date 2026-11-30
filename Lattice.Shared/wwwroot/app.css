@@ -148,6 +148,24 @@ h1:focus {
 .design-system-content .ds-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 99px; color: #35604f; background: #e7f0eb; font-size: 11px; font-weight: 700; }
 .design-system-content .ds-empty { padding: 42px; border: 1px dashed #ccd1c9; border-radius: 12px; color: #777973; background: #fbfcfa; text-align: center; }
 
+.accordion-demo__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+}
+
+.accordion-demo__actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    gap: 8px;
+    width: 100%;
+}
+
 @media (max-width: 700px) {
     .design-system-content .design-system-page,
     .design-system-content .colors-page,

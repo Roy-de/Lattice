@@ -4,8 +4,8 @@
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Buttons
 @using Lattice.Shared.DesignSystem.Components.Text
-@using Lattice.Shared.Navigation
 @using Lattice.Shared.DesignSystem.Components.Accordion
+@using Lattice.Shared.DesignSystem.Components.Paragraph
 @inherits LayoutComponentBase
 
 <div class="ds-showcase">
@@ -217,90 +217,114 @@
             <Accordion State="_accordionState">
 
                 <ItemContent Context="item">
-
                     @if (item.Id == "personal")
                     {
-                        <div class="accordion-demo__content">
-                            <Text Variant="TextVariant.Body2">
-                                Your personal information is used to manage your account
-                                and personalize your experience.
+                        <Paragraph Size="ParagraphSize.Small">
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
+                            </Text>
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
                             </Text>
 
-                            <div class="accordion-demo__actions">
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Solid"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="Edit profile"
-                                    OnClick="EditProfile"/>
-
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Outline"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="View details"
-                                    OnClick="ViewProfile"/>
-                            </div>
-                        </div>
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
+                            </Text>
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
+                            </Text>
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
+                            </Text>
+                            <Text>
+                                This is a long description of the personal information
+                                section. It can contain multiple paragraphs and other
+                                components. When the content exceeds the available
+                                height, this area becomes scrollable.
+                            </Text>
+                        </Paragraph>
                     }
                     else if (item.Id == "security")
                     {
-                        <div class="accordion-demo__content">
-                            <Text Variant="TextVariant.Body2">
-                                Manage your password, authentication methods and
-                                account security preferences.
-                            </Text>
-
-                            <div class="accordion-demo__actions">
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Solid"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="Change password"
-                                    OnClick="ChangePassword"/>
-
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Ghost"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="Security log"
-                                    OnClick="ViewSecurityLog"/>
-                            </div>
-                        </div>
+                        <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body2">
+                            Manage your password, authentication methods and
+                            account security preferences.
+                        </Lattice.Shared.DesignSystem.Components.Text.Text>
                     }
                     else if (item.Id == "notifications")
                     {
-                        <div class="accordion-demo__content">
-                            <Text Variant="TextVariant.Body2">
-                                Choose how you receive account updates, payment
-                                notifications and important announcements.
-                            </Text>
-
-                            <div class="accordion-demo__actions">
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Solid"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="Configure"
-                                    OnClick="ConfigureNotifications"/>
-
-                                <Buttons
-                                    Variant="ButtonVariant.Primary"
-                                    Appearance="ButtonAppearance.Outline"
-                                    Size="ButtonSize.Small"
-                                    Shape="ButtonShape.Pill"
-                                    Label="Notification history"
-                                    OnClick="ViewNotifications"/>
-                            </div>
-                        </div>
+                        <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body2">
+                            Choose how you receive account updates, payment
+                            notifications and important announcements.
+                        </Lattice.Shared.DesignSystem.Components.Text.Text>
                     }
-
                 </ItemContent>
+
+                <ItemActions Context="item">
+                    @if (item.Id == "personal")
+                    {
+                        <Buttons Label="Edit profile"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Solid"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="EditProfile"/>
+
+                        <Buttons Label="View details"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Outline"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="ViewProfile"/>
+                    }
+                    else if (item.Id == "security")
+                    {
+                        <Buttons Label="Change password"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Solid"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="ChangePassword"/>
+
+                        <Buttons Label="Security log"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Ghost"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="ViewSecurityLog"/>
+                    }
+                    else if (item.Id == "notifications")
+                    {
+                        <Buttons Label="Configure"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Solid"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="ConfigureNotifications"/>
+
+                        <Buttons Label="Notification history"
+                                 Variant="ButtonVariant.Primary"
+                                 Appearance="ButtonAppearance.Outline"
+                                 Size="ButtonSize.Small"
+                                 Shape="ButtonShape.Pill"
+                                 OnClick="ViewNotifications"/>
+                    }
+                </ItemActions>
 
             </Accordion>
 
@@ -658,10 +682,28 @@
             AnimationDuration = 200
         });
 
-    private void EditProfile() { }
-    private void ViewProfile() { }
-    private void ChangePassword() { }
-    private void ViewSecurityLog() { }
-    private void ConfigureNotifications() { }
-    private void ViewNotifications() { }
+    private void EditProfile()
+    {
+    }
+
+    private void ViewProfile()
+    {
+    }
+
+    private void ChangePassword()
+    {
+    }
+
+    private void ViewSecurityLog()
+    {
+    }
+
+    private void ConfigureNotifications()
+    {
+    }
+
+    private void ViewNotifications()
+    {
+    }
+
 }
