@@ -1,6 +1,7 @@
-﻿using Lattice.Shared.DesignSystem.Colors;
-using Lattice.Shared.DesignSystem.Semantics;
-using Lattice.Shared.DesignSystem.Typography;
+﻿
+using Lattice.DesignSystem.DesignSystem.Colors;
+using Lattice.DesignSystem.DesignSystem.Semantics;
+using Lattice.DesignSystem.DesignSystem.Typography;
 using Microsoft.Extensions.Logging;
 
 namespace Lattice.Shared.Services;

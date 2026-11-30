@@ -2,37 +2,26 @@
 const buttonListeners = new WeakMap();
 
 export function initialize(button) {
-    if (!button || buttonListeners.has(button)) {
-        return;
-    }
+    if (!button || buttonListeners.has(button)) return;
 
     const handlePointerDown = (event) => {
-        // Only respond to the primary pointer button.
-        if (event.button !== 0 || button.disabled) {
-            return;
-        }
+        if (event.button !== 0 || button.disabled) return;
 
         createRipple(button, event);
     };
 
-    const handlePointerEnter = (event) => {
-        const rect = button.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        button.style.setProperty("--hover-x", `${x}px`);
-        button.style.setProperty("--hover-y", `${y}px`);
-    };
-
     button.addEventListener("pointerdown", handlePointerDown);
-    button.addEventListener("pointerenter", handlePointerEnter);
 
     buttonListeners.set(button, {
-        handlePointerDown,
-        handlePointerEnter
+        handlePointerDown
     });
 }
+
+export function focus(button) {
+    button?.focus({ preventScroll: true });
+}
+
+// ── Ripple ────────────────────────────────────────────
 
 function createRipple(button, event) {
     const rect = button.getBoundingClientRect();
@@ -40,11 +29,9 @@ function createRipple(button, event) {
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
-    // Find the farthest corner from the pointer.
     const maxX = Math.max(x, rect.width - x);
     const maxY = Math.max(y, rect.height - y);
 
-    // Calculate a diameter large enough to cover the button.
     const diameter = 2 * Math.hypot(maxX, maxY);
 
     const ripple = document.createElement("span");
@@ -59,42 +46,17 @@ function createRipple(button, event) {
 
     button.appendChild(ripple);
 
-    ripple.addEventListener("animationend", () => {
-        ripple.remove();
-    }, { once: true });
+    ripple.addEventListener(
+        "animationend",
+        () => ripple.remove(),
+        { once: true }
+    );
 }
 
-export function dispose(button) {
-    if (!button) {
-        return;
-    }
+// ── Width animation ───────────────────────────────────
 
-    const listeners = buttonListeners.get(button);
-
-    if (listeners) {
-        button.removeEventListener(
-            "pointerdown",
-            listeners.handlePointerDown
-        );
-
-        button.removeEventListener(
-            "pointerenter",
-            listeners.handlePointerEnter
-        );
-
-        buttonListeners.delete(button);
-    }
-    
-
-    // Remove any ripple animations still running.
-    button.querySelectorAll(".ripple").forEach(ripple => {
-        ripple.remove();
-    });
-}
 export function captureWidth(button) {
-    if (!button) {
-        return;
-    }
+    if (!button) return;
 
     const width = button.getBoundingClientRect().width;
 
@@ -102,31 +64,35 @@ export function captureWidth(button) {
 }
 
 export function animateWidth(button) {
-    if (!button) {
+    if (!button) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        button.style.width = "";
         return;
     }
 
     const currentWidth = button.getBoundingClientRect().width;
 
-    // Temporarily allow the button to assume its natural width.
     button.style.width = "auto";
 
     const targetWidth = button.getBoundingClientRect().width;
 
-    // Restore its original width.
+    if (Math.abs(targetWidth - currentWidth) < 1) {
+        button.style.width = "";
+        return;
+    }
+
     button.style.width = `${currentWidth}px`;
 
-    // Force the browser to register the starting width.
+    // Force layout before starting the transition.
     button.offsetWidth;
 
-    requestAnimationFrame(() => {
-        button.style.width = `${targetWidth}px`;
-    });
+    let completed = false;
 
-    const handleTransitionEnd = (event) => {
-        if (event.propertyName !== "width") {
-            return;
-        }
+    const cleanup = () => {
+        if (completed) return;
+
+        completed = true;
 
         button.style.width = "";
 
@@ -136,5 +102,45 @@ export function animateWidth(button) {
         );
     };
 
-    button.addEventListener("transitionend", handleTransitionEnd);
+    const handleTransitionEnd = (event) => {
+        if (
+            event.target === button &&
+            event.propertyName === "width"
+        ) {
+            cleanup();
+        }
+    };
+
+    button.addEventListener(
+        "transitionend",
+        handleTransitionEnd
+    );
+
+    requestAnimationFrame(() => {
+        button.style.width = `${targetWidth}px`;
+    });
+
+    // Fallback if the transition event never fires.
+    setTimeout(cleanup, 450);
+}
+
+// ── Cleanup ───────────────────────────────────────────
+
+export function dispose(button) {
+    if (!button) return;
+
+    const listeners = buttonListeners.get(button);
+
+    if (listeners) {
+        button.removeEventListener(
+            "pointerdown",
+            listeners.handlePointerDown
+        );
+
+        buttonListeners.delete(button);
+    }
+
+    button.querySelectorAll(".ripple").forEach(r => r.remove());
+
+    button.style.width = "";
 }

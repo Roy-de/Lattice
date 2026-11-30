@@ -50,14 +50,14 @@
 
     <ItemGroup>
         <!-- App Icon -->
-        
+
         <!-- Installed application Icons -->
         <EmbeddedResource Include="Resources\Icons\**\*.svg" />
 
         <!--Colors -->
         <EmbeddedResource Include="Resources\Colors\**\*.json" LogicalName="Colors/%(RecursiveDir)%(Filename)%(Extension)" />
-	
-	<EmbeddedResource Include="Resources\Motion\**\*.json" LogicalName="Motion/%(RecursiveDir)%(Filename)%(Extension)" />
+
+        <EmbeddedResource Include="Resources\Motion\**\*.json" LogicalName="Motion/%(RecursiveDir)%(Filename)%(Extension)" />
 
         <!-- Installed application Fonts -->
         <EmbeddedResource Include="Resources\Fonts\**\*.tff" LogicalName="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
@@ -68,11 +68,12 @@
         <!-- Images -->
         <MauiImage Include="Resources\Images\*" />
         <MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
+        
 
         <!--Custom colors-->
         <MauiAsset Include="Resources\Colors\**\*.json" LogicalName="Colors/%(RecursiveDir)%(Filename)%(Extension)" />
 
-	<MauiAsset Include="Resources\Motion\**\*.json" LogicalName="Motion/%(RecursiveDir)%(Filename)%(Extension)" />
+        <MauiAsset Include="Resources\Motion\**\*.json" LogicalName="Motion/%(RecursiveDir)%(Filename)%(Extension)" />
 
         <!-- Custom Fonts -->
         <MauiAsset Include="Resources\Fonts\**\*.ttf" LogicalName="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
@@ -93,39 +94,36 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Lattice.Shared\Lattice.Shared.csproj" />
+        <ProjectReference Include="..\Lattice.DesignSystem\Lattice.DesignSystem.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <Content Update="wwwroot\Fonts\ledger.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Remove="Resources\Fonts\**" />
-      <Content Update="wwwroot\Fonts\ledger.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Update="wwwroot\Fonts\saas.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
+        <Content Update="wwwroot\Fonts\ledger.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Remove="Resources\Fonts\**" />
+        <Content Update="wwwroot\Fonts\ledger.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\Fonts\saas.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
     </ItemGroup>
 
     <ItemGroup>
-      <MauiXaml Remove="Resources\Fonts\**" />
+        <MauiXaml Remove="Resources\Fonts\**" />
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Remove="Resources\Fonts\**" />
+        <Compile Remove="Resources\Fonts\**" />
     </ItemGroup>
 
     <ItemGroup>
-      <AndroidAarLibrary Remove="Resources\Fonts\**" />
+        <AndroidAarLibrary Remove="Resources\Fonts\**" />
     </ItemGroup>
 
     <ItemGroup>
-      <None Remove="Resources\Fonts\**" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Services\" />
+        <None Remove="Resources\Fonts\**" />
     </ItemGroup>
 
 </Project>

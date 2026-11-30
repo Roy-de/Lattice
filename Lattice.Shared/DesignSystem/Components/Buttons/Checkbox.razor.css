@@ -1,0 +1,208 @@
+﻿/* =========================================
+   CHECKBOX
+========================================= */
+
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    position: relative;
+
+    cursor: pointer;
+    user-select: none;
+
+    color: inherit;
+    font: inherit;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.checkbox.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =========================================
+   NATIVE INPUT
+========================================= */
+
+.checkbox__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* =========================================
+   CONTROL
+========================================= */
+
+.checkbox__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    background: transparent;
+    border: 1.5px solid var(--border-default);
+
+    transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            box-shadow 180ms ease,
+            transform 180ms ease;
+}
+
+/* =========================================
+   CHECKMARK
+========================================= */
+
+.checkbox__checkmark {
+    width: 75%;
+    height: 75%;
+
+    color: var(--surface-primary);
+
+    opacity: 0;
+    transform:
+            translate(var(--checkbox-icon-x, 0.5px),
+            var(--checkbox-icon-y, 1.5px))
+            scale(0.5);
+    transition:
+            opacity 160ms ease,
+            transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================
+   CHECKED STATE
+========================================= */
+
+.checkbox__input:checked + .checkbox__control {
+    background: var(--button-primary-background-solid);
+    border-color: var(--button-primary-background-solid);
+}
+
+.checkbox--accent .checkbox__input:checked + .checkbox__control {
+    background: var(--button-accent-background-solid);
+    border-color: var(--button-accent-background-solid);
+}
+
+.checkbox__input:checked + .checkbox__control .checkbox__checkmark,
+.checkbox.is-indeterminate .checkbox__checkmark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* =========================================
+   FOCUS
+========================================= */
+
+.checkbox__input:focus-visible + .checkbox__control {
+    outline: 2px solid var(--button-primary-background-solid);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   HOVER
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .checkbox:not(.is-disabled):hover .checkbox__control {
+        border-color: var(--button-primary-background-solid);
+    }
+    
+    .checkbox--accent:not(.is-disabled):hover .checkbox__control {
+        border-color: var(--button-accent-background-solid);
+    }
+}
+
+/* =========================================
+   ACTIVE
+========================================= */
+
+.checkbox:not(.is-disabled):active .checkbox__control {
+    transform: scale(0.94);
+}
+
+/* =========================================
+   DISABLED
+========================================= */
+
+.checkbox__input:disabled + .checkbox__control {
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SIZES
+========================================= */
+
+.checkbox--small .checkbox__control {
+    --checkbox-icon-x: 0.5px;
+    --checkbox-icon-y: 1px;
+    width: 16px;
+    height: 16px;
+}
+
+.checkbox--medium .checkbox__control {
+    --checkbox-icon-x: 0.5px;
+    --checkbox-icon-y: 1.5px;
+    width: 20px;
+    height: 20px;
+}
+
+.checkbox--large .checkbox__control {
+    --checkbox-icon-x: 1px;
+    --checkbox-icon-y: 2px;
+    width: 24px;
+    height: 24px;
+}
+
+/* =========================================
+   SHAPE
+========================================= */
+
+.checkbox--square .checkbox__control {
+    border-radius: 0;
+}
+
+.checkbox--rounded .checkbox__control {
+    border-radius: var(--radius-md, 5px);
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.checkbox__label {
+    line-height: 1.4;
+}
+
+.checkbox__input:checked + .checkbox__control .checkbox__checkmark,
+.checkbox.is-indeterminate .checkbox__checkmark {
+    opacity: 1;
+    transform:
+            translate(var(--checkbox-icon-x, 0.5px),
+            var(--checkbox-icon-y, 1.5px))
+            scale(1);
+}
+
+.checkbox.is-indeterminate .checkbox__control {
+    background: var(--button-primary-background-solid);
+    border-color: var(--button-primary-background-solid);
+}
+
+.checkbox--accent.is-indeterminate .checkbox__control {
+    background: var(--button-accent-background-solid);
+    border-color: var(--button-accent-background-solid);
+}

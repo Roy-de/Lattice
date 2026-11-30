@@ -1,7 +1,10 @@
 ﻿
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.Navigation
 @inherits LayoutComponentBase
+@inject IInAppBrowserService BrowserService
 
 <div class="ds-showcase">
 
@@ -163,28 +166,51 @@
 
         <div class="ds-type-list">
             <p class="display">Display — Garamond / Vadodara</p>
-            <p class="h1">Heading 1 — Geist</p>
-            <p class="h2">Heading 2 — Geist</p>
-            <p class="h3">Heading 3 — Geist</p>
-            <p class="h4">Heading 4 — Geist</p>
-            <p class="h5">Heading 5 — Geist</p>
-            <p class="h6">Heading 6 — Geist</p>
-            <p class="h7">Heading 7 — Geist</p>
+            <Text Variant="TextVariant.H1">Heading 1 — Geist</Text>
+            <Text Variant="TextVariant.H2">Heading 2 — Geist</Text>
+            <Text Variant="TextVariant.H3">Heading 3 — Geist</Text>
+            <Text Variant="TextVariant.H4">Heading 4 — Geist</Text>
+            <Text Variant="TextVariant.H5">Heading 5 — Geist</Text>
+            <Text Variant="TextVariant.H6">Heading 6 — Geist</Text>
+            <Text Variant="TextVariant.H7">Heading 7 — Geist</Text>
+            
+            <Text Variant="TextVariant.Body1">Body 1 — Vadodara</Text>
+            <Text Variant="TextVariant.Body2">Body 2 — Vadodara</Text>
+            <Text Variant="TextVariant.Body3">Body 3 — Vadodara</Text>
 
-            <p class="body1">Body 1 — Vadodara</p>
-            <p class="body2">Body 2 — Vadodara</p>
-            <p class="body3">Body 3 — Vadodara</p>
+            <Text Variant="TextVariant.Button1">Button 1</Text>
+            <Text Variant="TextVariant.Button2">Button 2</Text>
+            <Text Variant="TextVariant.Button3">Button 3</Text>
 
-            <button class="button1">Button 1</button>
-            <button class="button2">Button 2</button>
-            <button class="button3">Button 3</button>
+            <Text Variant="TextVariant.Caption1">Caption 1</Text>
+            <Text Variant="TextVariant.Caption2">Caption 2</Text>
 
-            <p class="caption1">Caption 1</p>
-            <p class="caption2">Caption 2</p>
+            <Text Variant="TextVariant.NumberLg">1,234.56</Text>
+            <Text Variant="TextVariant.NumberMd">1,234.56</Text>
+            <Text Variant="TextVariant.NumberSm">1,234.56</Text>
+            
+            <Text Variant="TextVariant.Eyebrow">
+                FOUNDATIONS / TYPOGRAPHY
+            </Text>
 
-            <p class="number-sm">1,234.56</p>
-            <p class="number-md">1,234.56</p>
-            <p class="number-lg">1,234.56</p>
+            <Text Variant="TextVariant.Body2"
+                  Href="https://learn.microsoft.com"
+                  Target="_blank">
+                Microsoft documentation
+            </Text>
+            
+            <Text Variant="TextVariant.Body2"
+                  Href="https://learn.microsoft.com"
+                  OpenInApp="true"
+                  Target="_blank">
+                Microsoft documentation In App
+            </Text>
+
+            <Text Variant="TextVariant.Body2"
+                  Href="/settings"
+                  Disabled="true">
+                Settings
+            </Text>
         </div>
     </section>
 
@@ -207,13 +233,6 @@
         </div>
     </section>
     
-    <Buttons
-        Variant="ButtonVariant.Primary"
-        Appearance="ButtonAppearance.Solid"
-        Size="ButtonSize.Medium"
-        Shape="ButtonShape.Pill"
-        LeadingIcon="scan"/>
-    
     <div class="demo-container">
 
         <Buttons
@@ -232,15 +251,146 @@
             <p>Processing your order</p>
         }
 
-        <button @onclick="ResetDemo">
-            Reset demo
-        </button>
+        <Buttons
+            Variant="ButtonVariant.Accent"
+            Appearance="ButtonAppearance.Ghost"
+            Size="ButtonSize.Medium"
+            Shape="ButtonShape.Pill"
+            Label="Reset Demo"
+            OnClick="ResetDemo" />
+
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;">
+
+    <ButtonGroup
+        Size="ButtonSize.Medium"
+        AccessibleLabel="Text alignment"
+        @bind-SelectedValue="_alignment"
+        SelectionMode="ButtonGroupSelectionMode.Single"
+        SelectedAppearance="ButtonAppearance.Solid"
+        UnselectedAppearance="ButtonAppearance.Ghost2">
+
+        <Buttons
+            LeadingIcon="align-left"
+            AccessibleLabel="Align left"
+            SelectionValue="left"
+            Position="ButtonGroupPosition.Left" />
+
+        <Buttons
+            LeadingIcon="align-center"
+            AccessibleLabel="Align center"
+            SelectionValue="center"
+            Position="ButtonGroupPosition.Middle" />
+
+        <Buttons
+            LeadingIcon="align-right"
+            AccessibleLabel="Align right"
+            SelectionValue="right"
+            Position="ButtonGroupPosition.Right" />
+
+    </ButtonGroup>
+
+    <ButtonGroup
+        Layout="ButtonGroupLayout.Connected"
+        SelectionMode="ButtonGroupSelectionMode.Multiple"
+        SelectedValues="@_selectedFormats"
+        SelectedValuesChanged="@(values => _selectedFormats = values)"
+        SelectedAppearance="ButtonAppearance.Solid"
+        UnselectedAppearance="ButtonAppearance.Outline"
+        Variant="ButtonVariant.Primary">
+
+        <Buttons Label="Bold"
+                 LeadingIcon="bold"
+                 SelectionValue="bold"
+                 Position="ButtonGroupPosition.Left" />
+
+        <Buttons Label="Italic"
+                 LeadingIcon="italic"
+                 SelectionValue="italic"
+                 Position="ButtonGroupPosition.Middle" />
+
+        <Buttons Label="Underline"
+                 LeadingIcon="underline"
+                 SelectionValue="underline"
+                 Position="ButtonGroupPosition.Right" />
+
+    </ButtonGroup>
+
+    <ButtonGroup
+        Layout="ButtonGroupLayout.Tabbed"
+        SelectionMode="ButtonGroupSelectionMode.Single"
+        @bind-SelectedValue="_selectedFormatsTabbed"
+        SelectedAppearance="ButtonAppearance.Solid"
+        UnselectedAppearance="ButtonAppearance.Ghost"
+        Variant="ButtonVariant.Primary">
+
+        <Buttons Label="Bold"
+                 LeadingIcon="bold"
+                 SelectionValue="bold"
+                 Position="ButtonGroupPosition.Left" />
+
+        <Buttons Label="Italic"
+                 LeadingIcon="italic"
+                 SelectionValue="italic"
+                 Position="ButtonGroupPosition.Middle" />
+
+        <Buttons Label="Underline"
+                 LeadingIcon="underline"
+                 SelectionValue="underline"
+                 Position="ButtonGroupPosition.Right" />
+
+    </ButtonGroup>
+
+    <Toggle 
+        Size="ButtonSize.Large"
+        Variant="ButtonVariant.Accent"
+        @bind-Pressed="_notificationsEnabled" />
+    
+    <Checkbox Label="Notifications"
+              @bind-Checked="_notificationsEnabled2" />
+
+    <Checkbox Label="Notifications"
+              Size="ButtonSize.Large"
+              Variant="ButtonVariant.Accent"
+              @bind-Checked="_notificationsEnabled2" />
+    
+    <Checkbox Label="Select all"
+              Checked="@allSelected"
+              Indeterminate="@someSelected"
+              CheckedChanged="HandleSelectAll" />
 
     </div>
 
 </div>
 
 @code {
+    
+    private string? _alignment = "left";
+    private bool _notificationsEnabled = true;
+    private bool _notificationsEnabled2 = true;
+    
+    private IReadOnlyCollection<string> _selectedFormats = new HashSet<string> { "bold" };
+    private string? _selectedFormatsTabbed = "bold";
+    
+    private List<(string Name, bool Selected)> items = new List<(string, bool)>
+    {
+        ("apple", false),
+        ("banana", true),
+        ("cherry", false),
+    };
+
+    private bool allSelected => items.Count > 0 && items.All(x => x.Selected);
+
+    private bool someSelected => items.Any(x => x.Selected) && !allSelected;
+
+    private void HandleSelectAll(bool selected)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            items[i] = (items[i].Name, selected);
+        }
+    }
+    
     private static readonly int[] Tones =
     [
         50, 100, 200, 300, 400, 500,
@@ -374,4 +524,5 @@
         IsLoading = false;
         IsOrderPlaced = false;
     }
+    
 }

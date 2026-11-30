@@ -1,0 +1,28 @@
+﻿<button type="button"
+        class="@CssClass"
+        style="@Style"
+        role="switch"
+        aria-checked="@AriaChecked"
+        aria-label="@AccessibleLabel"
+        disabled="@Disabled"
+        title="@Tooltip"
+        @attributes="AdditionalAttributes"
+        @onclick="HandleClickAsync">
+
+    <span class="toggle__track" aria-hidden="true">
+        <span class="toggle__thumb"></span>
+    </span>
+
+    @if (ChildContent is not null)
+    {
+        <span class="toggle__label">
+            @ChildContent
+        </span>
+    }
+    else if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="toggle__label">
+            @Label
+        </span>
+    }
+</button>

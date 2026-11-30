@@ -1,9 +1,5 @@
 ﻿
 .button {
-    --hover-x: 50%;
-    --hover-y: 50%;
-    --button-hover-fill: transparent;
-
     position: relative;
     overflow: hidden;
     isolation: isolate;
@@ -13,157 +9,321 @@
     justify-content: center;
 
     box-sizing: border-box;
+
+    background: var(--button-background, transparent);
+    color: var(--button-text, currentColor);
+
+    border: 2px solid var(--button-border, transparent);
     border-radius: 999px;
-    border: none;
+
     line-height: normal;
     cursor: pointer;
 
     transition:
             width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            background-color 220ms ease,
+            color 220ms ease,
+            border-color 220ms ease,
             transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
             box-shadow 180ms ease;
 }
 
-/* =========================================
-   CURSOR-ORIGIN HOVER FILL
-========================================= */
-
-.button::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-
-    background: var(--button-hover-fill);
-
-    clip-path: circle(
-            0% at var(--hover-x) var(--hover-y)
-    );
-
-    transition:
-            clip-path 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.button:hover:not(:disabled)::before {
-    clip-path: circle(
-            150% at var(--hover-x) var(--hover-y)
-    );
-}
-
-/* Keep outline border visible above the fill */
-.button--outline::before {
-    inset: 2px;
-    border-radius: inherit;
-}
-
-/* =========================================
-   PRIMARY BUTTON
-========================================= */
-
-/* Solid */
-.button--primary.button--solid {
-    background: var(--button-primary-background-solid);
-    color: var(--button-primary-text-solid);
-}
-
-.button--primary.button--solid:hover:not(:disabled) {
-    --button-hover-fill: var(--button-primary-hover-solid);
-}
-
-/* Outline */
-.button--primary.button--outline {
-    background: var(--button-primary-background-outline);
-    color: var(--button-primary-text-outline);
-    border: 2px solid var(--button-primary-text-outline);
-}
-
-.button--primary.button--outline:hover:not(:disabled) {
-    --button-hover-fill: var(--button-primary-hover-outline);
-}
-
-/* Ghost */
-.button--primary.button--ghost {
-    background: var(--button-primary-background-ghost);
-    color: var(--button-primary-text-ghost);
-}
-
-.button--primary.button--ghost:hover:not(:disabled) {
-    --button-hover-fill: var(--button-primary-hover-ghost);
-}
-
-/* Ghost2 */
-.button--primary.button--ghost2 {
-    background: var(--button-primary-background-hover);
-    color: var(--button-primary-text-hover);
-}
-
-.button--primary.button--ghost2:hover:not(:disabled) {
-    --button-hover-fill: var(--button-primary-hover-hover);
-}
-
-/* =========================================
-   ACCENT BUTTON
-========================================= */
-
-/* Solid */
-.button--accent.button--solid {
-    background: var(--button-accent-background-solid);
-    color: var(--button-accent-text-solid);
-}
-
-.button--accent.button--solid:hover:not(:disabled) {
-    --button-hover-fill: var(--button-accent-hover-solid);
-}
-
-/* Outline */
-.button--accent.button--outline {
-    background: var(--button-accent-background-outline);
-    color: var(--button-accent-text-outline);
-    border: 2px solid var(--button-accent-text-outline);
-}
-
-.button--accent.button--outline:hover:not(:disabled) {
-    --button-hover-fill: var(--button-accent-hover-outline);
-}
-
-/* Ghost */
-.button--accent.button--ghost {
-    background: var(--button-accent-background-ghost);
-    color: var(--button-accent-text-ghost);
-}
-
-.button--accent.button--ghost:hover:not(:disabled) {
-    --button-hover-fill: var(--button-accent-hover-ghost);
-}
-
-/* Ghost2 */
-.button--accent.button--ghost2 {
-    background: var(--button-accent-background-hover);
-    color: var(--button-accent-text-hover);
-}
-
-.button--accent.button--ghost2:hover:not(:disabled) {
-    --button-hover-fill: var(--button-accent-hover-hover);
-}
-
-/* =========================================
-   BUTTON CONTENT
-========================================= */
+/* Content stays above ripple effects */
 
 .button > :not(.ripple) {
     position: relative;
     z-index: 1;
 }
 
-/* Press interaction */
-.button:active:not(:disabled) {
-    transform: scale(0.95);
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+/* SOLID */
+
+.button--primary.button--solid {
+    --button-background: var(--button-primary-background-solid);
+    --button-text: var(--button-primary-text-solid);
+    --button-border: var(--button-primary-background-solid);
 }
 
-/* Disabled state */
-.button:disabled {
-    cursor: not-allowed;
+
+/* OUTLINE */
+
+.button--primary.button--outline {
+    --button-background: var(--button-primary-background-outline);
+    --button-text: var(--button-primary-text-outline);
+    --button-border: var(--button-primary-text-outline);
+}
+
+
+/* GHOST */
+
+.button--primary.button--ghost {
+    --button-background: var(--button-primary-background-ghost);
+    --button-text: var(--button-primary-text-ghost);
+    --button-border: transparent;
+}
+
+
+/* GHOST 2 */
+
+.button--primary.button--ghost2 {
+    --button-background: var(--button-primary-background-hover);
+    --button-text: var(--button-primary-text-hover);
+    --button-border: transparent;
+}
+
+/* =========================================
+   ACCENT BUTTON
+========================================= */
+
+/* SOLID */
+
+.button--accent.button--solid {
+    --button-background: var(--button-accent-background-solid);
+    --button-text: var(--button-accent-text-solid);
+    --button-border: var(--button-accent-background-solid);
+}
+
+/* OUTLINE */
+
+.button--accent.button--outline {
+    --button-background: var(--button-accent-background-outline);
+    --button-text: var(--button-accent-text-outline);
+    --button-border: var(--button-accent-text-outline);
+}
+
+
+/* GHOST */
+
+.button--accent.button--ghost {
+    --button-background: var(--button-accent-background-ghost);
+    --button-text: var(--button-accent-text-ghost);
+    --button-border: transparent;
+}
+
+/* GHOST 2 */
+
+.button--accent.button--ghost2 {
+    --button-background: var(--button-accent-background-hover);
+    --button-text: var(--button-accent-text-hover);
+    --button-border: transparent;
+}
+
+
+/* =========================================
+   SHAPES
+========================================= */
+
+.button--pill {
+    border-radius: 999px;
+}
+
+.button--rounded {
+    border-radius: var(--radius-md, 10px);
+}
+
+/* =========================================
+   SIZING
+========================================= */
+
+.button--full-width {
+    width: 100%;
+}
+
+.button--icon-only {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+}
+
+/* =========================================
+   ICONS
+========================================= */
+
+.button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.button__icon svg {
+    display: block;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.button__label-viewport {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+.button__label {
+    display: block;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+/* =========================================
+   BADGE
+========================================= */
+
+.button__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 16px;
+    min-height: 16px;
+
+    padding: 2px 6px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.button__badge--default {
+    background: var(--badge-background, currentColor);
+    color: var(--badge-text, inherit);
+}
+
+/* =========================================
+   SELECTED / PRESSED
+========================================= */
+
+.button.is-selected {
+    box-shadow:
+            inset 0 0 0 2px
+            var(--button-selected-ring, currentColor);
+}
+
+.button--toggle {
+    user-select: none;
+}
+
+/* =========================================
+   LOADING / BUSY
+========================================= */
+
+.button.is-loading,
+.button.is-busy {
+    cursor: progress;
+}
+
+.button__spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    animation: button-spinner 800ms linear infinite;
+}
+
+/* =========================================
+   GROUP SELECTION ANIMATION
+========================================= */
+
+.button--group-selected {
+    background: transparent;
+    position: relative;
+    isolation: isolate;
+}
+
+/* The animated selection surface */
+
+.button--group-selected::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    border-radius: inherit;
+
+    background: var(--button-background);
+
+    transform: scaleX(0.72);
+    opacity: 0;
+
+    animation:
+            button-group-selection-enter
+            420ms
+            cubic-bezier(0.16, 1, 0.3, 1)
+            forwards;
+
+    pointer-events: none;
+}
+
+/* Keep the button content above the selection surface */
+
+.button--group-selected > :not(.ripple) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Direction of expansion */
+
+/* Left option: expand from right to left */
+
+.button--group-left.button--group-selected::before {
+    transform-origin: right center;
+}
+
+/* Middle option: expand from center */
+
+.button--group-middle.button--group-selected::before {
+    transform-origin: center center;
+}
+
+/* Right option: expand from left to right */
+
+.button--group-right.button--group-selected::before {
+    transform-origin: left center;
+}
+
+/* Elastic entrance */
+
+@keyframes button-group-selection-enter {
+
+    0% {
+        transform: scaleX(0.72);
+        opacity: 0.75;
+    }
+
+    65% {
+        transform: scaleX(1.06);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+@keyframes button-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* =========================================
@@ -172,11 +332,13 @@
 
 .button ::deep .ripple {
     position: absolute;
+
     border-radius: 50%;
 
     background: rgba(255, 255, 255, 0.35);
 
     transform: scale(0);
+
     animation: button-ripple 800ms ease-out forwards;
 
     pointer-events: none;
@@ -196,43 +358,72 @@
 }
 
 /* =========================================
-   LOADING SPINNER
+   PRESS INTERACTION
 ========================================= */
 
-.button__spinner {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    animation: button-spinner 800ms linear infinite;
+.button:active:not(:disabled) {
+    transform: scale(0.95);
 }
 
-@keyframes button-spinner {
-    from {
-        transform: rotate(0deg);
-    }
+.button.button--group-item {
+    transform: none !important;
+}
 
-    to {
-        transform: rotate(360deg);
-    }
+.button.button--group-item:active:not(:disabled) {
+    transform: none !important;
 }
 
 /* =========================================
-   LABEL
+   FOCUS
 ========================================= */
 
-.button__label-viewport {
-    display: inline-flex;
-    align-items: center;
-    overflow: hidden;
-    min-width: 0;
+.button:focus-visible {
+    outline: 2px solid var(--border-focus, currentColor);
+    outline-offset: 3px;
 }
 
-.button__label {
-    display: block;
-    white-space: nowrap;
-    line-height: 1.4;
+/* =========================================
+   DISABLED
+========================================= */
+
+.button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   BUTTON GROUP POSITIONS
+========================================= */
+
+/* Standalone */
+
+.button--group-standalone {
+    border-radius: 999px;
+}
+/* Left */
+.button--group-left {
+    border-radius: 999px 0 0 999px;
+    padding-left: 12px;
+    padding-right: 8px;
+}
+
+/* Middle */
+.button--group-middle {
+    border-radius: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* Right */
+.button--group-right {
+    border-radius: 0 999px 999px 0;
+    padding-left: 8px;
+    padding-right: 12px;
+}
+
+.button--group-middle,
+.button--group-right {
+    border-left-color: transparent;
 }
 
 /* =========================================
@@ -268,15 +459,74 @@
 }
 
 /* =========================================
+   HOVER INTERACTIONS
+   Only devices with genuine hover support
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .button:active:not(:disabled) {
+        filter: brightness(0.94);
+    }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    /* PRIMARY */
+
+    .button--primary.button--solid:hover:not(:disabled) {
+        background: var(--button-primary-hover-solid);
+        --button-border: var(--button-primary-hover-solid);
+    }
+
+    .button--primary.button--outline:hover:not(:disabled) {
+        background: var(--button-primary-hover-solid);
+        color: var(--button-primary-text-solid);
+        border-color: var(--button-primary-hover-solid);
+    }
+
+    .button--primary.button--ghost:hover:not(:disabled) {
+        background: var(--button-primary-background-outline);
+        color: var(--button-primary-text-outline);
+        border-color: var(--button-primary-text-outline);
+    }
+
+    .button--primary.button--ghost2:hover:not(:disabled) {
+        background: var(--button-primary-hover-hover);
+    }
+
+    /* ACCENT */
+
+    .button--accent.button--solid:hover:not(:disabled) {
+        background: var(--button-accent-hover-solid);
+        --button-border: var(--button-accent-hover-solid);
+    }
+
+    .button--accent.button--outline:hover:not(:disabled) {
+        background: var(--button-accent-hover-solid);
+        color: var(--button-accent-text-solid);
+        border-color: var(--button-accent-hover-solid);
+    }
+
+    .button--accent.button--ghost:hover:not(:disabled) {
+        background: var(--button-accent-background-outline);
+        color: var(--button-accent-text-outline);
+        border-color: var(--button-accent-text-outline);
+    }
+
+    .button--accent.button--ghost2:hover:not(:disabled) {
+        background: var(--button-accent-hover-hover);
+    }
+}
+
+/* =========================================
    REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .button {
-        transition: none;
-    }
 
-    .button::before {
+    .button {
         transition: none;
     }
 
@@ -294,5 +544,11 @@
 
     .button ::deep .ripple {
         animation-duration: 1ms;
+    }
+
+    .button--group-selected::before {
+        animation: none;
+        transform: none;
+        opacity: 1;
     }
 }

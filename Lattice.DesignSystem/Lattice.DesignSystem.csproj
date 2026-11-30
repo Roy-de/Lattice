@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Lattice.DesignSystem</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+      <PackageReference Include="AspNetCore.SassCompiler" Version="1.106.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.0"/>
+      <PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.20" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="DesignSystem\" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Fonts\ledger.json" />
+    <_ContentIncludedByDefault Remove="Fonts\saas.json" />
+    <_ContentIncludedByDefault Remove="Resource\Colors\lattice.json" />
+    <_ContentIncludedByDefault Remove="Resource\Fonts\lattice.json" />
+    <_ContentIncludedByDefault Remove="Resource\Fonts\ledger.json" />
+    <_ContentIncludedByDefault Remove="Resource\Semantics\semantics.json" />
+    <_ContentIncludedByDefault Remove="Resource\Themes\lattice.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resource/**/*">
+      <LogicalName>Lattice.DesignSystem.Resource/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

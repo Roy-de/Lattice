@@ -1,1 +1,98 @@
 ﻿
+/* =========================================
+   BUTTON GROUP
+========================================= */
+
+.button-group {
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--button-group-gap, 0px);
+    position: relative;
+    max-width: 100%;
+    transform: none !important;
+}
+
+/* =========================================
+   TABBED BUTTON GROUP
+========================================= */
+
+/* =========================================
+   TABBED BUTTON GROUP
+========================================= */
+
+.button-group--tabbed {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--button-group-gap, 4px);
+
+    width: auto;
+    padding: 0;
+
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg, 999px);
+
+    background: var(--surface-secondary);
+    box-sizing: border-box;
+}
+
+/* Each button remains independent */
+.button-group--tabbed > ::deep .button {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+}
+
+/* =========================================
+   CONNECTED BUTTON GROUP
+========================================= */
+
+.button-group--horizontal:not(.button-group--tabbed) > ::deep .button {
+    flex-shrink: 0;
+}
+
+.button-group--horizontal:not(.button-group--tabbed) > ::deep .button:not(:first-child) {
+    margin-left: -2px;
+}
+
+.button-group--vertical {
+    flex-direction: column;
+}
+
+.button-group--vertical:not(.button-group--tabbed) > ::deep .button:not(:first-child) {
+    margin-top: -2px;
+}
+
+/* =========================================
+   FULL WIDTH
+========================================= */
+
+.button-group--full-width {
+    display: flex;
+    width: 100%;
+}
+
+.button-group--stretch > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.button-group--wrap {
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   SELECTION AND FOCUS
+========================================= */
+
+.button-group:has(> ::deep .button + .button) {
+    isolation: isolate;
+}
+
+.button-group > ::deep .button:focus-visible {
+    z-index: 2;
+}
+
+.button-group__item {
+    display: contents;
+}

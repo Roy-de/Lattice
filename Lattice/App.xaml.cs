@@ -1,14 +1,20 @@
-﻿namespace Lattice;
+﻿using System.Diagnostics;
+
+namespace Lattice;
 
 public partial class App : Application
 {
-    public App()
+    private readonly AppShell _appShell;
+    public App(AppShell appShell)
     {
         InitializeComponent();
+        _appShell = appShell;
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new MainPage()) { Title = "Lattice" };
+        Debug.WriteLine($"[App] Root page: {_appShell.GetType().FullName}");
+
+        return new Window(_appShell) { Title = "Lattice" };
     }
 }

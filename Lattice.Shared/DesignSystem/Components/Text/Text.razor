@@ -1,0 +1,98 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Text
+
+@DynamicContent
+
+@code {
+    private RenderFragment DynamicContent => builder =>
+    {
+        var sequence = 0;
+
+        builder.OpenElement(sequence++, ResolvedElement);
+
+        builder.AddAttribute(sequence++, "class", CssClass);
+
+        if (!string.IsNullOrWhiteSpace(Id))
+            builder.AddAttribute(sequence++, "id", Id);
+
+        if (!string.IsNullOrWhiteSpace(ResolvedStyle))
+            builder.AddAttribute(sequence++, "style", ResolvedStyle);
+
+        if (!string.IsNullOrWhiteSpace(Title))
+            builder.AddAttribute(sequence++, "title", Title);
+
+        if (!string.IsNullOrWhiteSpace(Role))
+            builder.AddAttribute(sequence++, "role", Role);
+
+        if (!string.IsNullOrWhiteSpace(AccessibleLabel))
+            builder.AddAttribute(sequence++, "aria-label", AccessibleLabel);
+
+        if (TabIndex.HasValue)
+            builder.AddAttribute(sequence++, "tabindex", TabIndex.Value);
+        else if (Disabled && !string.IsNullOrWhiteSpace(Href))
+            builder.AddAttribute(sequence++, "tabindex", -1);
+
+        if (!string.IsNullOrWhiteSpace(Href) && !Disabled)
+        {
+            if (!OpenInApp)
+            {
+                builder.AddAttribute(sequence++, "href", Href);
+
+                if (!string.IsNullOrWhiteSpace(Target))
+                    builder.AddAttribute(sequence++, "target", Target);
+                
+                var resolvedRel = Target == "_blank" && string.IsNullOrWhiteSpace(Rel)
+                    ? "noopener noreferrer"
+                    : Rel;
+
+                if (!string.IsNullOrWhiteSpace(resolvedRel))
+                    builder.AddAttribute(sequence++, "rel", resolvedRel);
+
+                if (!string.IsNullOrWhiteSpace(Download))
+                    builder.AddAttribute(sequence++, "download", Download);
+            }
+        }
+
+        if (Disabled)
+            builder.AddAttribute(sequence++, "aria-disabled", "true");
+        
+        if (!Disabled && OpenInApp)
+        {
+            builder.AddAttribute(
+                sequence++,
+                "onclick",
+                EventCallback.Factory.Create<MouseEventArgs>(
+                    this,
+                    HandleLinkClickAsync));
+
+            builder.AddEventPreventDefaultAttribute(
+                sequence++,
+                "onclick",
+                true);
+        }
+        else if (OnClick.HasDelegate && !Disabled)
+        {
+            builder.AddAttribute(
+                sequence++,
+                "onclick",
+                OnClick);
+        }
+
+        if (AdditionalAttributes is not null)
+        {
+            foreach (var attribute in AdditionalAttributes)
+            {
+                if (IsReservedAttribute(attribute.Key))
+                    continue;
+
+                builder.AddAttribute(sequence++, attribute.Key, attribute.Value);
+            }
+        }
+
+        if (ChildContent is not null)
+            builder.AddContent(sequence++, ChildContent);
+        else
+            builder.AddContent(sequence++, Value);
+
+        builder.CloseElement();
+    };
+}

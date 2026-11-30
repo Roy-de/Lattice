@@ -1,55 +1,117 @@
-﻿@using Lattice.Shared.DesignSystem.Components.Icons
+﻿
+@using Lattice.Shared.DesignSystem.Components.Icons
 @namespace Lattice.Shared.DesignSystem.Components.Buttons
 
 <button
     @ref="_buttonElement"
+
+    @attributes="AdditionalAttributes"
+
     type="@Type"
     class="@CssClass"
-    style="@($"{SizeStyle} {Style}")"
-    disabled="@(Disabled || Loading)"
-    aria-busy="@Loading"
-    aria-label="@AccessibleLabel"
-    @onclick="HandleClickAsync"
-    @attributes="AdditionalAttributes">
+    style="@ResolvedStyle"
 
-    @if (Loading)
+    disabled="@IsDisabled"
+
+    name="@Name"
+    value="@Value"
+    form="@Form"
+    
+    title="@Tooltip"
+
+    aria-busy="@(IsBusy ? "true" : "false")"
+    aria-disabled="@(IsDisabled ? "true" : null)"
+    
+    role="@ResolvedRole"
+    aria-checked="@ResolvedAriaChecked"
+    aria-pressed="@ResolvedAriaPressed"
+    tabindex="@ResolvedTabIndex"
+
+    aria-label="@(AccessibleLabel ?? (IsIconOnly ? Tooltip : null))"
+    aria-describedby="@AriaDescribedBy"
+    aria-labelledby="@AriaLabelledBy"
+    aria-controls="@AriaControls"
+    aria-expanded="@(AriaExpanded?.ToString().ToLowerInvariant())"
+    aria-haspopup="@AriaHasPopup"
+
+    @onclick="HandleClickAsync">
+
+    @if (IsBusy)
     {
-        <span @key="@($"spinner-{Label}")" class="button__spinner" aria-hidden="true">
-            <Icon Name="loader-circle" Size="@IconSize" StrokeWidth="@StrokeSize" />
+        <span class="button__spinner" aria-hidden="true">
+            <Icon
+                Name="loader-circle"
+                Size="@ResolvedIconSize"
+                StrokeWidth="@StrokeSize" />
         </span>
-    }
-    else if (!string.IsNullOrWhiteSpace(LeadingIcon))
-    {
-        <span
-            @key="@($"icon-{LeadingIcon}")"
-            class="button__icon button__icon--leading button__element-enter">
-            <Icon Name="@LeadingIcon" Size="@IconSize" StrokeWidth="@StrokeSize" />
-        </span>
-    }
 
-    @if (!string.IsNullOrWhiteSpace(Label) || ChildContent is not null)
-    {
-        <span class="button__label-viewport">
-            <span
-                @key="Label"
-                class="@($"{TypographyClass} button__label button__element-enter")">
-
-                @if (ChildContent is not null)
-                {
-                    @ChildContent
-                }
-                else
-                {
-                    @Label
-                }
+        @if (LoadingContent is not null)
+        {
+            @LoadingContent
+        }
+        else if (!string.IsNullOrWhiteSpace(LoadingText))
+        {
+            <span class="button__label-viewport">
+                <span class="@($"{TypographyClass} button__label button__element-enter")">
+                    @LoadingText
+                </span>
             </span>
-        </span>
+        }
+        else if (!string.IsNullOrWhiteSpace(Label))
+        {
+            <span class="button__label-viewport">
+                <span class="@($"{TypographyClass} button__label")">
+                    @Label
+                </span>
+            </span>
+        }
+        else if (ChildContent is not null)
+        {
+            <span class="button__label-viewport">
+                @ChildContent
+            </span>
+        }
     }
-    @if (!Loading && !string.IsNullOrWhiteSpace(TrailingIcon))
+    else
     {
-        <span class="button__icon button__icon--trailing">
-            <Icon Name="@TrailingIcon" Size="@IconSize" />
-        </span>
+        @if (!string.IsNullOrWhiteSpace(LeadingIcon))
+        {
+            <span class="button__icon button__icon--leading button__element-enter">
+                <Icon
+                    Name="@LeadingIcon"
+                    Size="@ResolvedIconSize"
+                    StrokeWidth="@StrokeSize" />
+            </span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Label) || ChildContent is not null)
+        {
+            <span class="button__label-viewport">
+                <span @key="Label"
+                      class="@($"{TypographyClass} button__label button__element-enter")">
+
+                    @if (ChildContent is not null)
+                    {
+                        @ChildContent
+                    }
+                    else
+                    {
+                        @Label
+                    }
+
+                </span>
+            </span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(TrailingIcon))
+        {
+            <span class="button__icon button__icon--trailing button__element-enter">
+                <Icon
+                    Name="@TrailingIcon"
+                    Size="@ResolvedIconSize"
+                    StrokeWidth="@StrokeSize" />
+            </span>
+        }
     }
 
 </button>

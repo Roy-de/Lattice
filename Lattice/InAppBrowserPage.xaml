@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Lattice.InAppBrowserPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid>
+
+        <!-- Web content -->
+        <WebView
+            x:Name="Browser"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <!-- Floating browser controls -->
+       
+        <!-- Floating browser controls -->
+        <Grid
+            ColumnDefinitions="Auto,*,Auto"
+            VerticalOptions="Start"
+            HorizontalOptions="Fill"
+            Margin="16,16,16,0"
+            ZIndex="1">
+
+            <!-- Back -->
+            <Border
+                Grid.Column="0"
+                WidthRequest="36"
+                HeightRequest="36"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Shadow="{Shadow Brush=Black, Offset='0,3', Radius=10, Opacity=0.18}">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackClicked" />
+                </Border.GestureRecognizers>
+
+                <Grid Padding="0">
+                    <Path
+                        Data="M15,18 L9,12 L15,6"
+                        Stroke="#111111"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeLineJoin="Round"
+                        WidthRequest="12"
+                        HeightRequest="12"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        TranslationX="1.5" />
+                </Grid>
+            </Border>
+
+            <!-- More -->
+            <Border
+                Grid.Column="2"
+                WidthRequest="36"
+                HeightRequest="36"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Shadow="{Shadow Brush=Black, Offset='0,3', Radius=10, Opacity=0.18}">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMoreClicked" />
+                </Border.GestureRecognizers>
+
+                <Grid Padding="0">
+                    <Path
+                        Data="M12,5 A1,1 0 1,0 12,7 A1,1 0 1,0 12,5 M12,11 A1,1 0 1,0 12,13 A1,1 0 1,0 12,11 M12,17 A1,1 0 1,0 12,19 A1,1 0 1,0 12,17"
+                        Fill="#111111"
+                        WidthRequest="4"
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        TranslationX="1"
+                        TranslationY="0.5" />
+                </Grid>
+            </Border>
+
+        </Grid>
+        
+    </Grid>
+
+</ContentPage>

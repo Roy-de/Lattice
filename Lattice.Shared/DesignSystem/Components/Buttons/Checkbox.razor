@@ -1,0 +1,45 @@
+﻿@using Lattice.Shared.DesignSystem.Components.Icons
+
+<label class="@CssClass"
+       style="@Style">
+
+    <input type="checkbox"
+           @ref="_inputElement"
+           class="checkbox__input"
+           id="@Id"
+           name="@Name"
+           value="@Value"
+           checked="@Checked"
+           disabled="@Disabled"
+           required="@Required"
+           aria-label="@AccessibleLabel"
+           aria-describedby="@AriaDescribedBy"
+           @attributes="AdditionalAttributes"
+           @onchange="HandleChangeAsync" />
+
+    <span class="checkbox__control" aria-hidden="true">
+        @if (Checked || IsIndeterminate)
+        {
+            <Icon Name="@IconName"
+                  Size="@IconSize"
+                  Stroke="var(--surface-primary)"
+                  Fill="none"
+                  StrokeWidth="4"
+                  Class="checkbox__checkmark"
+                  Decorative="true" />
+        }
+    </span>
+
+    @if (ChildContent is not null)
+    {
+        <span class="checkbox__label">
+            @ChildContent
+        </span>
+    }
+    else if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="checkbox__label">
+            @Label
+        </span>
+    }
+</label>

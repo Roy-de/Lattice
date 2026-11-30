@@ -1,13 +1,12 @@
 ﻿
-@using Lattice.Shared.DesignSystem.Colors
-@using Lattice.Shared.DesignSystem.Semantics
-@using Lattice.Shared.DesignSystem.Typography
-@using Lattice.Shared.DesignSystem.Typography.Model
+@using Lattice.DesignSystem.DesignSystem.Colors
+@using Lattice.DesignSystem.DesignSystem.Semantics
+@using Lattice.DesignSystem.DesignSystem.Typography
+@using Lattice.DesignSystem.DesignSystem.Typography.Model
 @using Microsoft.Extensions.Logging
 
 @inject ColorInitializer ColorInitializer
 @inject ColorRegistry ColorRegistry
-@inject ColorToneGenerator ColorToneGenerator
 @inject PrimitiveColorCssGenerator PrimitiveColorCssGenerator
 @inject PrimitiveColorCssRegistry PrimitiveColorCssRegistry
 
@@ -74,7 +73,9 @@ else
 
             Logger.LogInformation(
                 "Lattice resource initialization completed");
+            
         }
+        
         catch (Exception ex)
         {
             Logger.LogError(

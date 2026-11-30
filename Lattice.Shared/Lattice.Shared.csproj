@@ -90,6 +90,11 @@
     <ItemGroup>
       <_ContentIncludedByDefault Remove="Fonts\ledger.json" />
       <_ContentIncludedByDefault Remove="Fonts\saas.json" />
+      <_ContentIncludedByDefault Remove="Resource\Colors\lattice.json" />
+      <_ContentIncludedByDefault Remove="Resource\Fonts\lattice.json" />
+      <_ContentIncludedByDefault Remove="Resource\Fonts\ledger.json" />
+      <_ContentIncludedByDefault Remove="Resource\Semantics\semantics.json" />
+      <_ContentIncludedByDefault Remove="Resource\Themes\lattice.json" />
     </ItemGroup>
 
     <ItemGroup>
@@ -105,6 +110,14 @@
       <EmbeddedResource Include="Resource/**/*">
         <LogicalName>Lattice.Shared.Resource/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    </ItemGroup>
+    
+    <ItemGroup>
+        <ProjectReference Include="..\Lattice.DesignSystem\Lattice.DesignSystem.csproj" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <AdditionalFiles Include="DesignSystem\Components\Text\Text.razor" />
     </ItemGroup>
 
 </Project>
