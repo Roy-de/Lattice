@@ -1,0 +1,162 @@
+﻿
+.accordion {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: var(--content-primary);
+}
+
+/* =========================================
+   ITEM
+========================================= */
+
+.accordion__item {
+    min-width: 0;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.accordion__item:first-child {
+    border-top: 1px solid var(--border-default);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.accordion__heading {
+    margin: 0;
+    font: inherit;
+}
+
+.accordion__trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+
+    padding: 16px 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    color: inherit;
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+            color var(--motion-duration-fast)
+            var(--motion-easing-standard);
+}
+
+.accordion__trigger:hover:not(:disabled) {
+    color: var(--content-primary);
+}
+
+.accordion__trigger:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--shape-radius-sm);
+}
+
+.accordion__trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* =========================================
+   HEADER CONTENT
+========================================= */
+
+.accordion__leading-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordion__header-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.accordion__title {
+    color: var(--content-primary);
+    font: inherit;
+}
+
+.accordion__description {
+    color: var(--content-secondary);
+    font: inherit;
+}
+
+/* =========================================
+   EXPANSION INDICATOR
+========================================= */
+
+.accordion__indicator {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    color: var(--icon-secondary);
+
+    transition:
+            transform var(--motion-duration-normal)
+            var(--motion-easing-standard);
+}
+
+.accordion__indicator svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.accordion__item[data-expanded="true"]
+.accordion__indicator {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   CONTENT PANEL
+========================================= */
+
+.accordion__panel {
+    height: 0;
+    overflow: hidden;
+    will-change: height;
+}
+
+.accordion__content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    padding: 0 0 16px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .accordion__indicator,
+    .accordion__trigger {
+        transition: none;
+    }
+
+    .accordion__panel {
+        will-change: auto;
+    }
+}

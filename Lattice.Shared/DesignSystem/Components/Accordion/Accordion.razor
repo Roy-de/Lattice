@@ -1,0 +1,92 @@
+﻿
+@namespace Lattice.Shared.DesignSystem.Components.Accordion
+
+<div @ref="_rootElement"
+     id="@RootId"
+     class="@RootClass"
+     style="@Style"
+     data-accordion
+     @attributes="AdditionalAttributes">
+
+    @foreach (var item in State.Items)
+    {
+        var expanded = State.IsExpanded(item.Id);
+        var panelId = GetPanelId(item.Id);
+
+        <section @key="item.Id"
+                 class="accordion__item"
+                 data-accordion-item
+                 data-expanded="@expanded.ToString().ToLowerInvariant()">
+
+            <h3 class="accordion__heading">
+                <button type="button"
+                        class="accordion__trigger"
+                        id="@GetTriggerId(item.Id)"
+                        aria-expanded="@expanded.ToString().ToLowerInvariant()"
+                        aria-controls="@panelId"
+                        data-expanded="@ToAria(expanded)"
+                        aria-hidden="@ToAria(!expanded)"
+                        aria-disabled="@(!CanToggle(item)).ToString().ToLowerInvariant()"
+                        disabled="@(!CanToggle(item))"
+                        @onclick="() => ToggleItem(item.Id)">
+
+                    @if (HeaderLeadingContent is not null)
+                    {
+                        @HeaderLeadingContent(item)
+                    }
+                    else if (!string.IsNullOrWhiteSpace(item.LeadingIcon))
+                    {
+                        <span class="accordion__leading-icon"
+                              data-icon="@item.LeadingIcon"
+                              aria-hidden="true">
+                            @item.LeadingIcon
+                        </span>
+                    }
+
+                    <span class="accordion__header-content">
+                        <span class="accordion__title">
+                            @item.Title
+                        </span>
+
+                        @if (!string.IsNullOrWhiteSpace(item.Description))
+                        {
+                            <span class="accordion__description">
+                                @item.Description
+                            </span>
+                        }
+                    </span>
+
+                    <span class="accordion__indicator"
+                          aria-hidden="true">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 9L12 15L18 9"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+            </h3>
+
+            <div id="@panelId"
+                 class="accordion__panel"
+                 data-accordion-panel
+                 data-expanded="@expanded.ToString().ToLowerInvariant()"
+                 role="region"
+                 aria-labelledby="@GetTriggerId(item.Id)"
+                 aria-hidden="@(!expanded).ToString().ToLowerInvariant()"
+                 inert="@(!expanded)">
+
+                <div class="accordion__content">
+                    @if (ItemContent is not null)
+                    {
+                        @ItemContent(item)
+                    }
+                </div>
+            </div>
+        </section>
+    }
+</div>

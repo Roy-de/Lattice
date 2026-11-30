@@ -1,10 +1,12 @@
 ﻿
+@using Lattice.Shared.DesignSystem.Components.Accordion.Models
+@using Lattice.Shared.DesignSystem.Components.Accordion.States
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Buttons
 @using Lattice.Shared.DesignSystem.Components.Text
 @using Lattice.Shared.Navigation
+@using Lattice.Shared.DesignSystem.Components.Accordion
 @inherits LayoutComponentBase
-@inject IInAppBrowserService BrowserService
 
 <div class="ds-showcase">
 
@@ -17,7 +19,7 @@
         </div>
     </header>
 
-    <hr class="ds-rule" />
+    <hr class="ds-rule"/>
 
     @* =========================================================
        PRIMITIVE COLORS
@@ -60,7 +62,7 @@
         }
     </section>
 
-    <hr class="ds-rule" />
+    <hr class="ds-rule"/>
 
     @* =========================================================
        SEMANTIC COLORS
@@ -94,7 +96,7 @@
         }
     </section>
 
-    <hr class="ds-rule" />
+    <hr class="ds-rule"/>
 
     @* =========================================================
        SEMANTIC DIMENSIONS
@@ -154,7 +156,7 @@
         </div>
     </section>
 
-    <hr class="ds-rule" />
+    <hr class="ds-rule"/>
 
     @* =========================================================
        TYPOGRAPHY
@@ -173,7 +175,7 @@
             <Text Variant="TextVariant.H5">Heading 5 — Geist</Text>
             <Text Variant="TextVariant.H6">Heading 6 — Geist</Text>
             <Text Variant="TextVariant.H7">Heading 7 — Geist</Text>
-            
+
             <Text Variant="TextVariant.Body1">Body 1 — Vadodara</Text>
             <Text Variant="TextVariant.Body2">Body 2 — Vadodara</Text>
             <Text Variant="TextVariant.Body3">Body 3 — Vadodara</Text>
@@ -188,7 +190,7 @@
             <Text Variant="TextVariant.NumberLg">1,234.56</Text>
             <Text Variant="TextVariant.NumberMd">1,234.56</Text>
             <Text Variant="TextVariant.NumberSm">1,234.56</Text>
-            
+
             <Text Variant="TextVariant.Eyebrow">
                 FOUNDATIONS / TYPOGRAPHY
             </Text>
@@ -198,7 +200,7 @@
                   Target="_blank">
                 Microsoft documentation
             </Text>
-            
+
             <Text Variant="TextVariant.Body2"
                   Href="https://learn.microsoft.com"
                   OpenInApp="true"
@@ -211,10 +213,101 @@
                   Disabled="true">
                 Settings
             </Text>
+
+            <Accordion State="_accordionState">
+
+                <ItemContent Context="item">
+
+                    @if (item.Id == "personal")
+                    {
+                        <div class="accordion-demo__content">
+                            <Text Variant="TextVariant.Body2">
+                                Your personal information is used to manage your account
+                                and personalize your experience.
+                            </Text>
+
+                            <div class="accordion-demo__actions">
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Solid"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="Edit profile"
+                                    OnClick="EditProfile"/>
+
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Outline"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="View details"
+                                    OnClick="ViewProfile"/>
+                            </div>
+                        </div>
+                    }
+                    else if (item.Id == "security")
+                    {
+                        <div class="accordion-demo__content">
+                            <Text Variant="TextVariant.Body2">
+                                Manage your password, authentication methods and
+                                account security preferences.
+                            </Text>
+
+                            <div class="accordion-demo__actions">
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Solid"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="Change password"
+                                    OnClick="ChangePassword"/>
+
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Ghost"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="Security log"
+                                    OnClick="ViewSecurityLog"/>
+                            </div>
+                        </div>
+                    }
+                    else if (item.Id == "notifications")
+                    {
+                        <div class="accordion-demo__content">
+                            <Text Variant="TextVariant.Body2">
+                                Choose how you receive account updates, payment
+                                notifications and important announcements.
+                            </Text>
+
+                            <div class="accordion-demo__actions">
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Solid"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="Configure"
+                                    OnClick="ConfigureNotifications"/>
+
+                                <Buttons
+                                    Variant="ButtonVariant.Primary"
+                                    Appearance="ButtonAppearance.Outline"
+                                    Size="ButtonSize.Small"
+                                    Shape="ButtonShape.Pill"
+                                    Label="Notification history"
+                                    OnClick="ViewNotifications"/>
+                            </div>
+                        </div>
+                    }
+
+                </ItemContent>
+
+            </Accordion>
+
         </div>
     </section>
 
-    <hr class="ds-rule" />
+    <hr class="ds-rule"/>
 
     @* =========================================================
        ICONS
@@ -225,14 +318,24 @@
         <h2 class="h3">Icons</h2>
 
         <div class="ds-icon-grid">
-            <div><Icon Name="house" Size="24" /><span>House</span></div>
-            <div><Icon Name="settings" Size="24" /><span>Settings</span></div>
-            <div><Icon Name="search" Size="24" /><span>Search</span></div>
-            <div><Icon Name="heart" Size="24" /><span>Heart</span></div>
-            <div><Icon Name="activity" Size="24" /><span>Activity</span></div>
+            <div>
+                <Icon Name="house" Size="24"/>
+                <span>House</span></div>
+            <div>
+                <Icon Name="settings" Size="24"/>
+                <span>Settings</span></div>
+            <div>
+                <Icon Name="search" Size="24"/>
+                <span>Search</span></div>
+            <div>
+                <Icon Name="heart" Size="24"/>
+                <span>Heart</span></div>
+            <div>
+                <Icon Name="activity" Size="24"/>
+                <span>Activity</span></div>
         </div>
     </section>
-    
+
     <div class="demo-container">
 
         <Buttons
@@ -244,7 +347,7 @@
             LeadingIcon="@ButtonIcon"
             Loading="@IsLoading"
             Disabled="@IsOrderPlaced"
-            OnClick="PlaceOrderAsync" />
+            OnClick="PlaceOrderAsync"/>
 
         @if (IsLoading)
         {
@@ -257,121 +360,122 @@
             Size="ButtonSize.Medium"
             Shape="ButtonShape.Pill"
             Label="Reset Demo"
-            OnClick="ResetDemo" />
+            OnClick="ResetDemo"/>
 
     </div>
     <div style="display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;">
 
-    <ButtonGroup
-        Size="ButtonSize.Medium"
-        AccessibleLabel="Text alignment"
-        @bind-SelectedValue="_alignment"
-        SelectionMode="ButtonGroupSelectionMode.Single"
-        SelectedAppearance="ButtonAppearance.Solid"
-        UnselectedAppearance="ButtonAppearance.Ghost2">
+        <ButtonGroup
+            Size="ButtonSize.Medium"
+            AccessibleLabel="Text alignment"
+            @bind-SelectedValue="_alignment"
+            SelectionMode="ButtonGroupSelectionMode.Single"
+            SelectedAppearance="ButtonAppearance.Solid"
+            UnselectedAppearance="ButtonAppearance.Ghost2">
 
-        <Buttons
-            LeadingIcon="align-left"
-            AccessibleLabel="Align left"
-            SelectionValue="left"
-            Position="ButtonGroupPosition.Left" />
+            <Buttons
+                LeadingIcon="align-left"
+                AccessibleLabel="Align left"
+                SelectionValue="left"
+                Position="ButtonGroupPosition.Left"/>
 
-        <Buttons
-            LeadingIcon="align-center"
-            AccessibleLabel="Align center"
-            SelectionValue="center"
-            Position="ButtonGroupPosition.Middle" />
+            <Buttons
+                LeadingIcon="align-center"
+                AccessibleLabel="Align center"
+                SelectionValue="center"
+                Position="ButtonGroupPosition.Middle"/>
 
-        <Buttons
-            LeadingIcon="align-right"
-            AccessibleLabel="Align right"
-            SelectionValue="right"
-            Position="ButtonGroupPosition.Right" />
+            <Buttons
+                LeadingIcon="align-right"
+                AccessibleLabel="Align right"
+                SelectionValue="right"
+                Position="ButtonGroupPosition.Right"/>
 
-    </ButtonGroup>
+        </ButtonGroup>
 
-    <ButtonGroup
-        Layout="ButtonGroupLayout.Connected"
-        SelectionMode="ButtonGroupSelectionMode.Multiple"
-        SelectedValues="@_selectedFormats"
-        SelectedValuesChanged="@(values => _selectedFormats = values)"
-        SelectedAppearance="ButtonAppearance.Solid"
-        UnselectedAppearance="ButtonAppearance.Outline"
-        Variant="ButtonVariant.Primary">
+        <ButtonGroup
+            Layout="ButtonGroupLayout.Connected"
+            SelectionMode="ButtonGroupSelectionMode.Multiple"
+            SelectedValues="@_selectedFormats"
+            SelectedValuesChanged="@(values => _selectedFormats = values)"
+            SelectedAppearance="ButtonAppearance.Solid"
+            UnselectedAppearance="ButtonAppearance.Outline"
+            Variant="ButtonVariant.Primary">
 
-        <Buttons Label="Bold"
-                 LeadingIcon="bold"
-                 SelectionValue="bold"
-                 Position="ButtonGroupPosition.Left" />
+            <Buttons Label="Bold"
+                     LeadingIcon="bold"
+                     SelectionValue="bold"
+                     Position="ButtonGroupPosition.Left"/>
 
-        <Buttons Label="Italic"
-                 LeadingIcon="italic"
-                 SelectionValue="italic"
-                 Position="ButtonGroupPosition.Middle" />
+            <Buttons Label="Italic"
+                     LeadingIcon="italic"
+                     SelectionValue="italic"
+                     Position="ButtonGroupPosition.Middle"/>
 
-        <Buttons Label="Underline"
-                 LeadingIcon="underline"
-                 SelectionValue="underline"
-                 Position="ButtonGroupPosition.Right" />
+            <Buttons Label="Underline"
+                     LeadingIcon="underline"
+                     SelectionValue="underline"
+                     Position="ButtonGroupPosition.Right"/>
 
-    </ButtonGroup>
+        </ButtonGroup>
 
-    <ButtonGroup
-        Layout="ButtonGroupLayout.Tabbed"
-        SelectionMode="ButtonGroupSelectionMode.Single"
-        @bind-SelectedValue="_selectedFormatsTabbed"
-        SelectedAppearance="ButtonAppearance.Solid"
-        UnselectedAppearance="ButtonAppearance.Ghost"
-        Variant="ButtonVariant.Primary">
+        <ButtonGroup
+            Layout="ButtonGroupLayout.Tabbed"
+            SelectionMode="ButtonGroupSelectionMode.Single"
+            Size="ButtonSize.Small"
+            @bind-SelectedValue="_selectedFormatsTabbed"
+            SelectedAppearance="ButtonAppearance.Solid"
+            UnselectedAppearance="ButtonAppearance.Ghost"
+            Variant="ButtonVariant.Primary">
 
-        <Buttons Label="Bold"
-                 LeadingIcon="bold"
-                 SelectionValue="bold"
-                 Position="ButtonGroupPosition.Left" />
+            <Buttons Label="Bold"
+                     LeadingIcon="bold"
+                     SelectionValue="bold"
+                     Position="ButtonGroupPosition.Left"/>
 
-        <Buttons Label="Italic"
-                 LeadingIcon="italic"
-                 SelectionValue="italic"
-                 Position="ButtonGroupPosition.Middle" />
+            <Buttons Label="Italic"
+                     LeadingIcon="italic"
+                     SelectionValue="italic"
+                     Position="ButtonGroupPosition.Middle"/>
 
-        <Buttons Label="Underline"
-                 LeadingIcon="underline"
-                 SelectionValue="underline"
-                 Position="ButtonGroupPosition.Right" />
+            <Buttons Label="Underline"
+                     LeadingIcon="underline"
+                     SelectionValue="underline"
+                     Position="ButtonGroupPosition.Right"/>
 
-    </ButtonGroup>
+        </ButtonGroup>
 
-    <Toggle 
-        Size="ButtonSize.Large"
-        Variant="ButtonVariant.Accent"
-        @bind-Pressed="_notificationsEnabled" />
-    
-    <Checkbox Label="Notifications"
-              @bind-Checked="_notificationsEnabled2" />
+        <Toggle
+            Size="ButtonSize.Large"
+            Variant="ButtonVariant.Accent"
+            @bind-Pressed="_notificationsEnabled"/>
 
-    <Checkbox Label="Notifications"
-              Size="ButtonSize.Large"
-              Variant="ButtonVariant.Accent"
-              @bind-Checked="_notificationsEnabled2" />
-    
-    <Checkbox Label="Select all"
-              Checked="@allSelected"
-              Indeterminate="@someSelected"
-              CheckedChanged="HandleSelectAll" />
+        <Checkbox Label="Notifications"
+                  @bind-Checked="_notificationsEnabled2"/>
+
+        <Checkbox Label="Notifications"
+                  Size="ButtonSize.Large"
+                  Variant="ButtonVariant.Accent"
+                  @bind-Checked="_notificationsEnabled2"/>
+
+        <Checkbox Label="Select all"
+                  Checked="@allSelected"
+                  Indeterminate="@someSelected"
+                  CheckedChanged="HandleSelectAll"/>
 
     </div>
 
 </div>
 
 @code {
-    
+
     private string? _alignment = "left";
     private bool _notificationsEnabled = true;
     private bool _notificationsEnabled2 = true;
-    
+
     private IReadOnlyCollection<string> _selectedFormats = new HashSet<string> { "bold" };
     private string? _selectedFormatsTabbed = "bold";
-    
+
     private List<(string Name, bool Selected)> items = new List<(string, bool)>
     {
         ("apple", false),
@@ -390,7 +494,7 @@
             items[i] = (items[i].Name, selected);
         }
     }
-    
+
     private static readonly int[] Tones =
     [
         50, 100, 200, 300, 400, 500,
@@ -441,8 +545,8 @@
         [
             "action-primary-background-rest",
             "action-primary-background-hover",
-        "action-primary-secondary-rest",
-        "action-primary-secondary-hover"
+            "action-primary-secondary-rest",
+            "action-primary-secondary-hover"
         ]),
 
         new("Feedback",
@@ -484,7 +588,7 @@
     private sealed record SemanticGroup(
         string Name,
         string[] Tokens);
-    
+
     private bool IsLoading { get; set; }
     private bool IsOrderPlaced { get; set; }
 
@@ -492,10 +596,9 @@
         IsLoading ? "Placing order" :
         IsOrderPlaced ? "Order placed" :
         "Place order";
-    
+
     private string ButtonIcon =>
-        IsOrderPlaced ? "check" :
-            "shopping-bag";
+        IsOrderPlaced ? "check" : "shopping-bag";
 
     private async Task PlaceOrderAsync()
     {
@@ -524,5 +627,41 @@
         IsLoading = false;
         IsOrderPlaced = false;
     }
-    
+
+    private readonly AccordionState _accordionState = new(
+        [
+            new AccordionItem
+            {
+                Id = "personal",
+                Title = "Personal information",
+                Description = "Your name, email and contact details",
+                LeadingIcon = "user",
+                DefaultExpanded = true
+            },
+            new AccordionItem
+            {
+                Id = "security",
+                Title = "Security",
+                Description = "Password and authentication"
+            },
+            new AccordionItem
+            {
+                Id = "notifications",
+                Title = "Notifications",
+                Description = "Manage your notification preferences"
+            }
+        ],
+        new AccordionOptions
+        {
+            SelectionMode = AccordionSelectionMode.Single,
+            AllowCollapse = true,
+            AnimationDuration = 200
+        });
+
+    private void EditProfile() { }
+    private void ViewProfile() { }
+    private void ChangePassword() { }
+    private void ViewSecurityLog() { }
+    private void ConfigureNotifications() { }
+    private void ViewNotifications() { }
 }
