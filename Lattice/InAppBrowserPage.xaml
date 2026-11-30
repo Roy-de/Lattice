@@ -38,18 +38,18 @@
                     <TapGestureRecognizer Tapped="OnBackClicked" />
                 </Border.GestureRecognizers>
 
-                <Grid Padding="0">
+                <Grid>
                     <Path
                         Data="M15,18 L9,12 L15,6"
+                        WidthRequest="14"
+                        HeightRequest="14"
                         Stroke="#111111"
-                        StrokeThickness="2"
+                        StrokeThickness="1.5"
                         StrokeLineCap="Round"
                         StrokeLineJoin="Round"
-                        WidthRequest="12"
-                        HeightRequest="12"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        TranslationX="1.5" />
+                        Aspect="Uniform" />
                 </Grid>
             </Border>
 
@@ -67,16 +67,16 @@
                     <TapGestureRecognizer Tapped="OnMoreClicked" />
                 </Border.GestureRecognizers>
 
-                <Grid Padding="0">
+                <Grid>
                     <Path
                         Data="M12,5 A1,1 0 1,0 12,7 A1,1 0 1,0 12,5 M12,11 A1,1 0 1,0 12,13 A1,1 0 1,0 12,11 M12,17 A1,1 0 1,0 12,19 A1,1 0 1,0 12,17"
-                        Fill="#111111"
-                        WidthRequest="4"
-                        HeightRequest="18"
+                        Stroke="#111111"
+                        StrokeThickness="1.5"
+                        WidthRequest="14"
+                        HeightRequest="14"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        TranslationX="1"
-                        TranslationY="0.5" />
+                        Aspect="Uniform" />
                 </Grid>
             </Border>
 

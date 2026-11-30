@@ -13,6 +13,10 @@ html, body {
     padding-top: 1.1rem;
 }
 
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
 h1:focus {
     outline: none;
 }
