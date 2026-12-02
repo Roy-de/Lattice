@@ -1,5 +1,4 @@
-﻿using Lattice.Shared.DesignSystem.Components.Buttons;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
@@ -91,14 +90,11 @@ public partial class Buttons : ComponentBase, IAsyncDisposable
 
     [Parameter] public EventCallback OnClick { get; set; }
     
-    private bool IsRadioOption =>
-        ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Single;
+    private bool IsRadioOption => ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Single;
 
-    private bool IsMultipleOption =>
-        ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Multiple;
+    private bool IsMultipleOption => ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Multiple;
 
-    private string ResolvedRole =>
-        IsRadioOption ? "radio" : "button";
+    private string ResolvedRole => IsRadioOption ? "radio" : "button";
 
     private bool? ResolvedAriaChecked =>
         IsRadioOption ? IsGroupSelected : null;
@@ -212,9 +208,7 @@ public partial class Buttons : ComponentBase, IAsyncDisposable
             $"button--group-{ResolvedPosition.ToString().ToLowerInvariant()}",
             ParentGroup is not null ? "button--group-item" : null,
             ParentGroup?.SelectionMode != ButtonGroupSelectionMode.None &&
-            IsGroupSelected
-                ? "button--group-selected"
-                : null,
+            IsGroupSelected ? "button--group-selected" : null,
 
             IsIconOnly ? "button--icon-only" : null,
             FullWidth ? "button--full-width" : null,

@@ -1,0 +1,453 @@
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.input {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+
+    color: var(--content-primary);
+    font-family: inherit;
+
+    transition:
+            opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.input__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    width: fit-content;
+
+    color: var(--content-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    cursor: default;
+    user-select: none;
+}
+
+.input__required {
+    color: var(--content-danger);
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* =========================================================
+   INPUT SURFACE
+   ========================================================= */
+
+.input__surface {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 90%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--surface-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--shape-radius-md);
+
+    transition:
+            background-color var(--motion-duration-fast) var(--motion-easing-standard),
+            border-color var(--motion-duration-fast) var(--motion-easing-standard),
+            box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* =========================================================
+   INPUT CONTROL
+   ========================================================= */
+
+.input__control {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    color: var(--content-primary);
+    background: transparent;
+    border: 0;
+    outline: 0;
+
+    font: inherit;
+    line-height: 1.5;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    caret-color: var(--action-primary-background-solid);
+
+    transition:
+            color var(--motion-duration-fast) var(--motion-easing-standard),
+            opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.input__control::placeholder {
+    color: var(--content-tertiary);
+    opacity: 1;
+}
+
+.input__control:focus {
+    outline: none;
+}
+
+.input__control:disabled {
+    color: var(--content-disabled);
+    cursor: not-allowed;
+}
+
+.input__control:read-only {
+    cursor: default;
+}
+
+/* Remove browser number input controls */
+
+.input__control::-webkit-inner-spin-button,
+.input__control::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.input__control[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Search input decoration */
+
+.input__control::-webkit-search-decoration,
+.input__control::-webkit-search-cancel-button,
+.input__control::-webkit-search-results-button,
+.input__control::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+}
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+
+.input__leading-icon,
+.input__trailing-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--icon-secondary);
+
+    transition:
+            color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.input__leading-icon {
+    margin-right: 10px;
+}
+
+.input__trailing-icon {
+    margin-left: 10px;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.input__action {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    color: var(--icon-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--shape-radius-sm);
+
+    cursor: pointer;
+
+    transition:
+            color var(--motion-duration-fast) var(--motion-easing-standard),
+            background-color var(--motion-duration-fast) var(--motion-easing-standard),
+            opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.input__action:hover:not(:disabled) {
+    color: var(--content-primary);
+    background: var(--surface-secondary);
+}
+
+.input__action:active:not(:disabled) {
+    opacity: 0.7;
+}
+
+.input__action:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.input__action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   SIZE: SMALL
+   ========================================================= */
+
+.input--small .input__surface {
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+}
+
+.input--small .input__control {
+    font-size: 13px;
+}
+
+.input--small .input__label {
+    font-size: 12px;
+}
+
+.input--small .input__leading-icon,
+.input--small .input__trailing-icon {
+    font-size: 14px;
+}
+
+.input--small .input__action {
+    width: 26px;
+    height: 26px;
+}
+
+/* =========================================================
+   SIZE: MEDIUM
+   ========================================================= */
+
+.input--medium .input__surface {
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+}
+
+.input--medium .input__control {
+    font-size: 14px;
+}
+
+.input--medium .input__label {
+    font-size: 13px;
+}
+
+.input--medium .input__action {
+    width: 30px;
+    height: 30px;
+}
+
+/* =========================================================
+   SIZE: LARGE
+   ========================================================= */
+
+.input--large .input__surface {
+    min-height: 52px;
+    padding: 0 16px;
+    gap: 10px;
+}
+
+.input--large .input__control {
+    font-size: 16px;
+}
+
+.input--large .input__label {
+    font-size: 14px;
+}
+
+.input--large .input__action {
+    width: 34px;
+    height: 34px;
+}
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.input__surface:hover:not(:has(.input__control:disabled)) {
+    border-color: var(--border-strong);
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.input__surface:focus-within {
+    border-color: var(--action-primary-background-solid);
+
+    box-shadow:
+            0 0 0 3px var(--focus-ring);
+}
+
+.input__surface:focus-within .input__leading-icon,
+.input__surface:focus-within .input__trailing-icon {
+    color: var(--content-primary);
+}
+
+/* =========================================================
+   FILLED
+   ========================================================= */
+
+.input.is-filled .input__surface {
+    background: var(--surface-primary);
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
+
+.input.is-disabled {
+    opacity: 0.65;
+}
+
+.input.is-disabled .input__surface {
+    background: var(--surface-secondary);
+    border-color: var(--border-default);
+    cursor: not-allowed;
+}
+
+.input.is-disabled .input__control {
+    cursor: not-allowed;
+}
+
+.input.is-disabled .input__label {
+    color: var(--content-disabled);
+}
+
+.input.is-disabled .input__leading-icon,
+.input.is-disabled .input__trailing-icon {
+    color: var(--icon-disabled);
+}
+
+/* =========================================================
+   READ ONLY
+   ========================================================= */
+
+.input.is-readonly .input__surface {
+    background: var(--surface-secondary);
+}
+
+.input.is-readonly .input__control {
+    cursor: default;
+}
+
+/* =========================================================
+   VALIDATION: VALID
+   ========================================================= */
+
+.input--valid .input__surface {
+    border-color: var(--border-success);
+}
+
+.input--valid .input__surface:focus-within {
+    box-shadow:
+            0 0 0 3px var(--focus-ring-success);
+}
+
+/* =========================================================
+   VALIDATION: WARNING
+   ========================================================= */
+
+.input--warning .input__surface {
+    border-color: var(--border-warning);
+}
+
+.input--warning .input__surface:focus-within {
+    box-shadow:
+            0 0 0 3px var(--focus-ring-warning);
+}
+
+/* =========================================================
+   VALIDATION: INVALID
+   ========================================================= */
+
+.input--invalid .input__surface {
+    border-color: var(--border-danger);
+}
+
+.input--invalid .input__surface:focus-within {
+    box-shadow:
+            0 0 0 3px var(--focus-ring-danger);
+}
+
+.input--invalid .input__leading-icon,
+.input--invalid .input__trailing-icon {
+    color: var(--content-danger);
+}
+
+/* =========================================================
+   FEEDBACK
+   ========================================================= */
+
+.input__feedback {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.input__feedback--helper {
+    color: var(--content-tertiary);
+}
+
+.input__feedback--validation {
+    color: var(--content-danger);
+}
+
+.input--warning .input__feedback--validation {
+    color: var(--content-warning);
+}
+
+.input--valid .input__feedback--validation {
+    color: var(--content-success);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .input,
+    .input__surface,
+    .input__control,
+    .input__action,
+    .input__leading-icon,
+    .input__trailing-icon {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .input__feedback {
+        font-size: 11px;
+    }
+}

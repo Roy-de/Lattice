@@ -114,6 +114,77 @@
     --button-border: transparent;
 }
 
+/* =========================================
+   ERROR BUTTON
+========================================= */
+
+/* SOLID */
+
+.button--error.button--solid {
+    --button-background: var(--feedback-error-foreground);
+    --button-text: var(--feedback-error-background);
+    --button-border: var(--feedback-error-foreground);
+}
+
+/* OUTLINE */
+
+.button--error.button--outline {
+    --button-text: var(--feedback-error-foreground);
+    --button-border: var(--feedback-error-foreground);
+}
+
+
+/* GHOST */
+
+.button--error.button--ghost {
+    --button-background: var(--feedback-error-background);
+    --button-text: var(--feedback-error-foreground);
+    --button-border: transparent;
+}
+
+/* GHOST 2 */
+
+.button--error.button--ghost2 {
+    --button-background: var(--feedback-error-background);
+    --button-text: var(--feedback-error-foreground);
+    --button-border: transparent;
+}
+
+/* =========================================
+  WARNING BUTTON
+========================================= */
+
+/* SOLID */
+
+.button--warning.button--solid {
+    --button-background: var(--feedback-warning-foreground);
+    --button-text: var(--feedback-warning-background);
+    --button-border: var(--feedback-warning-foreground);
+}
+
+/* OUTLINE */
+
+.button--warning.button--outline {
+    --button-text: var(--feedback-warning-foreground);
+    --button-border: var(--feedback-warning-foreground);
+}
+
+
+/* GHOST */
+
+.button--warning.button--ghost {
+    --button-background: var(--feedback-warning-background);
+    --button-text: var(--feedback-warning-foreground);
+    --button-border: transparent;
+}
+
+/* GHOST 2 */
+
+.button--warning.button--ghost2 {
+    --button-background: var(--feedback-warning-background);
+    --button-text: var(--feedback-warning-foreground);
+    --button-border: transparent;
+}
 
 /* =========================================
    SHAPES
@@ -241,7 +312,6 @@
 ========================================= */
 
 .button--group-selected {
-    background: transparent;
     position: relative;
     isolation: isolate;
 }

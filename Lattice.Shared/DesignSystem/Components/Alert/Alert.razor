@@ -1,0 +1,78 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Alert
+@using Lattice.Shared.DesignSystem.Components.Alert.Models
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Text
+
+@if (_isVisible)
+{
+    var hasActions = Mode == AlertMode.Actions && Actions is not null;
+
+    <div 
+         class="@RootClass"
+         style="@Style"
+         data-alert
+         data-variant="@Variant.ToString().ToLowerInvariant()"
+         data-mode="@(hasActions ? "actions" : "standard")"
+         role="@AriaRole"
+         aria-live="@AriaLive"
+         @attributes="AdditionalAttributes">
+
+        <div class="alert__body">
+
+            <div class="alert__icon" data-variant="@Variant.ToString().ToLowerInvariant()">
+                <Icon Name="@ResolvedIcon"
+                      Size="24"
+                      Stroke="currentColor"
+                      StrokeWidth="1.8" />
+            </div>
+
+            <div class="alert__content">
+
+                @if (!string.IsNullOrWhiteSpace(Title))
+                {
+                    <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.H6"
+                          As="div"
+                          Class="alert__title">
+                        @Title
+                    </Lattice.Shared.DesignSystem.Components.Text.Text>
+                }
+
+                @if (Description is not null)
+                {
+                    <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body3"
+                          As="div"
+                          Class="alert__description">
+                        @Description
+                    </Lattice.Shared.DesignSystem.Components.Text.Text>
+                }
+
+                @ChildContent
+
+            </div>
+
+            @if (Dismissible)
+            {
+                <button type="button"
+                        data-variant="@Variant.ToString().ToLowerInvariant()"
+                        class="alert__dismiss"
+                        aria-label="Dismiss alert"
+                        @onclick="DismissAsync">
+
+                    <Icon Name="x"
+                          Size="12"
+                          Stroke="currentColor"
+                          StrokeWidth="2" />
+                </button>
+            }
+
+        </div>
+
+        @if (hasActions)
+        {
+            <div class="alert__actions">
+                @Actions
+            </div>
+        }
+
+    </div>
+}

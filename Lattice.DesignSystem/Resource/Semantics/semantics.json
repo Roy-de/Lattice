@@ -3919,7 +3919,7 @@
         "feedback.warning.border": "warning.300",
         "feedback.warning.icon": "warning.700",
         "feedback.error.background": "error.50",
-        "feedback.error.foreground": "error.800",
+        "feedback.error.foreground": "error.1000",
         "feedback.error.border": "error.300",
         "feedback.error.icon": "error.700",
         "feedback.info.background": "info.50",

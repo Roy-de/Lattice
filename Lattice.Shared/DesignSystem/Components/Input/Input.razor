@@ -1,5 +1,115 @@
-﻿<h3>Input</h3>
+﻿@typeparam TValue
+@inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
 
-@code {
-    
-}
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Input.Model
+@namespace Lattice.Shared.DesignSystem.Components.Input
+
+<div class="@RootClass"
+     style="@RootStyle"
+     data-input
+     data-size="@Size.ToString().ToLowerInvariant()"
+     data-validation="@EffectiveValidationState.ToString().ToLowerInvariant()">
+
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="input__label"
+               for="@ResolvedId">
+
+            @Label
+
+            @if (Required)
+            {
+                <span class="input__required"
+                      aria-hidden="true">*</span>
+            }
+
+        </label>
+    }
+
+    <div class="input__surface">
+
+        @if (!string.IsNullOrWhiteSpace(LeadingIcon))
+        {
+            <span class="input__leading-icon"
+                  aria-hidden="true">
+                <Icon Name="@LeadingIcon"
+                      Size="18" />
+            </span>
+        }
+
+        <input @attributes="AdditionalAttributes"
+               id="@ResolvedId"
+               class="input__control"
+               type="@ResolvedHtmlType"
+               value="@CurrentValueAsString"
+               placeholder="@(Placeholder ?? " ")"
+               disabled="@Disabled"
+               readonly="@ReadOnly"
+               required="@Required"
+               aria-required="@Required"
+               aria-invalid="@(EffectiveValidationState == InputValidationState.Invalid)"
+               aria-describedby="@DescribedBy"
+               @oninput="HandleInput" />
+
+        @if (CanClear)
+        {
+            <button type="button"
+                    class="input__action"
+                    aria-label="Clear input"
+                    @onclick="ClearValue">
+
+                <Icon Name="x"
+                      Size="16" />
+
+            </button>
+        }
+
+        @if (Type == InputType.Password)
+        {
+            <button type="button"
+                    class="input__action"
+                    aria-label="@(IsPasswordVisible ? "Hide password" : "Show password")"
+                    aria-pressed="@IsPasswordVisible"
+                    disabled="@Disabled"
+                    @onclick="TogglePasswordVisibility">
+
+                <Icon Name="@(IsPasswordVisible ? "eye-off" : "eye")"
+                      Size="18" />
+
+            </button>
+        }
+        else if (!string.IsNullOrWhiteSpace(TrailingIcon))
+        {
+            <span class="input__trailing-icon"
+                  aria-hidden="true">
+
+                <Icon Name="@TrailingIcon"
+                      Size="18" />
+
+            </span>
+        }
+
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(EffectiveValidationMessage))
+    {
+        <div id="@ValidationMessageId"
+             class="input__feedback input__feedback--validation"
+             role="alert">
+
+            @EffectiveValidationMessage
+
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(HelperText))
+    {
+        <div id="@HelperTextId"
+             class="input__feedback input__feedback--helper">
+
+            @HelperText
+
+        </div>
+    }
+
+</div>

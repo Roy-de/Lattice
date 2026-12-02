@@ -2,7 +2,7 @@
 .accordion {
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: 90%;
     color: var(--content-primary);
 }
 
@@ -31,7 +31,7 @@
 .accordion__trigger {
     display: flex;
     align-items: center;
-    width: 100%;
+    width: 90%;
     gap: 12px;
 
     padding: 16px 0;
@@ -192,7 +192,7 @@
             var(--surface-primary)
     );
 
-    transform: translateY(-100%);
+    transform: translateY(-90%);
     pointer-events: none;
 }
 

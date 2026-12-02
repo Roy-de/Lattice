@@ -1,10 +1,15 @@
 ﻿
+@using System.ComponentModel.DataAnnotations
 @using Lattice.Shared.DesignSystem.Components.Accordion.Models
 @using Lattice.Shared.DesignSystem.Components.Accordion.States
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Buttons
 @using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.DesignSystem.Components.Input
 @using Lattice.Shared.DesignSystem.Components.Accordion
+@using Lattice.Shared.DesignSystem.Components.Alert
+@using Lattice.Shared.DesignSystem.Components.Alert.Models
+@using Lattice.Shared.DesignSystem.Components.Input.Model
 @using Lattice.Shared.DesignSystem.Components.Paragraph
 @inherits LayoutComponentBase
 
@@ -219,7 +224,7 @@
                 <ItemContent Context="item">
                     @if (item.Id == "personal")
                     {
-                        <Paragraph Size="ParagraphSize.Small">
+                        <Paragraph Size="ParagraphSize.Large">
                             <Text>
                                 This is a long description of the personal information
                                 section. It can contain multiple paragraphs and other
@@ -483,11 +488,95 @@
                   @bind-Checked="_notificationsEnabled2"/>
 
         <Checkbox Label="Select all"
-                  Checked="@allSelected"
-                  Indeterminate="@someSelected"
+                  Checked="@_allSelected"
+                  Indeterminate="@_someSelected"
                   CheckedChanged="HandleSelectAll"/>
 
     </div>
+
+    @*<Alert Variant="AlertVariant.Error"
+           Mode="AlertMode.Actions"
+           Title="Payment failed"
+           Dismissible="true">
+
+        <Description>
+            We could not process your payment. Check your payment details
+            or try another payment method.
+        </Description>
+
+        <Actions>
+            <Buttons Label="Cancel payment"
+                     Variant="ButtonVariant.Error"
+                     Appearance="ButtonAppearance.Outline"
+                     Shape="ButtonShape.Pill"
+                     Size="ButtonSize.Small"
+                     OnClick="CancelPayment" />
+
+            <Buttons Label="Retry payment"
+                     Variant="ButtonVariant.Error"
+                     Appearance="ButtonAppearance.Solid"
+                     Shape="ButtonShape.Pill"
+                     Size="ButtonSize.Small"
+                     OnClick="RetryPayment" />
+        </Actions>
+
+    </Alert>
+    
+    <Alert Variant="AlertVariant.Default"
+           Mode="AlertMode.Standard"
+           Title="Payment received"
+           Dismissible="true">
+
+        <Description>
+            New payment has been received
+        </Description>
+    </Alert>*@
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+           Label="Full name"
+           Placeholder="Enter your full name"
+           Required="true"
+           Size="InputSize.Medium"
+           @bind-Value="FullName" />
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+           Label="Email address"
+           Placeholder="you@example.com"
+           Type="InputType.Email"
+           LeadingIcon="mail"
+           Size="InputSize.Medium"
+           @bind-Value="Email" />
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+           Label="Password"
+           Placeholder="Enter your password"
+           Type="InputType.Password"
+           LeadingIcon="lock"
+           Required="true"
+           @bind-Value="Password" />
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+           Label="Phone number"
+           Placeholder="Enter phone number"
+           Type="InputType.Telephone"
+           LeadingIcon="phone"
+           HelperText="Include your country code."
+           Clearable="true"
+           @bind-Value="PhoneNumber" />
+    <EditForm Model="@Model" OnValidSubmit="Submit">
+        <DataAnnotationsValidator />
+
+        <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+               Label="Email address"
+               Placeholder="Enter your email"
+               Type="InputType.Email"
+               LeadingIcon="mail"
+               Required="true"
+               @bind-Value="Model.Email" />
+
+        <ValidationSummary />
+
+        <Buttons Label="Submit"
+                 OnClick="Submit"
+                 Variant="ButtonVariant.Primary" />
+    </EditForm>
+
 
 </div>
 
@@ -496,26 +585,56 @@
     private string? _alignment = "left";
     private bool _notificationsEnabled = true;
     private bool _notificationsEnabled2 = true;
+    private string FullName { get; set; } = string.Empty;
+    private string Email { get; set; } = string.Empty;
+    private string Password { get; set; } = string.Empty;
+    private string PhoneNumber { get; set; } = string.Empty;
+    
+    private RegistrationModel Model { get; set; } = new();
+
+    private void Submit()
+    {
+        // Process registration.
+    }
+
+    public sealed class RegistrationModel
+    {
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty;
+    }
 
     private IReadOnlyCollection<string> _selectedFormats = new HashSet<string> { "bold" };
     private string? _selectedFormatsTabbed = "bold";
 
-    private List<(string Name, bool Selected)> items = new List<(string, bool)>
+    private List<(string Name, bool Selected)> _items = new()
     {
         ("apple", false),
         ("banana", true),
         ("cherry", false),
     };
+    
+    private Task CancelPayment()
+    {
+        // Handle cancellation.
+        return Task.CompletedTask;
+    }
 
-    private bool allSelected => items.Count > 0 && items.All(x => x.Selected);
+    private Task RetryPayment()
+    {
+        // Retry payment.
+        return Task.CompletedTask;
+    }
 
-    private bool someSelected => items.Any(x => x.Selected) && !allSelected;
+    private bool _allSelected => _items.Count > 0 && _items.All(x => x.Selected);
+
+    private bool _someSelected => _items.Any(x => x.Selected) && !_allSelected;
 
     private void HandleSelectAll(bool selected)
     {
-        for (int i = 0; i < items.Count; i++)
+        for (int i = 0; i < _items.Count; i++)
         {
-            items[i] = (items[i].Name, selected);
+            _items[i] = (_items[i].Name, selected);
         }
     }
 

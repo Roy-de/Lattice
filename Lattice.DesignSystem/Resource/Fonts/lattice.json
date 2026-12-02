@@ -129,8 +129,8 @@
       "body2": {
         "family": "Vadodara",
         "weight": 400,
-        "desktop": { "size": "18px", "lineHeight": "24px", "letterSpacing": "0em" },
-        "mobile": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" }
+        "desktop": { "size": "18px", "lineHeight": "26px", "letterSpacing": "0em" },
+        "mobile": { "size": "18px", "lineHeight": "28px", "letterSpacing": "0em" }
       },
       "body3": {
         "family": "Vadodara",

@@ -3,5 +3,7 @@
 public enum ButtonVariant
 {
     Primary,
-    Accent
+    Accent,
+    Error,
+    Warning
 }

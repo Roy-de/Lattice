@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Lattice.InAppBrowserPage"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="White">
+    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}">
 
     <Grid>
 
@@ -27,9 +27,9 @@
             <!-- Back -->
             <Border
                 Grid.Column="0"
-                WidthRequest="36"
-                HeightRequest="36"
-                BackgroundColor="White"
+                WidthRequest="42"
+                HeightRequest="42"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#313133}"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 18"
                 Shadow="{Shadow Brush=Black, Offset='0,3', Radius=10, Opacity=0.18}">
@@ -43,7 +43,7 @@
                         Data="M15,18 L9,12 L15,6"
                         WidthRequest="14"
                         HeightRequest="14"
-                        Stroke="#111111"
+                        Stroke="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
                         StrokeThickness="1.5"
                         StrokeLineCap="Round"
                         StrokeLineJoin="Round"
@@ -52,13 +52,59 @@
                         Aspect="Uniform" />
                 </Grid>
             </Border>
+            
+            <!-- Center: Browser status -->
+            <Border
+                Grid.Column="1"
+                WidthRequest="190"
+                HeightRequest="42"
+                MaximumWidthRequest="220"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="8,0"
+                Padding="12,0"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#313133}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Shadow="{Shadow Brush=Black, Offset='0,3', Radius=10, Opacity=0.12}">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="8"
+                      VerticalOptions="Center">
+
+                    <!-- Loading indicator -->
+                    <ActivityIndicator
+                        x:Name="StatusActivity"
+                        Grid.Column="0"
+                        WidthRequest="14"
+                        HeightRequest="14"
+                        Color="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                        IsRunning="False"
+                        IsVisible="False"
+                        VerticalOptions="Center" />
+
+                    <!-- Idle / offline / error indicator -->
+
+                    <Label
+                        x:Name="StatusLabel"
+                        Grid.Column="1"
+                        Text="Website"
+                        FontSize="12"
+                        FontAttributes="None"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                        LineBreakMode="TailTruncation"
+                        VerticalOptions="Center"
+                        MaxLines="1" />
+
+                </Grid>
+            </Border>
 
             <!-- More -->
             <Border
                 Grid.Column="2"
-                WidthRequest="36"
-                HeightRequest="36"
-                BackgroundColor="White"
+                WidthRequest="42"
+                HeightRequest="42"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#313133}"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 18"
                 Shadow="{Shadow Brush=Black, Offset='0,3', Radius=10, Opacity=0.18}">
@@ -70,7 +116,7 @@
                 <Grid>
                     <Path
                         Data="M12,5 A1,1 0 1,0 12,7 A1,1 0 1,0 12,5 M12,11 A1,1 0 1,0 12,13 A1,1 0 1,0 12,11 M12,17 A1,1 0 1,0 12,19 A1,1 0 1,0 12,17"
-                        Stroke="#111111"
+                        Stroke="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
                         StrokeThickness="1.5"
                         WidthRequest="14"
                         HeightRequest="14"
