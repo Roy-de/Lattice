@@ -11,6 +11,8 @@
 @using Lattice.Shared.DesignSystem.Components.Alert.Models
 @using Lattice.Shared.DesignSystem.Components.Input.Model
 @using Lattice.Shared.DesignSystem.Components.Paragraph
+@using Lattice.Shared.DesignSystem.Components.Select
+@using Lattice.Shared.DesignSystem.Components.Select.Models
 @using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model
 @inherits LayoutComponentBase
 
@@ -537,7 +539,7 @@
                                                         Required="true"
                                                         Size="InputSize.Medium"
                                                         @bind-Value="FullName"/>
-    
+
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
                                                         Label="Email address"
                                                         Placeholder="you@example.com"
@@ -553,7 +555,7 @@
                                                         Required="true"
                                                         Size="InputSize.Medium"
                                                         @bind-Value="Password"/>
-    
+
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
                                                         Label="Password"
                                                         Placeholder="Enter your password"
@@ -564,7 +566,7 @@
                                                         Requirements="_passwordRequirements"
                                                         Size="InputSize.Medium"
                                                         @bind-Value="Password"/>
-    
+
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
                                                         Label="Phone number"
                                                         Placeholder="Enter phone number"
@@ -574,48 +576,45 @@
                                                         Clearable="true"
                                                         Size="InputSize.Medium"
                                                         @bind-Value="PhoneNumber"/>
-    
+
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
                                                         Label="Phone number"
+                                                        Type="InputType.Telephone"
                                                         Placeholder="712 345 678"
                                                         @bind-Value="PhoneNumber">
 
         <LeadingContent>
-            <select class="input__country-selector"
-                    @bind="SelectedCountryCode"
-                    aria-label="Country calling code">
+            <Selection TValue="string"
+                       Presentation="SelectPresentation.Embedded"
+                       Size="SelectSize.Small"
+                       Options="@Countries"
+                       @bind-Value="SelectedCountry">
 
-                <option value="+254">KE +254</option>
-                <option value="+256">UG +256</option>
-                <option value="+255">TZ +255</option>
-                <option value="+1">US +1</option>
-                <option value="+44">GB +44</option>
+                <SelectedValueTemplate Context="country">
+                    <span class="country-selection">
+                        <span class="country-selection__code">
+                            @country.Description
+                        </span>
+                    </span>
+                </SelectedValueTemplate>
 
-            </select>
+                <OptionTemplate Context="country">
+                    <span class="country-option">
+                        <span class="country-option__name">
+                            @country.Label
+                        </span>
+
+                        <span class="country-option__dial-code">
+                            @country.Description
+                        </span>
+                    </span>
+                </OptionTemplate>
+
+            </Selection>
         </LeadingContent>
 
     </Lattice.Shared.DesignSystem.Components.Input.Input>
-    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="decimal?"
-           Label="Amount"
-           Placeholder="0.00"
-           @bind-Value="Amount">
 
-        <LeadingContent>
-            <select class="input__currency-selector"
-                    @bind="SelectedCurrency"
-                    aria-label="Currency">
-
-                <option value="KES">KES</option>
-                <option value="USD">USD</option>
-                <option value="EUR">EUR</option>
-                <option value="GBP">GBP</option>
-                <option value="UGX">UGX</option>
-
-            </select>
-        </LeadingContent>
-
-    </Lattice.Shared.DesignSystem.Components.Input.Input>
-    
     <EditForm Model="@Model" OnValidSubmit="Submit">
         <DataAnnotationsValidator/>
 
@@ -634,17 +633,17 @@
                  Variant="ButtonVariant.Primary"/>
     </EditForm>
     <EditForm Model="@Model" OnValidSubmit="Submit">
-        <DataAnnotationsValidator />
+        <DataAnnotationsValidator/>
 
         <TextArea Label="Description"
-              Placeholder="Tell us about your project..."
-              Rows="5"
-              MaxLength="5"
-              ShowCharacterCount="true"
-              Resizable="true"
-              OverflowVariant="HighlightVariant.Error"
-              HelperText="Provide a short description of your project."
-              @bind-Value="Model.Description" />
+                  Placeholder="Tell us about your project..."
+                  Rows="5"
+                  MaxLength="5"
+                  ShowCharacterCount="true"
+                  Resizable="true"
+                  OverflowVariant="HighlightVariant.Error"
+                  HelperText="Provide a short description of your project."
+                  @bind-Value="Model.Description"/>
 
     </EditForm>
 
@@ -660,12 +659,29 @@
     private string Password { get; set; } = string.Empty;
     private string PhoneNumber { get; set; } = string.Empty;
 
-    private string SelectedCountryCode { get; set; } = "+254";
+    private string SelectedCountry { get; set; } = "+254";
 
-    private decimal? Amount { get; set; }
-
-    private string SelectedCurrency { get; set; } = "KES";
-    
+    private readonly IReadOnlyList<SelectOption<string>> Countries =
+    [
+        new()
+        {
+            Value = "+254",
+            Label = "Kenya",
+            Description = "+254"
+        },
+        new()
+        {
+            Value = "+256",
+            Label = "Uganda",
+            Description = "+256"
+        },
+        new()
+        {
+            Value = "+255",
+            Label = "Tanzania",
+            Description = "+255"
+        }
+    ];
     private readonly IReadOnlyList<InputRequirement> _passwordRequirements =
     [
         new()

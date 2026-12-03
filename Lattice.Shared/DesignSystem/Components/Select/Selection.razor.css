@@ -1,0 +1,347 @@
+﻿
+.select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Label */
+
+.select__label {
+    color: var(--text-primary);
+    font: var(--body2);
+}
+
+.select__required {
+    margin-left: 3px;
+    color: var(--text-danger);
+}
+
+/* Control */
+
+.select__control {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 16px;
+
+    color: var(--text-primary);
+    background: var(--surface-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+
+    text-align: left;
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+            border-color 100ms ease,
+            box-shadow 100ms ease,
+            background-color 100ms ease;
+}
+
+.select__trigger:hover:not(:disabled) {
+    border-color: var(--border-strong);
+}
+
+.select__trigger:focus-visible {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 2px var(--border-strong);
+}
+
+.select__value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.select__value-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select__placeholder {
+    color: var(--text-secondary);
+}
+
+.select__indicator {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+
+    transition: transform 150ms ease;
+}
+
+.select--open .select__indicator {
+    transform: rotate(180deg);
+}
+
+/* Dropdown */
+
+.select__dropdown {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 6px);
+    left: 0;
+
+    width: 100%;
+    min-width: 100%;
+    max-height: 280px;
+
+    overflow: hidden;
+
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-dropdown);
+
+    animation: select-dropdown-enter 120ms ease-out;
+}
+
+.select__options {
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+}
+
+/* Options */
+
+.select__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 10px 12px;
+
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+
+    font: var(--body2);
+    cursor: pointer;
+
+    transition: background-color 100ms ease;
+}
+
+.select__option:hover,
+.select__option--highlighted {
+    background: var(--surface-hover);
+}
+
+.select__option--selected {
+    color: var(--text-primary);
+}
+
+.select__option--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.select__option-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.select__option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select__option-description {
+    color: var(--text-secondary);
+    font: var(--body3);
+}
+
+.select__option-check {
+    display: flex;
+    flex: 0 0 auto;
+    color: var(--action-primary);
+}
+
+.select__empty {
+    padding: 16px 12px;
+    color: var(--text-secondary);
+    font: var(--body2);
+    text-align: center;
+}
+
+/* Clear */
+
+.select__clear {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.select__clear:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+/* Helper and validation */
+
+.select__helper {
+    color: var(--text-secondary);
+    font: var(--body3);
+}
+
+/* Sizes */
+
+.select--small .select__trigger {
+    min-height: 36px;
+    padding: 8px 12px;
+    font: var(--body3);
+}
+
+.select--small .select__option {
+    padding: 8px 10px;
+}
+
+.select--medium .select__trigger {
+    min-height: 44px;
+}
+
+.select--large .select__trigger {
+    min-height: 52px;
+    padding: 14px 18px;
+    font: var(--body1);
+}
+
+/* Shape */
+
+.select--pill .select__trigger,
+.select--pill .select__dropdown {
+    border-radius: var(--radius-pill);
+}
+
+.select--pill .select__dropdown {
+    border-radius: var(--radius-md);
+}
+
+/* Appearance */
+
+.select--solid .select__trigger {
+    background: var(--surface-secondary);
+    border-color: transparent;
+}
+
+.select--ghost .select__trigger {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Embedded presentation */
+
+.select--embedded {
+    width: auto;
+    min-width: 0;
+}
+
+.select--embedded .select__trigger {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.select--embedded .select__trigger:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.select--embedded .select__dropdown {
+    min-width: 180px;
+    width: max-content;
+}
+
+/* Disabled */
+
+.select--disabled {
+    opacity: 0.55;
+}
+
+.select--disabled .select__trigger {
+    cursor: not-allowed;
+}
+
+/* Validation */
+
+.select__validation {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    color: var(--text-danger);
+    font: var(--body3);
+}
+
+.select__validation-message {
+    display: block;
+    min-width: 0;
+}
+
+/* Motion */
+
+@keyframes select-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .select *,
+    .select *::before,
+    .select *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

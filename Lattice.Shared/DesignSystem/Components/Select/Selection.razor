@@ -1,0 +1,174 @@
+﻿@typeparam TValue
+@inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
+@namespace Lattice.Shared.DesignSystem.Components.Select
+
+@using Lattice.Shared.DesignSystem.Components.Icons
+
+<div class="@RootClass" style="@Style" data-select>
+
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="select__label" id="@LabelId" for="@TriggerId">
+            @Label
+
+            @if (Required)
+            {
+                <span class="select__required" aria-hidden="true">*</span>
+            }
+        </label>
+    }
+
+    <div class="select__control">
+
+        <button
+            id="@TriggerId"
+            type="button"
+            class="select__trigger"
+            disabled="@Disabled"
+            role="combobox"
+            aria-haspopup="listbox"
+            aria-expanded="@IsOpen"
+            aria-controls="@ListboxId"
+            aria-activedescendant="@ActiveOptionId"
+            aria-labelledby="@(string.IsNullOrWhiteSpace(Label) ? null : LabelId)"
+            aria-required="@Required"
+            aria-invalid="@HasValidationErrors"
+            aria-describedby="@DescribedBy"
+            @attributes="AdditionalAttributes"
+            @onclick="ToggleOpen"
+            @onkeydown="HandleKeyDown">
+
+            <span class="select__value">
+                @if (SelectedOption is { } selected)
+                {
+                    @if (SelectedValueTemplate is not null)
+                    {
+                        @SelectedValueTemplate(selected)
+                    }
+                    else
+                    {
+                        @if (!string.IsNullOrWhiteSpace(selected.Icon))
+                        {
+                            <Icon Name="@selected.Icon" Size="16" />
+                        }
+
+                        <span class="select__value-label">
+                            @selected.Label
+                        </span>
+                    }
+                }
+                else
+                {
+                    <span class="select__placeholder">
+                        @Placeholder
+                    </span>
+                }
+            </span>
+
+            <span class="select__indicator" aria-hidden="true">
+                <Icon Name="chevron-down" Size="16" />
+            </span>
+        </button>
+
+        @if (CanClear && SelectedOption is not null)
+        {
+            <button
+                type="button"
+                class="select__clear"
+                aria-label="Clear selection"
+                disabled="@Disabled"
+                @onclick="ClearSelection">
+                <Icon Name="x" Size="14" />
+            </button>
+        }
+
+        @if (IsOpen)
+        {
+            <div class="select__dropdown">
+                <div
+                    id="@ListboxId"
+                    class="select__options"
+                    role="listbox"
+                    aria-labelledby="@(string.IsNullOrWhiteSpace(Label) ? null : LabelId)">
+
+                    @if (Options.Count == 0)
+                    {
+                        <div class="select__empty">
+                            No options available
+                        </div>
+                    }
+                    else
+                    {
+                        @for (var i = 0; i < Options.Count; i++)
+                        {
+                            var index = i;
+                            var option = Options[index];
+
+                            <div
+                                id="@GetOptionId(index)"
+                                class="@GetOptionClass(index, option)"
+                                role="option"
+                                aria-selected="@IsSelected(option)"
+                                aria-disabled="@option.Disabled"
+                                @onclick="() => SelectOption(option)">
+
+                                @if (OptionTemplate is not null)
+                                {
+                                    @OptionTemplate(option)
+                                }
+                                else
+                                {
+                                    @if (!string.IsNullOrWhiteSpace(option.Icon))
+                                    {
+                                        <Icon Name="@option.Icon" Size="16" />
+                                    }
+
+                                    <span class="select__option-content">
+                                        <span class="select__option-label">
+                                            @option.Label
+                                        </span>
+
+                                        @if (!string.IsNullOrWhiteSpace(option.Description))
+                                        {
+                                            <span class="select__option-description">
+                                                @option.Description
+                                            </span>
+                                        }
+                                    </span>
+                                }
+
+                                @if (IsSelected(option))
+                                {
+                                    <span class="select__option-check" aria-hidden="true">
+                                        <Icon Name="check" Size="16" />
+                                    </span>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(HelperText))
+    {
+        <span class="select__helper" id="@($"{TriggerId}-helper")">
+            @HelperText
+        </span>
+    }
+    @if (ValidationMessages.Count > 0)
+    {
+        <div class="select__validation"
+             id="@ValidationMessageId"
+             role="alert">
+
+            @foreach (var message in ValidationMessages)
+            {
+                <span class="select__validation-message">
+                    @message
+                </span>
+            }
+        </div>
+    }
+</div>

@@ -55,7 +55,7 @@
     width: 90%;
     min-width: 0;
 
-    overflow: hidden;
+    overflow: visible;
 
     background: var(--surface-primary);
     border: 1px solid var(--border-default);
@@ -580,30 +580,6 @@
 .input__slot--trailing {
     margin-left: 8px;
 }
-
-/*TO BE REMOVED */
-.input__country-selector,
-.input__currency-selector {
-    appearance: none;
-    border: none;
-    outline: none;
-    background: transparent;
-
-    color: var(--content-primary);
-    font: inherit;
-
-    cursor: pointer;
-    min-width: 0;
-}
-
-.input__country-selector {
-    max-width: 100px;
-}
-
-.input__currency-selector {
-    max-width: 76px;
-}
-/*TO BE REMOVED END*/
 
 /* =========================================================
    ACCESSIBILITY
