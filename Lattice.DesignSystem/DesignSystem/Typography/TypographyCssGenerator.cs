@@ -210,8 +210,7 @@ public sealed class TypographyCssGenerator(
         return false;
     }
 
-    private string StyleKey(string styleName) =>
-        $"{NormalizeIdentifier(styleName)}";
+    private string StyleKey(string styleName) => $"{NormalizeIdentifier(styleName)}";
 
     private string Format(double value)
     {

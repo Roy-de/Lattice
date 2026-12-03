@@ -44,13 +44,23 @@ public partial class Input<TValue>
 
     [Parameter] public bool Clearable { get; set; }
 
+    [Parameter] public bool ShowPasswordStrength { get; set; }
+
+    [Parameter] public IReadOnlyList<InputRequirement> Requirements { get; set; } = Array.Empty<InputRequirement>();
+    
+    [Parameter] public RenderFragment? LeadingContent { get; set; }
+
+    [Parameter] public RenderFragment? TrailingContent { get; set; }
+    
+    [Parameter] public bool Copyable { get; set; }
+
+    [Parameter] public string CopyLabel { get; set; } = "Copy";
+
+    [Parameter] public string CopiedLabel { get; set; } = "Copied";
+
     // Derived state
 
     protected bool IsFilled => State.IsFilled;
-
-    protected bool IsFocused => State.IsFocused;
-
-    protected bool IsHovered => State.IsHovered;
 
     protected bool IsPasswordVisible => State.IsPasswordVisible;
 
@@ -61,6 +71,63 @@ public partial class Input<TValue>
     [Parameter] public string? Id { get; set; }
 
     private readonly string _generatedId = $"lattice-input-{Guid.NewGuid():N}";
+
+
+    protected int PasswordStrengthScore
+    {
+        get
+        {
+            var password = CurrentValueAsString ?? string.Empty;
+
+            if (string.IsNullOrEmpty(password))
+                return 0;
+
+            var score = 0;
+
+            if (password.Length >= 4)
+                score++;
+
+            if (password.Length >= 12)
+                score++;
+
+            if (password.Any(char.IsLower) &&
+                password.Any(char.IsUpper))
+                score++;
+
+            if (password.Any(char.IsDigit) &&
+                password.Any(c => !char.IsLetterOrDigit(c)))
+                score++;
+
+            return score;
+        }
+    }
+
+    protected string PasswordStrengthLabel => PasswordStrengthScore switch
+    {
+        0 => string.Empty,
+        1 => "Weak",
+        2 => "Fair",
+        3 => "Good",
+        4 => "Strong",
+        _ => string.Empty
+    };
+
+    protected string PasswordStrengthClass => PasswordStrengthScore switch
+    {
+        1 => "weak",
+        2 => "fair",
+        3 => "good",
+        4 => "strong",
+        _ => "empty"
+    };
+
+    protected string GetPasswordStrengthSegmentClass(int segment)
+    {
+        if (segment > PasswordStrengthScore)
+            return "password-strength__segment";
+
+        return $"password-strength__segment is-active password-strength__segment--{PasswordStrengthClass}";
+    }
 
     protected string ResolvedId =>
         Id
@@ -242,5 +309,19 @@ public partial class Input<TValue>
             $"The {FieldIdentifier.FieldName} field is not valid.";
 
         return false;
+    }
+    
+    protected bool IsRequirementSatisfied(InputRequirement requirement)
+    {
+        return InputRequirementEvaluator.IsSatisfied(
+            CurrentValueAsString,
+            requirement);
+    }
+
+    protected string GetRequirementClass(InputRequirement requirement)
+    {
+        return IsRequirementSatisfied(requirement)
+            ? "input__requirement is-satisfied"
+            : "input__requirement";
     }
 }

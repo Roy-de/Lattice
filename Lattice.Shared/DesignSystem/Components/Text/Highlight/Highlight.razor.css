@@ -1,0 +1,29 @@
+﻿.text-highlight {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border-bottom: 2px solid currentColor;
+    border-radius: 2.5px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.text-highlight--error {
+    color: var(--feedback-error-foreground);
+    background: var(--feedback-error-background);
+}
+
+.text-highlight--warning {
+    color: var(--feedback-warning-foreground);
+    background: var(--feedback-warning-background);
+}
+
+.text-highlight--success {
+    color: var(--feedback-success-foreground);
+    background: var(--feedback-success-background);
+}
+
+.text-highlight--info {
+    color: var(--feedback-info-foreground);
+    background: var(--feedback-info-background);
+}

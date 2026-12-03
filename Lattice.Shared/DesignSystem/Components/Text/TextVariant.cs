@@ -10,7 +10,6 @@ public enum TextVariant
     H4,
     H5,
     H6,
-    H7,
 
     Body1,
     Body2,

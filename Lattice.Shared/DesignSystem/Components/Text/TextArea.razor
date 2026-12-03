@@ -1,0 +1,159 @@
+﻿@inherits Microsoft.AspNetCore.Components.Forms.InputBase<string>
+
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Input.Model
+@using Lattice.Shared.DesignSystem.Components.Text.Highlight
+@using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model
+
+@namespace Lattice.Shared.DesignSystem.Components.Text
+
+<div class="@RootClass"
+     style="@Style"
+     data-textarea
+     data-size="@Size.ToString().ToLowerInvariant()"
+     data-validation="@EffectiveValidationState.ToString().ToLowerInvariant()">
+
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="textarea__label"
+               for="@ResolvedId">
+
+            @Label
+
+            @if (Required)
+            {
+                <span class="textarea__required"
+                      aria-hidden="true">*</span>
+            }
+
+        </label>
+    }
+
+    <div class="textarea__surface">
+
+        @*@if (LeadingContent is not null)
+        {
+            <div class="textarea__slot textarea__slot--leading">
+                @LeadingContent
+            </div>
+        }*@
+        <div class="textarea__mirror" aria-hidden="true">
+            @if (string.IsNullOrEmpty(CurrentValueAsString))
+            {
+                @Placeholder
+            }
+            else if (MaxLength.HasValue && CharacterCount > MaxLength.Value)
+            {
+                @CurrentValueAsString![..MaxLength.Value]
+
+                <Highlight Variant="OverflowVariant">
+                    @CurrentValueAsString[MaxLength.Value..]
+                </Highlight>
+            }
+            else
+            {
+                @CurrentValueAsString
+            }
+        </div>
+
+        <textarea @attributes="AdditionalAttributes"
+                  id="@ResolvedId"
+                  class="textarea__control"
+                  value="@CurrentValueAsString"
+                  placeholder="@(Placeholder ?? " ")"
+                  rows="@Rows"
+                  disabled="@Disabled"
+                  readonly="@ReadOnly"
+                  required="@Required"
+                  spellcheck="@SpellCheck"
+                  aria-required="@Required"
+                  aria-invalid="@(EffectiveValidationState == InputValidationState.Invalid)"
+                  aria-describedby="@DescribedBy"
+                  @oninput="HandleInput">
+        </textarea>
+
+    @if (TrailingContent is not null)
+    {
+        <div class="textarea__slot textarea__slot--trailing">
+            @TrailingContent
+        </div>
+    }
+
+    @if (CanClear)
+    {
+        <button type="button"
+                class="textarea__action"
+                aria-label="Clear text"
+                @onclick="ClearValue">
+
+            <Icon Name="x" Size="16"/>
+
+        </button>
+    }
+
+</div>
+
+@if (ShowCharacterCount || !string.IsNullOrWhiteSpace(HelperText))
+{
+    <div class="textarea__meta">
+
+        @if (!string.IsNullOrWhiteSpace(HelperText) &&
+             string.IsNullOrWhiteSpace(EffectiveValidationMessage))
+        {
+            <span id="@HelperTextId"
+                  class="textarea__feedback textarea__feedback--helper">
+                    @HelperText
+                </span>
+        }
+
+        @if (ShowCharacterCount)
+        {
+            <span id="@CharacterCountId"
+                  class="textarea__character-count"
+                  aria-live="polite">
+
+                    @if (MaxLength.HasValue)
+                {
+                    @($"{CharacterCount}/{MaxLength.Value}")
+                }
+                else
+                {
+                    @CharacterCount
+                }
+
+                </span>
+        }
+
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(EffectiveValidationMessage))
+{
+    <div id="@ValidationMessageId"
+         class="textarea__feedback textarea__feedback--validation"
+         role="alert">
+
+        @EffectiveValidationMessage
+
+    </div>
+}
+
+@if (Requirements.Count > 0)
+{
+    <div id="@RequirementsId"
+         class="textarea__requirements">
+
+        @foreach (var requirement in Requirements)
+        {
+            <div @key="requirement.Id"
+                 class="@GetRequirementClass(requirement)">
+
+                @requirement.Label
+
+            </div>
+        }
+
+    </div>
+}
+
+</div>

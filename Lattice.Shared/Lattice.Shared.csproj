@@ -117,6 +117,7 @@
     </ItemGroup>
     
     <ItemGroup>
+      <AdditionalFiles Include="DesignSystem\Components\Text\Highlight\Highlight.razor" />
       <AdditionalFiles Include="DesignSystem\Components\Text\Text.razor" />
     </ItemGroup>
 

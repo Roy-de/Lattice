@@ -378,6 +378,27 @@
       }
     },
     {
+      "id": "content.danger",
+      "category": "content",
+      "name": "Danger",
+      "description": "Low-emphasis readable content",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "error.1000",
+        "dark": "error.1000"
+      }
+    },
+    {
       "id": "content.disabled",
       "category": "content",
       "name": "Disabled",
@@ -3818,6 +3839,7 @@
         "content.secondary": "neutral-2.700",
         "content.tertiary": "neutral-2.600",
         "content.disabled": "neutral-2.400",
+        "content.danger": "error.1000",
         "content.inverse": "neutral-1.50",
         "content.on-brand": "neutral-1.50",
         "content.placeholder": "neutral-2.500",
@@ -3833,7 +3855,7 @@
         "icon.selected": "tertiary.800",
         "border.subtle": "neutral-2.200",
         "border.default": "neutral-2.300",
-        "border.strong": "neutral-2.600",
+        "border.strong": "tertiary.1000",
         "border.disabled": "neutral-2.200",
         "border.interactive": "neutral-2.400",
         "border.selected": "tertiary.700",
@@ -3993,6 +4015,7 @@
         "content.primary": "neutral-1.900",
         "content.secondary": "neutral-1.700",
         "content.tertiary": "neutral-1.600",
+        "content.danger": "error.1000",
         "content.disabled": "neutral-1.400",
         "content.inverse": "neutral-1.50",
         "content.on-brand": "neutral-1.50",

@@ -102,7 +102,6 @@ public partial class Text : ComponentBase
         TextVariant.H4 => "h4",
         TextVariant.H5 => "h5",
         TextVariant.H6 => "h6",
-        TextVariant.H7 => "h7",
 
         TextVariant.Body1 => "body1",
         TextVariant.Body2 => "body2",

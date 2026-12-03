@@ -28,13 +28,20 @@
     }
 
     <div class="input__surface">
+        
+        @if (LeadingContent is not null)
+        {
+            <div class="input__slot input__slot--leading">
+                @LeadingContent
+            </div>
+        }
 
         @if (!string.IsNullOrWhiteSpace(LeadingIcon))
         {
             <span class="input__leading-icon"
                   aria-hidden="true">
                 <Icon Name="@LeadingIcon"
-                      Size="18" />
+                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
             </span>
         }
 
@@ -46,11 +53,20 @@
                placeholder="@(Placeholder ?? " ")"
                disabled="@Disabled"
                readonly="@ReadOnly"
+               spellcheck="false"
+               autocomplete="off"
                required="@Required"
                aria-required="@Required"
                aria-invalid="@(EffectiveValidationState == InputValidationState.Invalid)"
                aria-describedby="@DescribedBy"
-               @oninput="HandleInput" />
+               @oninput="HandleInput"/>
+        
+        @if (TrailingContent is not null)
+        {
+            <div class="input__slot input__slot--trailing">
+                @TrailingContent
+            </div>
+        }
 
         @if (CanClear)
         {
@@ -58,9 +74,8 @@
                     class="input__action"
                     aria-label="Clear input"
                     @onclick="ClearValue">
-
                 <Icon Name="x"
-                      Size="16" />
+                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
 
             </button>
         }
@@ -75,7 +90,7 @@
                     @onclick="TogglePasswordVisibility">
 
                 <Icon Name="@(IsPasswordVisible ? "eye-off" : "eye")"
-                      Size="18" />
+                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
 
             </button>
         }
@@ -85,12 +100,28 @@
                   aria-hidden="true">
 
                 <Icon Name="@TrailingIcon"
-                      Size="18" />
-
+                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
             </span>
         }
 
     </div>
+    
+    @if (Type == InputType.Password && ShowPasswordStrength)
+    {
+        <div class="password-strength"
+             aria-live="polite"
+             aria-label="Password strength">
+
+            <div class="password-strength__segments">
+                @for (var segment = 1; segment <= 4; segment++)
+                {
+                    <div class="@GetPasswordStrengthSegmentClass(segment)"
+                         aria-hidden="true">
+                    </div>
+                }
+            </div>
+        </div>
+    }
 
     @if (!string.IsNullOrWhiteSpace(EffectiveValidationMessage))
     {
@@ -108,6 +139,24 @@
              class="input__feedback input__feedback--helper">
 
             @HelperText
+
+        </div>
+    }
+    
+    @if (Requirements.Count > 0)
+    {
+        <div class="input__requirements"
+             aria-live="polite">
+
+            @foreach (var requirement in Requirements)
+            {
+                <div @key="requirement.Id"
+                     class="@GetRequirementClass(requirement)">
+
+                    @requirement.Label
+
+                </div>
+            }
 
         </div>
     }

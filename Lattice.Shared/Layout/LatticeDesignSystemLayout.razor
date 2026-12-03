@@ -11,6 +11,7 @@
 @using Lattice.Shared.DesignSystem.Components.Alert.Models
 @using Lattice.Shared.DesignSystem.Components.Input.Model
 @using Lattice.Shared.DesignSystem.Components.Paragraph
+@using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model
 @inherits LayoutComponentBase
 
 <div class="ds-showcase">
@@ -179,7 +180,6 @@
             <Text Variant="TextVariant.H4">Heading 4 — Geist</Text>
             <Text Variant="TextVariant.H5">Heading 5 — Geist</Text>
             <Text Variant="TextVariant.H6">Heading 6 — Geist</Text>
-            <Text Variant="TextVariant.H7">Heading 7 — Geist</Text>
 
             <Text Variant="TextVariant.Body1">Body 1 — Vadodara</Text>
             <Text Variant="TextVariant.Body2">Body 2 — Vadodara</Text>
@@ -532,51 +532,121 @@
         </Description>
     </Alert>*@
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-           Label="Full name"
-           Placeholder="Enter your full name"
-           Required="true"
-           Size="InputSize.Medium"
-           @bind-Value="FullName" />
+                                                        Label="Full name"
+                                                        Placeholder="Enter your full name"
+                                                        Required="true"
+                                                        Size="InputSize.Medium"
+                                                        @bind-Value="FullName"/>
+    
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-           Label="Email address"
-           Placeholder="you@example.com"
-           Type="InputType.Email"
-           LeadingIcon="mail"
-           Size="InputSize.Medium"
-           @bind-Value="Email" />
+                                                        Label="Email address"
+                                                        Placeholder="you@example.com"
+                                                        Type="InputType.Email"
+                                                        LeadingIcon="mail"
+                                                        Size="InputSize.Medium"
+                                                        @bind-Value="Email"/>
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-           Label="Password"
-           Placeholder="Enter your password"
-           Type="InputType.Password"
-           LeadingIcon="lock"
-           Required="true"
-           @bind-Value="Password" />
+                                                        Label="Password"
+                                                        Placeholder="Enter your password"
+                                                        Type="InputType.Password"
+                                                        LeadingIcon="lock"
+                                                        Required="true"
+                                                        Size="InputSize.Medium"
+                                                        @bind-Value="Password"/>
+    
     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-           Label="Phone number"
-           Placeholder="Enter phone number"
-           Type="InputType.Telephone"
-           LeadingIcon="phone"
-           HelperText="Include your country code."
-           Clearable="true"
-           @bind-Value="PhoneNumber" />
+                                                        Label="Password"
+                                                        Placeholder="Enter your password"
+                                                        Type="InputType.Password"
+                                                        LeadingIcon="lock"
+                                                        Required="true"
+                                                        ShowPasswordStrength="true"
+                                                        Requirements="_passwordRequirements"
+                                                        Size="InputSize.Medium"
+                                                        @bind-Value="Password"/>
+    
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+                                                        Label="Phone number"
+                                                        Placeholder="Enter phone number"
+                                                        Type="InputType.Telephone"
+                                                        LeadingIcon="phone"
+                                                        HelperText="Include your country code."
+                                                        Clearable="true"
+                                                        Size="InputSize.Medium"
+                                                        @bind-Value="PhoneNumber"/>
+    
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+                                                        Label="Phone number"
+                                                        Placeholder="712 345 678"
+                                                        @bind-Value="PhoneNumber">
+
+        <LeadingContent>
+            <select class="input__country-selector"
+                    @bind="SelectedCountryCode"
+                    aria-label="Country calling code">
+
+                <option value="+254">KE +254</option>
+                <option value="+256">UG +256</option>
+                <option value="+255">TZ +255</option>
+                <option value="+1">US +1</option>
+                <option value="+44">GB +44</option>
+
+            </select>
+        </LeadingContent>
+
+    </Lattice.Shared.DesignSystem.Components.Input.Input>
+    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="decimal?"
+           Label="Amount"
+           Placeholder="0.00"
+           @bind-Value="Amount">
+
+        <LeadingContent>
+            <select class="input__currency-selector"
+                    @bind="SelectedCurrency"
+                    aria-label="Currency">
+
+                <option value="KES">KES</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="UGX">UGX</option>
+
+            </select>
+        </LeadingContent>
+
+    </Lattice.Shared.DesignSystem.Components.Input.Input>
+    
     <EditForm Model="@Model" OnValidSubmit="Submit">
-        <DataAnnotationsValidator />
+        <DataAnnotationsValidator/>
 
         <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-               Label="Email address"
-               Placeholder="Enter your email"
-               Type="InputType.Email"
-               LeadingIcon="mail"
-               Required="true"
-               @bind-Value="Model.Email" />
-
-        <ValidationSummary />
+                                                            Label="Email address"
+                                                            Placeholder="Enter your email"
+                                                            Type="InputType.Email"
+                                                            LeadingIcon="mail"
+                                                            Required="true"
+                                                            Size="InputSize.Medium"
+                                                            Copyable="true"
+                                                            @bind-Value="Model.Email"/>
 
         <Buttons Label="Submit"
                  OnClick="Submit"
-                 Variant="ButtonVariant.Primary" />
+                 Variant="ButtonVariant.Primary"/>
     </EditForm>
+    <EditForm Model="@Model" OnValidSubmit="Submit">
+        <DataAnnotationsValidator />
 
+        <TextArea Label="Description"
+              Placeholder="Tell us about your project..."
+              Rows="5"
+              MaxLength="5"
+              ShowCharacterCount="true"
+              Resizable="true"
+              OverflowVariant="HighlightVariant.Error"
+              HelperText="Provide a short description of your project."
+              @bind-Value="Model.Description" />
+
+    </EditForm>
 
 </div>
 
@@ -589,7 +659,47 @@
     private string Email { get; set; } = string.Empty;
     private string Password { get; set; } = string.Empty;
     private string PhoneNumber { get; set; } = string.Empty;
+
+    private string SelectedCountryCode { get; set; } = "+254";
+
+    private decimal? Amount { get; set; }
+
+    private string SelectedCurrency { get; set; } = "KES";
     
+    private readonly IReadOnlyList<InputRequirement> _passwordRequirements =
+    [
+        new()
+        {
+            Id = "minimum-length",
+            Label = "At least 8 characters",
+            Pattern = @"^.{8,}$"
+        },
+        new()
+        {
+            Id = "uppercase",
+            Label = "At least one uppercase letter",
+            Pattern = @"[A-Z]"
+        },
+        new()
+        {
+            Id = "lowercase",
+            Label = "At least one lowercase letter",
+            Pattern = @"[a-z]"
+        },
+        new()
+        {
+            Id = "number",
+            Label = "At least one number",
+            Pattern = @"[0-9]"
+        },
+        new()
+        {
+            Id = "special-character",
+            Label = "At least one special character",
+            Pattern = @"[^a-zA-Z0-9]"
+        }
+    ];
+
     private RegistrationModel Model { get; set; } = new();
 
     private void Submit()
@@ -599,9 +709,8 @@
 
     public sealed class RegistrationModel
     {
-        [Required]
-        [EmailAddress]
-        public string Email { get; set; } = string.Empty;
+        [Required] [EmailAddress] public string Email { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
     }
 
     private IReadOnlyCollection<string> _selectedFormats = new HashSet<string> { "bold" };
@@ -613,7 +722,7 @@
         ("banana", true),
         ("cherry", false),
     };
-    
+
     private Task CancelPayment()
     {
         // Handle cancellation.
