@@ -32,8 +32,7 @@
    ========================================================= */
 
 .badge--small {
-    min-height: 22px;
-    padding: 2px 7px;
+    padding: 2px 2px;
     gap: 5px;
 
     font-family: var(--caption2-font-family);
@@ -45,8 +44,7 @@
 }
 
 .badge--medium {
-    min-height: 26px;
-    padding: 3px 9px;
+    padding: 3px 3px;
     gap: 6px;
 
     font-family: var(--caption1-font-family);
@@ -58,8 +56,7 @@
 }
 
 .badge--large {
-    min-height: 32px;
-    padding: 5px 11px;
+    padding: 5px 5px;
     gap: 7px;
 
     font-family: var(--body3-font-family);
