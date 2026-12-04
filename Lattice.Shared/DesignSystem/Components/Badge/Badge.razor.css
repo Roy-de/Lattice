@@ -1,0 +1,187 @@
+﻿/* =========================================================
+   BASE
+   ========================================================= */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+
+    white-space: nowrap;
+    vertical-align: middle;
+
+    color: var(--badge-text, var(--text-secondary));
+    background: var(--badge-background, var(--surface-secondary));
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    transition:
+            background-color 100ms ease,
+            color 100ms ease;
+}
+
+/* =========================================================
+   SIZES
+   ========================================================= */
+
+.badge--small {
+    min-height: 22px;
+    padding: 2px 7px;
+    gap: 5px;
+
+    font-family: var(--caption2-font-family);
+    font-weight: var(--caption2-font-weight);
+    font-style: var(--caption2-font-style);
+    font-size: var(--caption2-font-size);
+    line-height: var(--caption2-line-height);
+    letter-spacing: var(--caption2-letter-spacing);
+}
+
+.badge--medium {
+    min-height: 26px;
+    padding: 3px 9px;
+    gap: 6px;
+
+    font-family: var(--caption1-font-family);
+    font-weight: var(--caption1-font-weight);
+    font-style: var(--caption1-font-style);
+    font-size: var(--caption1-font-size);
+    line-height: var(--caption1-line-height);
+    letter-spacing: var(--caption1-letter-spacing);
+}
+
+.badge--large {
+    min-height: 32px;
+    padding: 5px 11px;
+    gap: 7px;
+
+    font-family: var(--body3-font-family);
+    font-weight: var(--body3-font-weight);
+    font-style: var(--body3-font-style);
+    font-size: var(--body3-font-size);
+    line-height: var(--body3-line-height);
+    letter-spacing: var(--body3-letter-spacing);
+}
+
+/* =========================================================
+   SHAPES
+   ========================================================= */
+
+.badge--rounded {
+    border-radius: var(--shape-radius-md);
+}
+
+.badge--pill {
+    border-radius: 999px;
+}
+
+.badge--square {
+    border-radius: var(--shape-radius-sm);
+}
+
+/* =========================================================
+   SEMANTIC APPEARANCES
+   ========================================================= */
+
+/* Default */
+
+.badge--default {
+    --badge-background: var(--surface-secondary);
+    --badge-text: var(--text-secondary);
+}
+
+/* Primary */
+
+.badge--primary {
+    --badge-background: var(--primary-container);
+    --badge-text: var(--primary-on-container);
+}
+
+/* Secondary */
+
+.badge--secondary {
+    --badge-background: var(--secondary-container);
+    --badge-text: var(--secondary-on-container);
+}
+
+/* Success */
+
+.badge--success {
+    --badge-background: var(--success-container);
+    --badge-text: var(--success-on-container);
+}
+
+/* Warning */
+
+.badge--warning {
+    --badge-background: var(--warning-container);
+    --badge-text: var(--warning-on-container);
+}
+
+/* Danger */
+
+.badge--danger {
+    --badge-background: var(--danger-container);
+    --badge-text: var(--danger-on-container);
+}
+
+/* Info */
+
+.badge--info {
+    --badge-background: var(--info-container);
+    --badge-text: var(--info-on-container);
+}
+
+/* =========================================================
+   DOT
+   ========================================================= */
+
+.badge__dot {
+    display: inline-block;
+    flex: 0 0 auto;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--badge-dot, currentColor);
+}
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.badge__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    line-height: 0;
+}
+
+/* =========================================================
+   CUSTOM COLORS
+   ========================================================= */
+
+.badge--custom {
+    background: var(--badge-background, var(--surface-secondary));
+    color: var(--badge-text, var(--text-secondary));
+}
+
+/* =========================================================
+   MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .badge {
+        transition-duration: 0.01ms;
+    }
+}

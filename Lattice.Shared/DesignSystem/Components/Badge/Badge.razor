@@ -1,0 +1,35 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Badge
+
+@using Lattice.Shared.DesignSystem.Components.Badge.Model
+@using Lattice.Shared.DesignSystem.Components.Icons
+
+<span @attributes="AdditionalAttributes"
+      class="@CssClass"
+      id="@Id"
+      style="@ResolvedStyle"
+      title="@Title"
+      role="status"
+      aria-label="@AccessibleLabel">
+
+    @if (ShowDot)
+    {
+        <span class="badge__dot" aria-hidden="true"></span>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(LeadingIcon))
+    {
+        <span class="badge__icon" aria-hidden="true">
+            <Icon Name="@LeadingIcon" Size="@ResolvedIconSize" />
+        </span>
+    }
+
+    @ChildContent
+
+    @if (!string.IsNullOrWhiteSpace(TrailingIcon))
+    {
+        <span class="badge__icon" aria-hidden="true">
+            <Icon Name="@TrailingIcon" Size="@ResolvedIconSize" />
+        </span>
+    }
+
+</span>

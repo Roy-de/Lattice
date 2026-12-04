@@ -1,5 +1,7 @@
 ﻿@typeparam TValue
 @inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
 @namespace Lattice.Shared.DesignSystem.Components.Select
 
 @using Lattice.Shared.DesignSystem.Components.Icons
@@ -99,51 +101,44 @@
                     }
                     else
                     {
+                        
                         @for (var i = 0; i < Options.Count; i++)
                         {
                             var index = i;
                             var option = Options[index];
 
-                            <div
-                                id="@GetOptionId(index)"
-                                class="@GetOptionClass(index, option)"
-                                role="option"
-                                aria-selected="@IsSelected(option)"
-                                aria-disabled="@option.Disabled"
-                                @onclick="() => SelectOption(option)">
+                            <MenuOption
+                                Mode="MenuOptionMode.Option"
+                                Appearance="@(IsSelected(option) ? MenuOptionAppearance.Filled : MenuOptionAppearance.Subtle)"
+                                Size="@GetMenuOptionSize()"
+                                Id="@GetOptionId(index)"
+                                Shape="MenuOptionShape.Rounded"
+                                FullWidth="true"
+                                Label="@(OptionTemplate is null ? option.Label : null)"
+                                Description="@(OptionTemplate is null ? option.Description : null)"
+                                LeadingIcon="@(OptionTemplate is null ? option.Icon : null)"
+                                Selected="@IsSelected(option)"
+                                Current="@IsHighlighted(index)"
+                                Disabled="@option.Disabled"
+                                TabIndex="-1"
+                                Class="select__option"
+                                OnClick="@(() => SelectOption(option))">
 
-                                @if (OptionTemplate is not null)
-                                {
-                                    @OptionTemplate(option)
-                                }
-                                else
-                                {
-                                    @if (!string.IsNullOrWhiteSpace(option.Icon))
+                                <ChildContent>
+                                    @if (OptionTemplate is not null)
                                     {
-                                        <Icon Name="@option.Icon" Size="16" />
+                                        @OptionTemplate(option)
                                     }
+                                </ChildContent>
 
-                                    <span class="select__option-content">
-                                        <span class="select__option-label">
-                                            @option.Label
-                                        </span>
-
-                                        @if (!string.IsNullOrWhiteSpace(option.Description))
-                                        {
-                                            <span class="select__option-description">
-                                                @option.Description
-                                            </span>
-                                        }
-                                    </span>
-                                }
-
-                                @if (IsSelected(option))
-                                {
-                                    <span class="select__option-check" aria-hidden="true">
+                                <TrailingContent>
+                                    @if (IsSelected(option))
+                                    {
                                         <Icon Name="check" Size="16" />
-                                    </span>
-                                }
-                            </div>
+                                    }
+                                </TrailingContent>
+
+                            </MenuOption>
                         }
                     }
                 </div>

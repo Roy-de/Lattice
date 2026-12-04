@@ -1,0 +1,304 @@
+﻿/* =========================================
+   ROOT
+========================================= */
+
+.menuoption {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+
+    gap: 10px;
+
+    padding: 8px 12px;
+
+    border: 1px solid transparent;
+    border-radius: var(--shape-radius-lg);
+
+    background: transparent;
+    color: inherit;
+
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            border-color 160ms ease,
+            box-shadow 160ms ease,
+            transform 160ms ease;
+}
+
+/* =========================================
+   MODES
+========================================= */
+
+.menuoption--button {
+    width: fit-content;
+}
+
+.menuoption--link,
+.menuoption--option,
+.menuoption--menuitem {
+    width: 100%;
+}
+
+.menuoption--link {
+    text-decoration: none;
+}
+
+.menuoption--option,
+.menuoption--menuitem {
+    border-color: transparent;
+    cursor: default;
+}
+
+/* =========================================
+   SIZES
+========================================= */
+
+.menuoption--small {
+    font-family: var(--body3-font-family);
+    font-weight: var(--body3-font-weight);
+    font-style: var(--body3-font-style);
+    font-size: var(--body3-font-size);
+    line-height: var(--body3-line-height);
+    letter-spacing: var(--body3-letter-spacing);
+    min-height: 32px;
+    padding: 6px 10px;
+    gap: 8px;
+}
+
+.menuoption--medium {
+    font-family: var(--body2-font-family);
+    font-weight: var(--body2-font-weight);
+    font-style: var(--body2-font-style);
+    font-size: var(--body2-font-size);
+    line-height: var(--body2-line-height);
+    letter-spacing: var(--body2-letter-spacing);
+    min-height: 40px;
+    padding: 8px 12px;
+    gap: 10px;
+}
+
+.menuoption--large {
+    font-family: var(--body1-font-family);
+    font-weight: var(--body1-font-weight);
+    font-style: var(--body1-font-style);
+    font-size: var(--body1-font-size);
+    line-height: var(--body1-line-height);
+    letter-spacing: var(--body1-letter-spacing);
+    min-height: 48px;
+    padding: 10px 16px;
+    gap: 12px;
+}
+
+/* =========================================
+   SHAPES
+========================================= */
+
+.menuoption--rounded {
+    border-radius: var(--shape-radius-lg);
+}
+
+.menuoption--pill {
+    border-radius: 999px;
+}
+
+.menuoption--square {
+    border-radius: 0;
+}
+
+/* =========================================
+   WIDTH
+========================================= */
+
+.menuoption--full-width {
+    width: 100%;
+}
+
+.menuoption--icon-only {
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+}
+
+/* =========================================
+   CONTENT LAYOUT
+========================================= */
+
+.menuoption__content {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: inherit;
+}
+
+.menuoption__leading,
+.menuoption__trailing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.menuoption__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 2px;
+}
+
+.menuoption__label {
+    display: block;
+    min-width: 0;
+
+    line-height: 1.4;
+}
+
+.menuoption__description {
+    display: block;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.menuoption__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 18px;
+    min-height: 18px;
+    padding: 2px 6px;
+
+    border-radius: 999px;
+
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* =========================================
+   APPEARANCES
+========================================= */
+
+.menuoption--default {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.menuoption--subtle {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.menuoption--filled {
+    background: var(--button-primary-background-solid);
+    color: var(--button-primary-text-solid);
+}
+
+.menuoption--destructive {
+    background: transparent;
+    color: var(--feedback-error-foreground);
+}
+
+/* =========================================
+   STATES
+========================================= */
+
+.menuoption.is-disabled,
+.menuoption:disabled,
+.menuoption[aria-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.menuoption:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.menuoption__loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+}
+
+.menuoption__spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    animation: menuoption-spinner 800ms linear infinite;
+}
+
+/* =========================================
+   HOVER
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .menuoption--subtle:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: var(--surface-secondary);
+    }
+
+    .menuoption--filled:hover:not(:disabled):not([aria-disabled="true"]) {
+        border-color: var(--button-primary-background-solid);
+    }
+
+    .menuoption--destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: var(--feedback-error-background);
+    }
+}
+
+/* =========================================
+   MOTION
+========================================= */
+
+@keyframes menuoption-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menuoption,
+    .menuoption__spinner {
+        transition: none;
+        animation: none;
+    }
+}

@@ -1,0 +1,182 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
+
+@{
+    RenderFragment content = @<span class="menuoption__content">
+
+        @if (Loading)
+        {
+            <span class="menuoption__loading">
+                <span class="menuoption__spinner" aria-hidden="true">
+                    <Icon Name="loader-circle"
+                          Size="@ResolvedIconSize" />
+                </span>
+
+                @if (LoadingContent is not null)
+                {
+                    @LoadingContent
+                }
+                else if (!string.IsNullOrWhiteSpace(LoadingText))
+                {
+                    <span class="@($"{TypographyClass} menuoption__label")">
+                        @LoadingText
+                    </span>
+                }
+                else if (ChildContent is not null)
+                {
+                    @ChildContent
+                }
+                else
+                {
+                    <span class="@($"{TypographyClass} menuoption__label")">
+                        @Label
+                    </span>
+                }
+            </span>
+        }
+        else
+        {
+            @if (LeadingContent is not null || !string.IsNullOrWhiteSpace(LeadingIcon))
+            {
+                <span class="menuoption__leading">
+                    @if (LeadingContent is not null)
+                    {
+                        @LeadingContent
+                    }
+                    else
+                    {
+                        <Icon Name="@LeadingIcon"
+                              Size="@ResolvedIconSize" />
+                    }
+                </span>
+            }
+
+            @if (ChildContent is not null ||
+                 !string.IsNullOrWhiteSpace(Label) ||
+                 !string.IsNullOrWhiteSpace(Description))
+            {
+                <span class="menuoption__main">
+                    @if (ChildContent is not null)
+                    {
+                        @ChildContent
+                    }
+                    else
+                    {
+                        <span class="@($"{TypographyClass} menuoption__label")">
+                            @Label
+                        </span>
+
+                        @if (!string.IsNullOrWhiteSpace(Description))
+                        {
+                            <span class="menuoption__description">
+                                @Description
+                            </span>
+                        }
+                    }
+                </span>
+            }
+
+            @if (TrailingContent is not null ||
+                 !string.IsNullOrWhiteSpace(Badge) ||
+                 !string.IsNullOrWhiteSpace(TrailingIcon))
+            {
+                <span class="menuoption__trailing">
+                    @if (TrailingContent is not null)
+                    {
+                        @TrailingContent
+                    }
+                    else
+                    {
+                        @if (!string.IsNullOrWhiteSpace(Badge))
+                        {
+                            <span class="menuoption__badge
+                                         menuoption__badge--@BadgeVariant">
+                                @Badge
+                            </span>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(TrailingIcon))
+                        {
+                            <Icon Name="@TrailingIcon"
+                                  Size="@ResolvedIconSize" />
+                        }
+                    }
+                </span>
+            }
+        }
+
+    </span>;
+}
+
+@if (Mode == MenuOptionMode.Button)
+{
+    <button @attributes="AdditionalAttributes"
+            type="@Type"
+            id="@Id"
+            name="@Name"
+            value="@Value"
+            form="@Form"
+            class="@CssClass"
+            style="@ResolvedStyle"
+            title="@Tooltip"
+            disabled="@IsDisabled"
+            aria-label="@AccessibleLabel"
+            aria-busy="@(Loading ? "true" : null)"
+            aria-pressed="@(Selected ? "true" : null)"
+            aria-expanded="@(Expanded ? "true" : null)"
+            aria-controls="@AriaControls"
+            aria-describedby="@AriaDescribedBy"
+            @onclick="HandleClickAsync">
+
+        @content
+
+    </button>
+}
+else if (Mode == MenuOptionMode.Link)
+{
+    <a @attributes="AdditionalAttributes"
+       href="@(IsDisabled ? null : Href)"
+       target="@Target"
+       rel="@Rel"
+       id="@Id"
+       class="@CssClass"
+       style="@ResolvedStyle"
+       title="@Tooltip"
+       aria-label="@AccessibleLabel"
+       aria-current="@(Current ? "page" : null)"
+       aria-disabled="@(IsDisabled ? "true" : null)"
+       aria-expanded="@(Expanded ? "true" : null)"
+       aria-controls="@AriaControls"
+       aria-describedby="@AriaDescribedBy"
+       tabindex="@ResolvedTabIndex"
+       @onclick="HandleClickAsync">
+
+        @content
+
+    </a>
+}
+else
+{
+    <div @attributes="AdditionalAttributes"
+         class="@CssClass"
+         style="@ResolvedStyle"
+         title="@Tooltip"
+         id="@Id"
+         role="@ResolvedRole"
+         aria-label="@AccessibleLabel"
+         aria-selected="@(Mode == MenuOptionMode.Option ? Selected : null)"
+         aria-disabled="@(IsDisabled ? "true" : null)"
+         aria-busy="@(Loading ? "true" : null)"
+         aria-expanded="@(Mode == MenuOptionMode.MenuItem ? Expanded : null)"
+         aria-haspopup="@AriaHasPopup"
+         aria-controls="@AriaControls"
+         aria-describedby="@AriaDescribedBy"
+         aria-labelledby="@AriaLabelledBy"
+         tabindex="@ResolvedTabIndex"
+         @onclick="HandleClickAsync">
+
+        @content
+
+    </div>
+}

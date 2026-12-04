@@ -9,7 +9,11 @@
 @using Lattice.Shared.DesignSystem.Components.Accordion
 @using Lattice.Shared.DesignSystem.Components.Alert
 @using Lattice.Shared.DesignSystem.Components.Alert.Models
+@using Lattice.Shared.DesignSystem.Components.Badge
+@using Lattice.Shared.DesignSystem.Components.Badge.Model
 @using Lattice.Shared.DesignSystem.Components.Input.Model
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
 @using Lattice.Shared.DesignSystem.Components.Paragraph
 @using Lattice.Shared.DesignSystem.Components.Select
 @using Lattice.Shared.DesignSystem.Components.Select.Models
@@ -493,6 +497,38 @@
                   Checked="@_allSelected"
                   Indeterminate="@_someSelected"
                   CheckedChanged="HandleSelectAll"/>
+        
+        <MenuOption
+            Appearance="MenuOptionAppearance.Default"
+            Size="MenuOptionSize.Small"
+            Label="Country"
+            LeadingIcon="flag"
+            TrailingIcon="chevron-right"
+            OnClick="ResetDemo"/>
+        
+        <MenuOption
+            Appearance="MenuOptionAppearance.Filled"
+            Size="MenuOptionSize.Small"
+            Label="Country"
+            LeadingIcon="flag"
+            TrailingIcon="chevron-right"
+            OnClick="ResetDemo"/>
+        
+        <MenuOption
+            Appearance="MenuOptionAppearance.Subtle"
+            Size="MenuOptionSize.Small"
+            Label="Country"
+            LeadingIcon="flag"
+            TrailingIcon="chevron-right"
+            OnClick="ResetDemo"/>
+        
+        <MenuOption
+            Appearance="MenuOptionAppearance.Destructive"
+            Size="MenuOptionSize.Small"
+            Label="Country"
+            LeadingIcon="flag"
+            TrailingIcon="chevron-right"
+            OnClick="ResetDemo"/>
 
     </div>
 
@@ -591,23 +627,12 @@
                        @bind-Value="SelectedCountry">
 
                 <SelectedValueTemplate Context="country">
-                    <span class="country-selection">
-                        <span class="country-selection__code">
                             @country.Description
-                        </span>
-                    </span>
                 </SelectedValueTemplate>
 
                 <OptionTemplate Context="country">
-                    <span class="country-option">
-                        <span class="country-option__name">
                             @country.Label
-                        </span>
-
-                        <span class="country-option__dial-code">
                             @country.Description
-                        </span>
-                    </span>
                 </OptionTemplate>
 
             </Selection>
@@ -646,7 +671,35 @@
                   @bind-Value="Model.Description"/>
 
     </EditForm>
+    <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
+           BackgroundColor="#E8C99B">
+        Custom success
+    </Badge>
+    <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
+           ShowDot="true">
+        Online
+    </Badge>
+    <Badge BackgroundColor="oklch(92% 0.08 85)" Shape="BadgeShape.Pill"
+           TextColor="oklch(28% 0.04 250)"
+           Size="BadgeSize.Small">
+        Awaiting approval
+    </Badge>
+    <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
+           LeadingIcon="check-circle">
+        Active
+    </Badge>
 
+    <Badge Appearance="BadgeAppearance.Warning" Shape="BadgeShape.Pill"
+           LeadingIcon="clock">
+        Pending
+    </Badge>
+
+    <Badge
+        Shape="BadgeShape.Pill"
+        Appearance="BadgeAppearance.Info"
+           TrailingIcon="arrow-up-right">
+        View details
+    </Badge>l
 </div>
 
 @code {
