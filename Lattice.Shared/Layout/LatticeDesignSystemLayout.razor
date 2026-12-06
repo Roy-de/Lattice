@@ -5,19 +5,28 @@
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Buttons
 @using Lattice.Shared.DesignSystem.Components.Text
-@using Lattice.Shared.DesignSystem.Components.Input
 @using Lattice.Shared.DesignSystem.Components.Accordion
-@using Lattice.Shared.DesignSystem.Components.Alert
-@using Lattice.Shared.DesignSystem.Components.Alert.Models
+@using Lattice.Shared.DesignSystem.Components.Avatar
+@using Lattice.Shared.DesignSystem.Components.Avatar.Model
 @using Lattice.Shared.DesignSystem.Components.Badge
 @using Lattice.Shared.DesignSystem.Components.Badge.Model
+@using Lattice.Shared.DesignSystem.Components.Breadcrumbs
+@using Lattice.Shared.DesignSystem.Components.Breadcrumbs.Model
+@using Lattice.Shared.DesignSystem.Components.Calendar
+@using Lattice.Shared.DesignSystem.Components.Calendar.Model
+@using Lattice.Shared.DesignSystem.Components.Clock
+@using Lattice.Shared.DesignSystem.Components.Clock.Model
 @using Lattice.Shared.DesignSystem.Components.Input.Model
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
 @using Lattice.Shared.DesignSystem.Components.Paragraph
 @using Lattice.Shared.DesignSystem.Components.Select
 @using Lattice.Shared.DesignSystem.Components.Select.Models
+@using Lattice.Shared.DesignSystem.Components.Separator
+@using Lattice.Shared.DesignSystem.Components.Slider
 @using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model
+@using Lattice.Shared.DesignSystem.Components.TimePicker
+@using Lattice.Shared.DesignSystem.Components.TimePicker.Model
 @inherits LayoutComponentBase
 
 <div class="ds-showcase">
@@ -494,8 +503,8 @@
                   @bind-Checked="_notificationsEnabled2"/>
 
         <Checkbox Label="Select all"
-                  Checked="@_allSelected"
-                  Indeterminate="@_someSelected"
+                  Checked="@AllSelected"
+                  Indeterminate="@SomeSelected"
                   CheckedChanged="HandleSelectAll"/>
         
         <MenuOption
@@ -623,7 +632,7 @@
             <Selection TValue="string"
                        Presentation="SelectPresentation.Embedded"
                        Size="SelectSize.Small"
-                       Options="@Countries"
+                       Options="@_countries"
                        @bind-Value="SelectedCountry">
 
                 <SelectedValueTemplate Context="country">
@@ -672,16 +681,15 @@
 
     </EditForm>
     <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
-           BackgroundColor="#E8C99B">
-        Custom success
-    </Badge>
-    <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
            ShowDot="true">
         Online
     </Badge>
-    <Badge BackgroundColor="oklch(92% 0.08 85)" Shape="BadgeShape.Pill"
-           TextColor="oklch(28% 0.04 250)"
+    <Badge  Shape="BadgeShape.Pill" Type="BadgeType.Solid"
            Size="BadgeSize.Small">
+        Awaiting approval
+    </Badge>
+    <Badge  Shape="BadgeShape.Pill" Type="BadgeType.Ghost"
+            Size="BadgeSize.Small">
         Awaiting approval
     </Badge>
     <Badge Appearance="BadgeAppearance.Success" Shape="BadgeShape.Pill"
@@ -697,9 +705,90 @@
     <Badge
         Shape="BadgeShape.Pill"
         Appearance="BadgeAppearance.Info"
-           TrailingIcon="arrow-up-right">
+        TrailingIcon="arrow-up-right">
         View details
     </Badge>
+    <Badge
+        Shape="BadgeShape.Pill"
+        Appearance="BadgeAppearance.Info"
+        Type="BadgeType.Solid">
+        99+
+    </Badge>
+    
+    <Avatar Name="John Doe"
+            Size="AvatarSize.Small" />
+
+    <Avatar Name="Jane Doe"
+            Size="AvatarSize.Medium"
+            Status="AvatarStatus.Online" />
+
+    <Avatar Src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTlnRtVkrpUerUffxq-J7DYzS19OUHmRf_P89wcZ7SLA&s=10"
+            Name="John Doe"
+            Size="AvatarSize.Large"
+            Status="AvatarStatus.Busy" />
+
+    <Avatar Name="Jane Doe"
+            Shape="AvatarShape.Rounded"
+            Size="AvatarSize.ExtraLarge" />
+    
+    <Breadcrumbs Items="@_breadcrumbItems" />
+    
+    
+    @*<Calendar Mode="CalendarMode.Range"
+              Presentation="CalendarPresentation.Both"
+              FirstDayOfWeek="DayOfWeek.Sunday"
+              @bind-SelectedRange="_selectedRange" />
+    
+    <Calendar Mode="CalendarMode.Single"
+              Presentation="CalendarPresentation.Full"
+              FirstDayOfWeek="DayOfWeek.Sunday"
+              @bind-SelectedDate="_selectedDate" />*@
+    <div>
+        <Calendar Mode="CalendarMode.Range"
+                  Presentation="CalendarPresentation.Full"
+                  MinDate="DateOnly.FromDateTime(DateTime.Today)"
+                  MaxDate="DateOnly.FromDateTime(DateTime.Today.AddMonths(6))"
+                  DisabledDates="_disabledDates"
+                  @bind-SelectedRange="_selectedRange" />
+    </div>
+    <div>
+        <Calendar Mode="CalendarMode.Range"
+                  ShowTime="true"
+                  Presentation="CalendarPresentation.Full"
+                  MinDate="DateOnly.FromDateTime(DateTime.Today)"
+                  MaxDate="DateOnly.FromDateTime(DateTime.Today.AddMonths(6))"
+                  DisabledDates="_disabledDates"
+                  @bind-SelectedRange="_selectedRange"
+                  @bind-SelectedTimeRange="_selectedTimeRange" />
+    </div>
+    
+    <Clock />
+    <TimePicker Mode="TimePickerMode.Range"
+                Format="TimeFormat.TwentyFourHour"
+                MinuteInterval="5"
+                @bind-SelectedRange="_selectedTimeRange" />
+    <Slider @bind-Value="Duration"
+            Min="0"
+            Max="360"
+            Step="72"
+
+            ShowValue="true"
+            FormatValue="FormatDuration"
+            Label="Timer"
+            FullWidth="false" />
+    
+    <Separator />
+    
+    <Separator>
+        <Icon Name="brain" />
+        <Text>Continue with</Text>
+    </Separator>
+    
+    <Separator>
+        <Badge Variant="BadgeVariant.Secondary">
+            Advanced
+        </Badge>
+    </Separator>
 </div>
 
 @code {
@@ -711,10 +800,32 @@
     private string Email { get; set; } = string.Empty;
     private string Password { get; set; } = string.Empty;
     private string PhoneNumber { get; set; } = string.Empty;
+    
+    private double Duration { get; set; } = 120;
+
+    private static string FormatDuration(double seconds)
+    {
+        var time = TimeSpan.FromSeconds(seconds);
+
+        return time.TotalHours >= 1
+            ? $"{(int)time.TotalHours:00}:{time.Minutes:00}:{time.Seconds:00}"
+            : $"{time.Minutes:00}:{time.Seconds:00}";
+    }
+    
+    private CalendarRange? _selectedRange;
+    private TimeRange? _selectedTimeRange;
+    
+    private DateOnly? _selectedDate;
+
+    private IReadOnlyCollection<DateOnly> _disabledDates =
+    [
+        new DateOnly(2026, 12, 25),
+        new DateOnly(2027, 1, 1)
+    ];
 
     private string SelectedCountry { get; set; } = "+254";
 
-    private readonly IReadOnlyList<SelectOption<string>> Countries =
+    private readonly IReadOnlyList<SelectOption<string>> _countries =
     [
         new()
         {
@@ -768,6 +879,30 @@
             Pattern = @"[^a-zA-Z0-9]"
         }
     ];
+    
+    private readonly List<BreadcrumbItem> _breadcrumbItems =
+    [
+        new()
+        {
+            Label = "Home",
+            Href = "/"
+        },
+        new()
+        {
+            Label = "Products",
+            Href = "/products"
+        },
+        new()
+        {
+            Label = "Electronics",
+            Href = "/products/electronics"
+        },
+        new()
+        {
+            Label = "Laptops",
+            IsCurrent = true
+        }
+    ];
 
     private RegistrationModel Model { get; set; } = new();
 
@@ -792,21 +927,9 @@
         ("cherry", false),
     };
 
-    private Task CancelPayment()
-    {
-        // Handle cancellation.
-        return Task.CompletedTask;
-    }
+    private bool AllSelected => _items.Count > 0 && _items.All(x => x.Selected);
 
-    private Task RetryPayment()
-    {
-        // Retry payment.
-        return Task.CompletedTask;
-    }
-
-    private bool _allSelected => _items.Count > 0 && _items.All(x => x.Selected);
-
-    private bool _someSelected => _items.Any(x => x.Selected) && !_allSelected;
+    private bool SomeSelected => _items.Any(x => x.Selected) && !AllSelected;
 
     private void HandleSelectAll(bool selected)
     {

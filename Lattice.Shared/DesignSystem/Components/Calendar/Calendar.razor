@@ -1,0 +1,94 @@
+﻿@using System.Globalization
+@using Lattice.Shared.DesignSystem.Components.Calendar.Model
+@using Lattice.Shared.DesignSystem.Components.Calendar.CalendarTimePicker
+@using Lattice.Shared.DesignSystem.Components.TimePicker.Model
+
+@namespace Lattice.Shared.DesignSystem.Components.Calendar
+
+<div class="@RootClass"
+     style="@RootStyle"
+     data-calendar
+     role="group"
+     aria-label="Calendar"
+     @attributes="AdditionalAttributes">
+
+    <div class="calendar__header">
+        <button type="button"
+                class="calendar__navigation"
+                aria-label="Previous month"
+                @onclick="PreviousMonth">
+            <span aria-hidden="true">‹</span>
+        </button>
+
+        <span class="calendar__month">
+            @DisplayedMonth.ToString("MMMM yyyy", CultureInfo.CurrentCulture)
+        </span>
+
+        <button type="button"
+                class="calendar__navigation"
+                aria-label="Next month"
+                @onclick="NextMonth">
+            <span aria-hidden="true">›</span>
+        </button>
+    </div>
+
+    <div class="calendar__grid"
+         role="grid"
+         aria-label="@DisplayedMonth.ToString("MMMM yyyy", CultureInfo.CurrentCulture)">
+
+        @foreach (var day in Days)
+        {
+            <button type="button"
+                    @key="day.Date"
+                    class="@GetDayClass(day)"
+                    disabled="@IsDateDisabled(day.Date)"
+                    aria-label="@day.Date.ToString("dddd, dd MMMM yyyy", CultureInfo.CurrentCulture)"
+                    aria-pressed="@IsDateSelected(day.Date)"
+                    aria-current="@(day.IsToday ? "date" : null)"
+                    @onclick="() => SelectDate(day.Date)">
+
+                @if (ShowWeekdays)
+                {
+                    <span class="calendar__weekday-label">
+                        @day.Date.ToString("ddd", CultureInfo.CurrentCulture)
+                    </span>
+                }
+
+                <span class="calendar__number">
+                    @day.Date.Day
+                </span>
+            </button>
+        }
+    </div>
+    
+    @if (ShowTime)
+    {
+        <div class="calendar__time-section">
+
+            <div class="calendar__time-header">
+                <span class="calendar__time-title">
+                    Time
+                </span>
+            </div>
+
+            <div class="calendar__time-picker-container">
+                <CalendarTimePicker
+                    Mode="@(Mode == CalendarMode.Single
+                              ? TimePickerMode.Single
+                              : TimePickerMode.Range)"
+                    Format="@TimeFormat"
+                    SelectedTime="@SelectedTime"
+                    SelectedTimeChanged="OnSelectedTimeChanged"
+                    SelectedRange="@SelectedTimeRange"
+                    SelectedRangeChanged="OnSelectedTimeRangeChanged"
+                    MinuteInterval="@MinuteInterval"
+                    IsDisabled="@(Mode == CalendarMode.Single
+                                    ? !HasDateSelection
+                                    : !HasCompleteDateRange)" />
+            </div>
+
+
+        </div>
+    }
+
+</div>

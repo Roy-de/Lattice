@@ -1,0 +1,318 @@
+﻿
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+.calendar-time-picker {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   ENDPOINTS
+   ========================================================= */
+
+.calendar-time-picker__endpoints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.calendar-time-picker--single .calendar-time-picker__endpoints {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.calendar-time-picker__endpoint {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 76px;
+    padding: 12px;
+
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+            border-color 100ms ease,
+            background-color 100ms ease;
+}
+
+.calendar-time-picker__endpoint:hover:not(:disabled) {
+    border-color: var(--content-tertiary);
+}
+
+.calendar-time-picker__endpoint:focus-visible {
+    outline: 2px solid var(--content-tertiary);
+    outline-offset: 2px;
+}
+
+.calendar-time-picker__endpoint--active {
+    border-color: var(--content-tertiary);
+    background: var(--surface-secondary);
+}
+
+.calendar-time-picker__endpoint:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.calendar-time-picker__endpoint-label {
+    color: var(--text-secondary);
+
+    font-family: var(--caption2-font-family);
+    font-size: var(--caption2-font-size);
+    font-weight: var(--caption2-font-weight);
+    line-height: var(--caption2-line-height);
+    letter-spacing: var(--caption2-letter-spacing);
+
+    text-transform: uppercase;
+}
+
+.calendar-time-picker__endpoint .clock {
+    max-width: 100%;
+}
+
+.calendar-time-picker__placeholder {
+    color: var(--text-secondary);
+
+    font-family: var(--body2-font-family);
+    font-size: var(--body2-font-size);
+    font-weight: var(--body2-font-weight);
+    line-height: var(--body2-line-height);
+}
+
+
+
+/* =========================================================
+   POPOVER
+   ========================================================= */
+
+.calendar-time-picker__popover {
+    position: fixed;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 260px;
+    max-width: calc(100vw - 16px);
+
+    padding: 14px;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+
+    background: var(--surface-secondary);
+
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+
+
+/* =========================================================
+   POPOVER HEADER
+   ========================================================= */
+
+.calendar-time-picker__popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.calendar-time-picker__popover-title {
+    color: var(--text-primary);
+
+    font-family: var(--body2-font-family);
+    font-size: var(--body2-font-size);
+    font-weight: var(--body2-font-weight);
+    line-height: var(--body2-line-height);
+}
+
+.calendar-time-picker__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   SELECTION COLUMNS
+   ========================================================= */
+
+.calendar-time-picker__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.calendar-time-picker--24-hour .calendar-time-picker__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.calendar-time-picker__column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.calendar-time-picker__column-label {
+    color: var(--text-secondary);
+
+    font-family: var(--caption2-font-family);
+    font-size: var(--caption2-font-size);
+    font-weight: var(--caption2-font-weight);
+    line-height: var(--caption2-line-height);
+
+    text-align: center;
+}
+
+.calendar-time-picker__options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    max-height: 180px;
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.calendar-time-picker__option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    font-family: var(--number-sm-font-family);
+    font-size: var(--number-sm-font-size);
+    font-weight: var(--number-sm-font-weight);
+    line-height: var(--number-sm-line-height);
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+    transition:
+            background-color 100ms ease,
+            color 100ms ease,
+            border-color 100ms ease;
+}
+
+.calendar-time-picker__option--selected {
+    border-color: var(--content-tertiary);
+    background: var(--content-tertiary);
+    color: var(--surface-secondary);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.calendar-time-picker__popover-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    padding-top: 10px;
+    border-top: 1px solid var(--border-default);
+}
+
+.calendar-time-picker__cancel,
+.calendar-time-picker__confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 7px 12px;
+
+    border: 1px solid var(--border-default);
+    border-radius: 7px;
+
+    font-family: var(--button2-font-family);
+    font-size: var(--button2-font-size);
+    font-weight: var(--button2-font-weight);
+    line-height: var(--button2-line-height);
+
+    cursor: pointer;
+}
+
+.calendar-time-picker__cancel {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.calendar-time-picker__confirm {
+    border-color: var(--content-tertiary);
+    background: var(--content-tertiary);
+    color: var(--surface-secondary);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 320px) {
+    .calendar-time-picker__endpoint {
+        padding: 10px 8px;
+    }
+
+    .calendar-time-picker__columns {
+        gap: 5px;
+    }
+
+    .calendar-time-picker__popover {
+        padding: 10px;
+    }
+}

@@ -183,6 +183,9 @@
 
 .textarea__surface:focus-within {
     border-color: var(--border-strong);
+    
+    box-shadow:
+            0 0 0 2px var(--border-strong);
 }
 
 /* =========================================================

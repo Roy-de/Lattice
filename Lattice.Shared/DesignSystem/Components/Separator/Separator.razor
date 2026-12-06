@@ -1,0 +1,29 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Components
+@using Lattice.Shared.DesignSystem.Components.Separator.Model
+
+@namespace Lattice.Shared.DesignSystem.Components.Separator
+
+<div class="@RootClass"
+     style="@RootStyle"
+     role="@(Decorative ? null : "separator")"
+     aria-orientation="@(!Decorative ? Orientation.ToString().ToLowerInvariant() : null)"
+     aria-hidden="@(Decorative ? "true" : null)"
+     @attributes="AdditionalAttributes">
+
+    @if (ChildContent is null)
+    {
+        <span class="separator__line"></span>
+    }
+    else
+    {
+        <span class="separator__line separator__line--before"></span>
+
+        <span class="separator__content">
+            @ChildContent
+        </span>
+
+        <span class="separator__line separator__line--after"></span>
+    }
+
+</div>

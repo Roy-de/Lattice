@@ -1,0 +1,137 @@
+﻿@using Lattice.Shared.DesignSystem.Components.Clock
+@using Lattice.Shared.DesignSystem.Components.Clock.Model
+@using Lattice.Shared.DesignSystem.Components.TimePicker.Model
+@namespace Lattice.Shared.DesignSystem.Components.TimePicker
+
+<div class="@RootClass"
+     style="@Style" @attributes="AdditionalAttributes">
+
+    @if (Mode == TimePickerMode.Range)
+    {
+        <div class="time-picker__range-header">
+            <button type="button"
+                    @ref="_startTriggerElement"
+                    class="@GetEndpointClass(TimeRangeEndpoint.Start)"
+                    @onclick="() => OpenPicker(TimeRangeEndpoint.Start)">
+
+                <span class="time-picker__endpoint-label">Start</span>
+
+                @if (_selectedRange?.Start is TimeOnly start)
+                {
+                    <Clock Time="@start" Format="@Format"/>
+                }
+                else
+                {
+                    <span class="time-picker__placeholder">Select time</span>
+                }
+            </button>
+
+            <button type="button"
+                    @ref="_endTriggerElement"
+                    class="@GetEndpointClass(TimeRangeEndpoint.End)"
+                    @onclick="() => OpenPicker(TimeRangeEndpoint.End)">
+
+                <span class="time-picker__endpoint-label">End</span>
+
+                @if (_selectedRange?.End is TimeOnly end)
+                {
+                    <Clock Time="@end" Format="@Format"/>
+                }
+                else
+                {
+                    <span class="time-picker__placeholder">Select time</span>
+                }
+            </button>
+        </div>
+    }
+    else
+    {
+        <button type="button"
+                @ref="_singleTriggerElement"
+                class="time-picker__single-trigger"
+                @onclick="() => OpenPicker(TimeRangeEndpoint.Start)">
+
+            @if (_selectedTime is TimeOnly selected)
+            {
+                <Clock Time="@selected" Format="@Format"/>
+            }
+            else
+            {
+                <span class="time-picker__placeholder">Select time</span>
+            }
+        </button>
+    }
+
+    @if (_isOpen)
+    {
+        <div class="time-picker__popover"
+             @ref="_popoverElement">
+
+
+            <div class="time-picker__columns">
+
+                <!-- HOURS -->
+                <div class="time-picker__column">
+                    <span class="time-picker__column-label">Hour</span>
+
+                    <div class="time-picker__options">
+                        @foreach (var hour in Hours)
+                        {
+                            var disabled = IsHourDisabled(hour);
+
+                            <button type="button"
+                                    class="@GetOptionClass(IsHourSelected(hour), disabled)"
+                                    disabled="@disabled"
+                                    @onclick="() => SelectHour(hour)">
+                                @hour.ToString("00")
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <!-- MINUTES -->
+                <div class="time-picker__column">
+                    <span class="time-picker__column-label">Minute</span>
+
+                    <div class="time-picker__options">
+                        @foreach (var minute in Minutes)
+                        {
+                            var disabled = IsMinuteDisabled(minute);
+
+                            <button type="button"
+                                    class="@GetOptionClass(IsMinuteSelected(minute), disabled)"
+                                    disabled="@disabled"
+                                    @onclick="() => SelectMinute(minute)">
+                                @minute.ToString("00")
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <!-- AM / PM -->
+                @if (Format == TimeFormat.TwelveHour)
+                {
+                    <div class="time-picker__column time-picker__period-column">
+                        <span class="time-picker__column-label">Period</span>
+
+                        <div class="time-picker__options">
+                            @foreach (var period in new[] { "AM", "PM" })
+                            {
+                                var disabled = IsPeriodDisabled(period);
+
+                                <button type="button"
+                                        class="@GetOptionClass(IsPeriodSelected(period), disabled)"
+                                        disabled="@disabled"
+                                        @onclick="() => SelectPeriod(period)">
+                                    @period
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+</div>

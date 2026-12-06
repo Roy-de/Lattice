@@ -1,0 +1,85 @@
+﻿/* =========================================================
+   BASE
+   ========================================================= */
+
+.breadcrumbs {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.breadcrumbs::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================================
+   LIST
+   ========================================================= */
+
+.breadcrumbs__list {
+    display: inline-flex;
+    align-items: center;
+
+    width: max-content;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* =========================================================
+   ITEMS
+   ========================================================= */
+
+.breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.breadcrumbs__text {
+    white-space: nowrap;
+}
+
+/* =========================================================
+   SEPARATOR
+   ========================================================= */
+
+.breadcrumbs__separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 10px;
+
+    color: var(--text-tertiary);
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* =========================================================
+   CURRENT PAGE
+   ========================================================= */
+
+/*
+   The current page is identified through aria-current.
+   Typography remains owned by the Text component.
+*/
+
+.breadcrumbs__item:last-child {
+    flex-shrink: 0;
+}

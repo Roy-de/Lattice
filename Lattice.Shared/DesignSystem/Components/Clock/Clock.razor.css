@@ -1,0 +1,59 @@
+﻿/* =========================================================
+   BASE
+   ========================================================= */
+
+.clock {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 4px;
+
+    width: fit-content;
+
+    color: var(--content-tertiary);
+
+    font-family: var(--number-lg-font-family);
+    font-style: var(--number-lg-font-style);
+    font-weight: var(--number-lg-font-weight);
+    font-size: var(--number-lg-font-size);
+    line-height: var(--number-lg-line-height);
+    letter-spacing: var(--number-lg-letter-spacing);
+
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TIME SEGMENTS
+   ========================================================= */
+
+.clock__hours,
+.clock__minutes,
+.clock__seconds,
+.clock__separator,
+.clock__period {
+    display: inline-flex;
+    align-items: flex-end;
+    flex: none;
+
+    color: inherit;
+
+    font: inherit;
+}
+
+/* =========================================================
+   PERIOD
+   ========================================================= */
+
+.clock__period {
+    margin-left: 0;
+}
+
+/* =========================================================
+   SECONDS
+   ========================================================= */
+
+.clock--seconds {
+    gap: 3px;
+}

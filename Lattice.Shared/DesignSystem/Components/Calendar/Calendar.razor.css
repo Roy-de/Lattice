@@ -1,0 +1,393 @@
+﻿/* =========================================================
+   ROOT
+   ========================================================= */
+
+.calendar {
+    --calendar-accent: var(--content-tertiary);
+    --calendar-range-background: var(--surface-secondary);
+    --calendar-selected-foreground: var(--surface-secondary);
+
+    display: inline-flex;
+    flex-direction: column;
+
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 12px;
+    container: calendar / inline-size;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    width: max-content;
+}
+
+.calendar__month {
+    color: var(--text-secondary);
+
+    font-family: var(--body1-font-family);
+    font-size: var(--body1-font-size);
+    font-weight: var(--body1-font-weight);
+    line-height: var(--body1-line-height);
+    letter-spacing: var(--body1-letter-spacing);
+}
+
+.calendar__navigation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+            background-color 100ms ease,
+            color 100ms ease,
+            border-color 100ms ease;
+}
+
+.calendar__navigation:hover {
+    background: var(--surface-secondary);
+    color: var(--content-tertiary);
+}
+
+.calendar__navigation:focus-visible {
+    outline: 2px solid var(--content-tertiary);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 45px);
+    gap: 2px;
+    width: fit-content;
+}
+
+.calendar__time-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding-top: 16px;
+    border-top: 1px solid var(--border-default);
+}
+
+/* =========================================================
+   EMBEDDED TIME PICKER
+   ========================================================= */
+
+/* Stretch the embedded TimePicker across the Calendar time section */
+.calendar__time-section ::deep .time-picker--range {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Keep Start and End on the same row */
+.calendar__time-section ::deep .time-picker__range-header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Give both endpoints an equal share of the row */
+.calendar__time-section ::deep .time-picker__endpoint {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.calendar__time-picker-container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: max-content;
+    max-width: 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   DAY
+   ========================================================= */
+
+.calendar__day {
+    position: relative;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    padding: 5px 2px;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--calendar-accent);
+
+    cursor: pointer;
+
+    transition:
+            background-color 100ms ease,
+            color 100ms ease,
+            opacity 100ms ease;
+}
+
+.calendar__weekday-label {
+    color: var(--text-secondary);
+
+    font-family: var(--caption2-font-family);
+    font-size: var(--caption2-font-size);
+    font-weight: var(--caption2-font-weight);
+    font-style: var(--caption2-font-style);
+    line-height: var(--caption2-line-height);
+    letter-spacing: var(--caption2-letter-spacing);
+
+    text-transform: uppercase;
+}
+
+.calendar__number {
+    color: inherit;
+
+    font-family: var(--number-md-font-family);
+    font-size: var(--number-md-font-size);
+    font-weight: var(--number-md-font-weight);
+    font-style: var(--number-md-font-style);
+    line-height: var(--number-md-line-height);
+    letter-spacing: var(--number-md-letter-spacing);
+}
+
+/* =========================================================
+   UNSELECTED
+   ========================================================= */
+
+.calendar__day--unselected {
+    background: transparent;
+    color: var(--calendar-accent);
+}
+
+.calendar__day--unselected:hover:not(:disabled) {
+    background: var(--surface-secondary);
+    border-radius: 8px;
+}
+
+/* =========================================================
+   SELECTED
+   ========================================================= */
+
+.calendar__day--selected {
+    background: var(--calendar-accent);
+    color: var(--calendar-selected-foreground);
+    border-radius: 8px;
+}
+
+.calendar__day--selected .calendar__weekday-label {
+    color: inherit;
+}
+
+/* =========================================================
+   RANGE
+   ========================================================= */
+
+.calendar__day--range-start {
+    background: var(--calendar-accent);
+    color: var(--calendar-selected-foreground);
+    border-radius: 8px 0 0 8px;
+}
+
+.calendar__day--range-end {
+    background: var(--calendar-accent);
+    color: var(--calendar-selected-foreground);
+    border-radius: 0 8px 8px 0;
+}
+
+.calendar__day--range-start .calendar__weekday-label,
+.calendar__day--range-end .calendar__weekday-label {
+    color: inherit;
+}
+
+.calendar__day--range-middle {
+    background: var(--calendar-range-background);
+    color: var(--calendar-accent);
+    border-radius: 0;
+}
+
+
+/* =========================================================
+   TIME HEADER
+   ========================================================= */
+
+.calendar__time-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.calendar__time-title {
+    color: var(--text-primary);
+
+    font-family: var(--body2-font-family);
+    font-size: var(--body2-font-size);
+    font-weight: var(--body2-font-weight);
+    font-style: var(--body2-font-style);
+    line-height: var(--body2-line-height);
+    letter-spacing: var(--body2-letter-spacing);
+}
+
+/* =========================================================
+   TODAY
+   ========================================================= */
+
+.calendar__day--today.calendar__day--unselected {
+    background: var(--calendar-accent);
+    color: var(--calendar-selected-foreground);
+    border-radius: 8px;
+}
+
+/* =========================================================
+   OUTSIDE MONTH
+   ========================================================= */
+
+.calendar__day--outside {
+    opacity: 0.45;
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
+
+.calendar__day:disabled,
+.calendar__day--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.calendar__day:disabled:hover {
+    background: transparent;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.calendar__day:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--content-tertiary);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   COMPACT PRESENTATION
+   ========================================================= */
+
+.calendar--compact .calendar__day {
+    height: 38px;
+    padding: 8px;
+}
+
+.calendar--compact .calendar__weekday-label {
+    display: none;
+}
+
+.calendar--compact .calendar__number {
+    font-family: var(--number-md-font-family);
+    font-size: var(--number-md-font-size);
+    font-weight: var(--number-md-font-weight);
+    line-height: var(--number-md-line-height);
+}
+
+.calendar--both .calendar__grid {
+    grid-template-columns: repeat(7, 45px);
+}
+
+@container calendar (max-width: 320px) {
+    .calendar--both .calendar__grid {
+        grid-template-columns: repeat(7, 35px);
+    }
+
+    .calendar--both .calendar__day {
+        height: 38px;
+        padding: 8px;
+    }
+
+    .calendar--both .calendar__weekday-label {
+        display: none;
+    }
+}
+
+/* =========================================================
+   FULL PRESENTATION
+   ========================================================= */
+
+.calendar--full .calendar__day {
+    height: 55px;
+}
+
+/* =========================================================
+   RESPONSIVE BOTH PRESENTATION
+   ========================================================= */
+
+.calendar--both .calendar__day {
+    height: 55px;
+}
+
+@container calendar (max-width: 420px) {
+    .calendar--both .calendar__day {
+        height: 38px;
+        padding: 8px;
+    }
+
+    .calendar--both .calendar__weekday-label {
+        display: none;
+    }
+}

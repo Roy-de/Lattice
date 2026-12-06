@@ -1,0 +1,143 @@
+﻿/* =========================================================
+   ROOT
+   ========================================================= */
+
+.separator {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+
+    color: var(--text-secondary);
+
+    margin: var(--separator-spacing);
+}
+
+/* =========================================================
+   ORIENTATION
+   ========================================================= */
+
+.separator--horizontal {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+}
+
+.separator--vertical {
+    flex-direction: column;
+    width: fit-content;
+    height: 100%;
+    min-height: 0;
+}
+
+/* =========================================================
+   LINE
+   ========================================================= */
+
+.separator__line {
+    display: block;
+    flex: 1 1 auto;
+
+    background: var(--border-default);
+}
+
+/* Horizontal */
+
+.separator--horizontal .separator__line {
+    width: auto;
+    height: var(--separator-thickness, 24px);
+    min-width: 0;
+}
+
+/* Vertical */
+
+.separator--vertical .separator__line {
+    width: var(--separator-thickness, 24px);
+    height: auto;
+    min-height: 0;
+}
+
+/* =========================================================
+   VARIANTS
+   ========================================================= */
+
+.separator--solid .separator__line {
+    background: var(--border-default);
+}
+
+.separator--dashed .separator__line {
+    background: repeating-linear-gradient(
+            to right,
+            var(--border-default) 0,
+            var(--border-default) 4px,
+            transparent 4px,
+            transparent 8px
+    );
+}
+
+.separator--dotted .separator__line {
+    background: repeating-linear-gradient(
+            to right,
+            var(--border-default) 0,
+            var(--border-default) 2px,
+            transparent 2px,
+            transparent 5px
+    );
+}
+
+/* Vertical variants */
+
+.separator--vertical.separator--dashed .separator__line {
+    background: repeating-linear-gradient(
+            to bottom,
+            var(--border-default) 0,
+            var(--border-default) 4px,
+            transparent 4px,
+            transparent 8px
+    );
+}
+
+.separator--vertical.separator--dotted .separator__line {
+    background: repeating-linear-gradient(
+            to bottom,
+            var(--border-default) 0,
+            var(--border-default) 2px,
+            transparent 2px,
+            transparent 5px
+    );
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.separator__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   CONTENT POSITION
+   ========================================================= */
+
+.separator--start .separator__line--before {
+    display: none;
+}
+
+.separator--end .separator__line--after {
+    display: none;
+}
+
+/* =========================================================
+   VERTICAL CONTENT
+   ========================================================= */
+
+.separator--vertical .separator__content {
+    flex-direction: row;
+}

@@ -1,0 +1,50 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Breadcrumbs
+
+@using Lattice.Shared.DesignSystem.Components.Breadcrumbs.Model
+@using Lattice.Shared.DesignSystem.Components.Text
+
+<nav @attributes="AdditionalAttributes"
+     id="@Id"
+     class="@CssClass"
+     style="@Style"
+     aria-label="@AriaLabel">
+
+    <ol class="breadcrumbs__list">
+
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+
+            <li class="breadcrumbs__item">
+
+                @if (ItemTemplate is not null)
+                {
+                    @ItemTemplate(item)
+                }
+                else
+                {
+                    <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body2"
+                          Value="@item.Label"
+                          Href="@ResolvedHref(item)"
+                          OpenInApp="@item.OpenInApp"
+                          Disabled="@item.Disabled"
+                          Target="@item.Target"
+                          Rel="@item.Rel"
+                          Title="@item.Title"
+                          aria-current="@(item.IsCurrent ? "page" : null)"
+                          Class="breadcrumbs__text" />
+                }
+
+                @if (i < Items.Count - 1)
+                {
+                    <span class="breadcrumbs__separator"
+                          aria-hidden="true">
+                        @Separator
+                    </span>
+                }
+
+            </li>
+        }
+
+    </ol>
+</nav>

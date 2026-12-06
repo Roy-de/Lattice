@@ -1,0 +1,267 @@
+﻿
+.slider {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 360px;
+    min-width: 200px;
+    max-width: 360px;
+
+    color: var(--text-primary);
+}
+
+.slider--full-width {
+    width: 100%;
+    max-width: none;
+}
+
+.slider--dragging .slider__thumb {
+    transition: none;
+}
+
+.slider--vertical .slider__track {
+    width: 48px;
+    height: 240px;
+    min-height: 240px;
+    max-height: none;
+}
+
+.slider--vertical .slider__thumb {
+    width: 100%;
+    height: 48px;
+}
+
+.slider--disabled .slider__track {
+    cursor: not-allowed;
+}
+
+.slider--readonly .slider__track {
+    cursor: default;
+}
+
+/* =========================================================
+   TRACK
+   ========================================================= */
+
+.slider__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    max-height: 56px;
+
+    background: var(--surface-secondary);
+    border: 1px solid transparent;
+    border-radius: 16px;
+
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+
+    overflow: hidden;
+    outline: none;
+
+    transition:
+            border-color 100ms ease,
+            box-shadow 100ms ease;
+}
+
+.slider__track-container {
+    --slider-inset: 16px;
+
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+}
+
+.slider__markers {
+    position: absolute;
+    bottom: 0;
+    left: var(--slider-inset);
+
+    width: calc(100% - (var(--slider-inset) * 2));
+    height: 6px;
+
+    pointer-events: none;
+}
+
+.slider__marker {
+    position: absolute;
+    top: 0;
+
+    width: 2px;
+    height: 6px;
+
+    background: var(--content-tertiary);
+    border-radius: 2px;
+
+    transform: translateX(-50%);
+}
+
+.slider--vertical .slider__track-container {
+    flex: 0 0 auto;
+    width: 58px;
+    height: 240px;
+    min-width: 58px;
+    box-sizing: border-box;
+    padding: 0 10px 0 0;
+}
+
+.slider--vertical .slider__markers {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+
+    width: 6px;
+    height: 100%;
+}
+
+.slider--vertical .slider__marker {
+    top: auto;
+    left: 0;
+
+    width: 6px;
+    height: 2px;
+
+    transform: translateY(50%);
+}
+
+
+/* =========================================================
+   FILL
+   ========================================================= */
+
+.slider__fill {
+    --slider-inset: 16px;
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--slider-inset);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 0;
+    height: 100%;
+
+    background: var(--content-tertiary);
+    border-radius: inherit;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    transition: width 100ms ease;
+}
+
+.slider--vertical .slider__fill {
+    top: auto;
+    right: 0;
+    bottom: 16px;
+    left: 0;
+
+    width: 100%;
+    height: 0;
+
+    transition: height 100ms ease;
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.slider__content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   VALUE
+   ========================================================= */
+
+.slider__value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+    min-width: 48px;
+
+    color: var(--text-primary);
+
+    font-family: var(--number-md-font-family);
+    font-size: var(--number-md-font-size);
+    font-weight: var(--number-md-font-weight);
+    font-style: var(--number-md-font-style);
+    line-height: var(--number-md-line-height);
+    letter-spacing: var(--number-md-letter-spacing);
+
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   THUMB
+   ========================================================= */
+
+.slider__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3px;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 2;
+
+    transition: left 100ms ease;
+}
+
+
+/* =========================================================
+   GRIP
+   ========================================================= */
+
+
+.slider--disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.slider--readonly {
+    cursor: default;
+}
+
+.slider--vertical {
+    width: 48px;
+    min-width: 48px;
+    height: 240px;
+}
+
+.slider__track:focus-visible {
+    outline: 2px solid var(--content-tertiary);
+    outline-offset: 3px;
+}

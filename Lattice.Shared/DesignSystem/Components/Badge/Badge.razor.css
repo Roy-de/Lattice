@@ -2,6 +2,7 @@
    BASE
    ========================================================= */
 
+/*noinspection ALL*/
 .badge {
     display: inline-flex;
     align-items: center;
@@ -15,8 +16,8 @@
     white-space: nowrap;
     vertical-align: middle;
 
-    color: var(--badge-text, var(--text-secondary));
-    background: var(--badge-background, var(--surface-secondary));
+    color: var(--badge-text);
+    background: var(--badge-background);
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -24,7 +25,8 @@
 
     transition:
             background-color 100ms ease,
-            color 100ms ease;
+            color 100ms ease,
+            border-color 100ms ease;
 }
 
 /* =========================================================
@@ -32,7 +34,7 @@
    ========================================================= */
 
 .badge--small {
-    padding: 2px 2px;
+    padding: 2px 8px;
     gap: 5px;
 
     font-family: var(--caption2-font-family);
@@ -44,7 +46,7 @@
 }
 
 .badge--medium {
-    padding: 3px 3px;
+    padding: 2px 8px;
     gap: 6px;
 
     font-family: var(--caption1-font-family);
@@ -56,7 +58,7 @@
 }
 
 .badge--large {
-    padding: 5px 5px;
+    padding: 2px 8px;
     gap: 7px;
 
     font-family: var(--body3-font-family);
@@ -84,56 +86,78 @@
 }
 
 /* =========================================================
-   SEMANTIC APPEARANCES
+   TYPES
    ========================================================= */
 
-/* Default */
+.badge--solid {
+    --badge-background: var(--badge-solid-background);
+    --badge-text: var(--badge-solid-text);
+    --badge-border: var(--badge-solid-border, transparent);
+}
+
+.badge--ghost {
+    --badge-background: var(--badge-ghost-background);
+    --badge-text: var(--badge-ghost-text);
+    --badge-border: var(--badge-ghost-border, transparent);
+}
+/* =========================================================
+   SEMANTIC COLOR DEFINITIONS
+   ========================================================= */
 
 .badge--default {
-    --badge-background: var(--surface-secondary);
-    --badge-text: var(--text-secondary);
-}
+    --badge-solid-background: var(--content-primary);
+    --badge-solid-text: var(--surface-primary);
 
-/* Primary */
+    --badge-ghost-background: var(--surface-primary);
+    --badge-ghost-text: var(--content-primary);
+}
 
 .badge--primary {
-    --badge-background: var(--primary-container);
-    --badge-text: var(--primary-on-container);
-}
+    --badge-solid-background: var(--primary-container);
+    --badge-solid-text: var(--primary-on-container);
 
-/* Secondary */
+    --badge-ghost-background: transparent;
+    --badge-ghost-text: var(--primary);
+}
 
 .badge--secondary {
-    --badge-background: var(--secondary-container);
-    --badge-text: var(--secondary-on-container);
-}
+    --badge-solid-background: var(--secondary-container);
+    --badge-solid-text: var(--secondary-on-container);
 
-/* Success */
+    --badge-ghost-background: transparent;
+    --badge-ghost-text: var(--secondary);
+}
 
 .badge--success {
-    --badge-background: var(--success-container);
-    --badge-text: var(--success-on-container);
-}
+    --badge-solid-background: var(--feedback-success-foreground);
+    --badge-solid-text: var(--feedback-success-background);
 
-/* Warning */
+    --badge-ghost-background: var(--feedback-success-background);
+    --badge-ghost-text: var(--feedback-success-foreground);
+}
 
 .badge--warning {
-    --badge-background: var(--warning-container);
-    --badge-text: var(--warning-on-container);
-}
+    --badge-solid-background: var(--feedback-warning-foreground);
+    --badge-solid-text: var(--feedback-warning-background);
 
-/* Danger */
+    --badge-ghost-background: var(--feedback-warning-background);
+    --badge-ghost-text: var(--feedback-warning-foreground);
+}
 
 .badge--danger {
-    --badge-background: var(--danger-container);
-    --badge-text: var(--danger-on-container);
+    --badge-solid-background: var(--feedback-error-foreground);
+    --badge-solid-text: var(--feedback-error-background);
+
+    --badge-ghost-background: var(--feedback-error-background);
+    --badge-ghost-text: var(--feedback-error-foreground);
 }
 
-/* Info */
-
 .badge--info {
-    --badge-background: var(--info-container);
-    --badge-text: var(--info-on-container);
+    --badge-solid-background: var(--feedback-info-foreground);
+    --badge-solid-text: var(--feedback-info-background);
+
+    --badge-ghost-background: var(--feedback-info-background);
+    --badge-ghost-text: var(--feedback-info-foreground);
 }
 
 /* =========================================================

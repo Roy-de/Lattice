@@ -1,0 +1,68 @@
+﻿<div class="@RootClass" style="@RootStyle" @attributes="AdditionalAttributes">
+
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="slider__label">
+            @Label
+        </label>
+    }
+
+    <div class="slider__content">
+        <div class="slider__track-container">
+
+            <div @ref="_trackElement"
+                 class="slider__track"
+                 role="slider"
+                 tabindex="@(Disabled ? -1 : 0)"
+                 aria-label="@(Label ?? "Slider")"
+                 aria-valuemin="@Min"
+                 aria-valuemax="@Max"
+                 aria-valuenow="@_currentValue"
+                 aria-valuetext="@AriaValueText"
+                 aria-disabled="@Disabled"
+                 aria-readonly="@ReadOnly"
+                 aria-orientation="@Orientation.ToString().ToLowerInvariant()"
+                 @onkeydown="HandleKeyDown">
+
+                <div @ref="_fillElement"
+                     class="slider__fill"
+                     style="@FillStyle">
+                </div>
+
+                <div @ref="_thumbElement"
+                     class="slider__thumb"
+                     style="@ThumbStyle">
+
+                    @if (ShowGrip)
+                    {
+                        <span class="slider__grip">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    }
+                </div>
+            </div>
+
+            @if (ShowStepMarkers && StepMarkerValues.Count > 0)
+            {
+                <div class="slider__markers" aria-hidden="true">
+                    @foreach (var marker in StepMarkerValues)
+                    {
+                        <span class="slider__marker"
+                              style="@GetMarkerStyle(marker)">
+                    </span>
+                    }
+                </div>
+            }
+
+        </div>
+
+        @if (ShowValue)
+        {
+            <span class="slider__value">
+                @FormattedValue
+            </span>
+        }
+
+    </div>
+</div>

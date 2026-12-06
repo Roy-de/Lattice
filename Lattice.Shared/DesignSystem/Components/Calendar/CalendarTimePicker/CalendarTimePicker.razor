@@ -1,0 +1,205 @@
+﻿
+@using Lattice.Shared.DesignSystem.Components.Clock
+@using Lattice.Shared.DesignSystem.Components.Clock.Model
+@using Lattice.Shared.DesignSystem.Components.TimePicker.Model
+
+@namespace Lattice.Shared.DesignSystem.Components.Calendar.CalendarTimePicker
+
+<div @ref="_rootElement"
+     class="@RootClass"
+     data-calendar-time-picker>
+
+    <div class="calendar-time-picker__endpoints">
+
+        @if (Mode == TimePickerMode.Single)
+        {
+            <button type="button"
+                    @ref="_singleTrigger"
+                    class="calendar-time-picker__endpoint calendar-time-picker__endpoint--single"
+                    data-time-trigger
+                    aria-expanded="@_isOpen"
+                    disabled="@IsDisabled"
+                    @onclick="() => OpenPicker(TimeRangeEndpoint.Start)">
+
+                <span class="calendar-time-picker__endpoint-label">
+                    Time
+                </span>
+
+                @if (SelectedTime is TimeOnly selected)
+                {
+                    <Clock Time="@selected" Format="@Format" />
+                }
+                else
+                {
+                    <span class="calendar-time-picker__placeholder">
+                        Select time
+                    </span>
+                }
+
+            </button>
+        }
+        else
+        {
+            <button type="button"
+                    @ref="_startTrigger"
+                    class="@GetEndpointClass(TimeRangeEndpoint.Start)"
+                    data-time-trigger
+                    aria-expanded="@IsEndpointOpen(TimeRangeEndpoint.Start)"
+                    disabled="@IsDisabled"
+                    @onclick="() => OpenPicker(TimeRangeEndpoint.Start)">
+
+                <span class="calendar-time-picker__endpoint-label">
+                    Start
+                </span>
+
+                @if (SelectedRange?.Start is TimeOnly start)
+                {
+                    <Clock Time="@start" Format="@Format" />
+                }
+                else
+                {
+                    <span class="calendar-time-picker__placeholder">
+                        Select time
+                    </span>
+                }
+
+            </button>
+
+            <button type="button"
+                    @ref="_endTrigger"
+                    class="@GetEndpointClass(TimeRangeEndpoint.End)"
+                    data-time-trigger
+                    aria-expanded="@IsEndpointOpen(TimeRangeEndpoint.End)"
+                    disabled="@IsDisabled"
+                    @onclick="() => OpenPicker(TimeRangeEndpoint.End)">
+
+                <span class="calendar-time-picker__endpoint-label">
+                    End
+                </span>
+
+                @if (SelectedRange?.End is TimeOnly end)
+                {
+                    <Clock Time="@end" Format="@Format" />
+                }
+                else
+                {
+                    <span class="calendar-time-picker__placeholder">
+                        Select time
+                    </span>
+                }
+
+            </button>
+        }
+
+    </div>
+
+    @if (_isOpen)
+    {
+        <div @ref="_popoverElement"
+             class="calendar-time-picker__popover"
+             role="dialog"
+             aria-label="@PopoverLabel">
+
+            <div class="calendar-time-picker__popover-header">
+                <span class="calendar-time-picker__popover-title">
+                    @PopoverLabel
+                </span>
+            </div>
+
+            <div class="calendar-time-picker__columns">
+
+                <div class="calendar-time-picker__column">
+                    <span class="calendar-time-picker__column-label">
+                        Hour
+                    </span>
+
+                    <div class="calendar-time-picker__options"
+                         role="listbox"
+                         aria-label="Hour">
+
+                        @foreach (var hour in Hours)
+                        {
+                            <button @key="hour"
+                                    type="button"
+                                    class="@GetOptionClass(IsHourSelected(hour))"
+                                    aria-selected="@IsHourSelected(hour)"
+                                    @onclick="() => SetHour(hour)">
+                                @FormatHour(hour)
+                            </button>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="calendar-time-picker__column">
+                    <span class="calendar-time-picker__column-label">
+                        Minute
+                    </span>
+
+                    <div class="calendar-time-picker__options"
+                         role="listbox"
+                         aria-label="Minute">
+
+                        @foreach (var minute in Minutes)
+                        {
+                            <button @key="minute"
+                                    type="button"
+                                    class="@GetOptionClass(_draftMinute == minute)"
+                                    aria-selected="@(_draftMinute == minute)"
+                                    @onclick="() => SetMinute(minute)">
+                                @minute.ToString("D2")
+                            </button>
+                        }
+
+                    </div>
+                </div>
+
+                @if (Format == TimeFormat.TwelveHour)
+                {
+                    <div class="calendar-time-picker__column">
+                        <span class="calendar-time-picker__column-label">
+                            Period
+                        </span>
+
+                        <div class="calendar-time-picker__options"
+                             role="listbox"
+                             aria-label="AM or PM">
+
+                            <button type="button"
+                                    class="@GetOptionClass(_draftPeriod == "AM")"
+                                    aria-selected="@(_draftPeriod == "AM")"
+                                    @onclick='() => SetPeriod("AM")'>
+                                AM
+                            </button>
+
+                            <button type="button"
+                                    class="@GetOptionClass(_draftPeriod == "PM")"
+                                    aria-selected="@(_draftPeriod == "PM")"
+                                    @onclick='() => SetPeriod("PM")'>
+                                PM
+                            </button>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="calendar-time-picker__popover-footer">
+                <button type="button"
+                        class="calendar-time-picker__cancel"
+                        @onclick="ClosePicker">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="calendar-time-picker__confirm"
+                        @onclick="ConfirmSelection">
+                    Done
+                </button>
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,27 @@
+﻿@using Lattice.Shared.DesignSystem.Components.Clock.Model
+
+@namespace Lattice.Shared.DesignSystem.Components.Clock
+
+<div class="@RootClass"
+     style="@Style"
+     role="timer"
+     aria-label="@AccessibleTime"
+     @attributes="AdditionalAttributes">
+
+    <span class="clock__hours">@Hours</span>
+
+    <span class="clock__separator" aria-hidden="true">:</span>
+
+    <span class="clock__minutes">@Minutes</span>
+
+    @if (ShowSeconds)
+    {
+        <span class="clock__separator" aria-hidden="true">:</span>
+        <span class="clock__seconds">@Seconds</span>
+    }
+
+    @if (Format == TimeFormat.TwelveHour)
+    {
+        <span class="clock__period">@Period</span>
+    }
+</div>

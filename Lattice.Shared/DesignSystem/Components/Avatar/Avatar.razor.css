@@ -1,0 +1,149 @@
+﻿/* =========================================================
+   BASE
+   ========================================================= */
+
+.avatar {
+    position: relative;
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+
+    color: var(--avatar-text, var(--text-secondary));
+    background: var(--avatar-background, var(--surface-secondary));
+
+    vertical-align: middle;
+    isolation: isolate;
+}
+
+/* =========================================================
+   SIZES
+   ========================================================= */
+
+.avatar--extrasmall {
+    width: 24px;
+    height: 24px;
+}
+
+.avatar--small {
+    width: 32px;
+    height: 32px;
+}
+
+.avatar--medium {
+    width: 40px;
+    height: 40px;
+}
+
+.avatar--large {
+    width: 48px;
+    height: 48px;
+}
+
+.avatar--extralarge {
+    width: 64px;
+    height: 64px;
+}
+
+/* =========================================================
+   SHAPES
+   ========================================================= */
+
+.avatar--circle {
+    border-radius: 50%;
+}
+
+.avatar--rounded {
+    border-radius: var(--shape-radius-md);
+}
+
+.avatar--square {
+    border-radius: var(--shape-radius-sm);
+}
+
+/* =========================================================
+   IMAGE
+   ========================================================= */
+
+.avatar__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* =========================================================
+   INITIALS
+   ========================================================= */
+
+.avatar__initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-family: var(--caption1-font-family);
+    font-weight: var(--caption1-font-weight);
+    font-style: var(--caption1-font-style);
+
+    line-height: 1;
+    letter-spacing: var(--caption1-letter-spacing);
+
+    user-select: none;
+}
+
+/* =========================================================
+   FALLBACK ICON
+   ========================================================= */
+
+.avatar__fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================================
+   STATUS INDICATOR
+   ========================================================= */
+
+.avatar__status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 25%;
+    height: 25%;
+
+    min-width: 8px;
+    min-height: 8px;
+
+    border: 2px solid var(--surface-primary);
+    border-radius: 50%;
+}
+
+.avatar--online .avatar__status {
+    background: var(--feedback-success-foreground);
+}
+
+.avatar--away .avatar__status {
+    background: var(--feedback-warning-foreground);
+}
+
+.avatar--busy .avatar__status {
+    background: var(--feedback-error-foreground);
+}
+
+.avatar--offline .avatar__status {
+    background: var(--text-tertiary);
+}

@@ -170,13 +170,13 @@
       },
       "caption1": {
         "family": "Vadodara",
-        "weight": 400,
+        "weight": 500,
         "desktop": { "size": "13px", "lineHeight": "20px", "letterSpacing": "0em" },
         "mobile": { "size": "14px", "lineHeight": "20px", "letterSpacing": "0em" }
       },
       "caption2": {
         "family": "Vadodara",
-        "weight": 400,
+        "weight": 500,
         "desktop": { "size": "12px", "lineHeight": "18px", "letterSpacing": "0em" },
         "mobile": { "size": "13px", "lineHeight": "18px", "letterSpacing": "0em" }
       },

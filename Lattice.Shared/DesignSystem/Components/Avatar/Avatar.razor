@@ -1,0 +1,43 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Avatar
+
+@using Lattice.Shared.DesignSystem.Components.Avatar.Model
+@using Lattice.Shared.DesignSystem.Components.Icons
+
+<span @attributes="AdditionalAttributes"
+      class="@CssClass"
+      style="@ResolvedStyle"
+      role="img"
+      aria-label="@Name">
+
+    @if (HasImage)
+    {
+        <img class="avatar__image"
+             src="@Src"
+             alt="@ResolvedAlt"
+             @onerror="HandleImageError" />
+    }
+    else if (HasInitials)
+    {
+        <span class="avatar__initials" aria-hidden="true">
+            @ResolvedInitials
+        </span>
+    }
+    else if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else
+    {
+        <span class="avatar__fallback" aria-hidden="true">
+            <Icon Name="@FallbackIcon" Size="@ResolvedIconSize" />
+        </span>
+    }
+
+    @if (Status != AvatarStatus.None)
+    {
+        <span class="avatar__status"
+              role="img"
+              aria-label="@ResolvedStatusLabel">
+        </span>
+    }
+</span>

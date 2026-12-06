@@ -19,6 +19,8 @@ public partial class Badge : ComponentBase
     [Parameter] public string? AccessibleLabel { get; set; }
 
     [Parameter] public BadgeAppearance Appearance { get; set; } = BadgeAppearance.Default;
+    
+    [Parameter] public BadgeType Type { get; set; } = BadgeType.Ghost;
 
     [Parameter] public BadgeSize Size { get; set; } = BadgeSize.Medium;
 
@@ -51,6 +53,7 @@ public partial class Badge : ComponentBase
         string.Join(" ", new[]
         {
             "badge",
+            $"badge--{Type.ToString().ToLowerInvariant()}",
             $"badge--{Appearance.ToString().ToLowerInvariant()}",
             $"badge--{Size.ToString().ToLowerInvariant()}",
             $"badge--{Shape.ToString().ToLowerInvariant()}",
@@ -58,7 +61,6 @@ public partial class Badge : ComponentBase
             ShowDot ? "badge--with-dot" : null,
             Class
         }.Where(x => !string.IsNullOrWhiteSpace(x)));
-
     private bool HasCustomColors =>
         IsValidColor(BackgroundColor) || IsValidColor(TextColor);
     
@@ -78,10 +80,18 @@ public partial class Badge : ComponentBase
             var styles = new List<string>();
 
             if (IsValidColor(BackgroundColor))
-                styles.Add($"--badge-background: {BackgroundColor}");
+            {
+                styles.Add(Type == BadgeType.Solid
+                    ? $"--badge-solid-background: {BackgroundColor}"
+                    : $"--badge-ghost-background: {BackgroundColor}");
+            }
 
             if (IsValidColor(TextColor))
-                styles.Add($"--badge-text: {TextColor}");
+            {
+                styles.Add(Type == BadgeType.Solid
+                    ? $"--badge-solid-text: {TextColor}"
+                    : $"--badge-ghost-text: {TextColor}");
+            }
 
             if (IsValidColor(DotColor))
                 styles.Add($"--badge-dot: {DotColor}");
