@@ -57,8 +57,8 @@
     max-height: 56px;
 
     background: var(--surface-secondary);
-    border: 1px solid transparent;
-    border-radius: 16px;
+    border: 1px solid var(--content-tertiary);
+    border-radius: 8px;
 
     cursor: pointer;
     touch-action: none;
@@ -73,8 +73,6 @@
 }
 
 .slider__track-container {
-    --slider-inset: 16px;
-
     position: relative;
     flex: 1 1 auto;
     width: 100%;
@@ -84,11 +82,13 @@
 }
 
 .slider__markers {
+    --marker-inset: 16px;
+
     position: absolute;
     bottom: 0;
-    left: var(--slider-inset);
+    left: var(--marker-inset);
 
-    width: calc(100% - (var(--slider-inset) * 2));
+    width: calc(100% - (var(--marker-inset) * 2));
     height: 6px;
 
     pointer-events: none;
@@ -102,7 +102,7 @@
     height: 6px;
 
     background: var(--content-tertiary);
-    border-radius: 2px;
+    border-radius: 12px;
 
     transform: translateX(-50%);
 }
@@ -142,12 +142,10 @@
    ========================================================= */
 
 .slider__fill {
-    --slider-inset: 16px;
 
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--slider-inset);
 
     display: flex;
     align-items: center;
