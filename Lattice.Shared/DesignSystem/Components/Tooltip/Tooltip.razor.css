@@ -1,0 +1,265 @@
+﻿/* =========================================================
+   ROOT
+   ========================================================= */
+
+.tooltip {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    vertical-align: middle;
+    background-color: #fff;
+}
+
+.tooltip--disabled {
+    pointer-events: none;
+}
+
+/* =========================================================
+   TRIGGER
+   ========================================================= */
+
+.tooltip__trigger {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* =========================================================
+   TOOLTIP SURFACE
+   ========================================================= */
+
+.tooltip__surface {
+    position: absolute;
+    z-index: 1000;
+
+    display: block;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 32px));
+
+    padding: 6px 10px;
+
+    border: 1px solid var(--border-default);
+    border-radius: 7px;
+
+    background: var(--content-primary);
+    color: var(--surface-primary);
+
+    box-shadow: var(--shadow-md);
+
+    font-family: var(--caption1-font-family);
+    font-size: var(--caption1-font-size);
+    font-weight: var(--caption1-font-weight);
+    line-height: var(--caption1-line-height);
+    letter-spacing: var(--caption1-letter-spacing);
+
+    text-align: center;
+    overflow-wrap: break-word;
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+            opacity 120ms ease,
+            visibility 120ms ease;
+}
+
+.tooltip--open .tooltip__surface {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.tooltip__content {
+    display: block;
+}
+
+/* =========================================================
+   ARROW
+   ========================================================= */
+
+.tooltip__arrow {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--content-primary);
+    border: 1px solid var(--border-default);
+
+    transform: rotate(45deg);
+}
+
+/* =========================================================
+   TOP
+   ========================================================= */
+
+.tooltip--top .tooltip__surface {
+    bottom: calc(100% + 8px);
+}
+
+.tooltip--top.tooltip--align-start .tooltip__surface {
+    left: 0;
+}
+
+.tooltip--top.tooltip--align-center .tooltip__surface {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tooltip--top.tooltip--align-end .tooltip__surface {
+    right: 0;
+}
+
+.tooltip--top .tooltip__arrow {
+    bottom: -5px;
+    border-top: 0;
+    border-left: 0;
+}
+
+.tooltip--top.tooltip--align-start .tooltip__arrow {
+    left: 16px;
+}
+
+.tooltip--top.tooltip--align-center .tooltip__arrow {
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip--top.tooltip--align-end .tooltip__arrow {
+    right: 16px;
+}
+
+/* =========================================================
+   BOTTOM
+   ========================================================= */
+
+.tooltip--bottom .tooltip__surface {
+    top: calc(100% + 8px);
+}
+
+.tooltip--bottom.tooltip--align-start .tooltip__surface {
+    left: 0;
+}
+
+.tooltip--bottom.tooltip--align-center .tooltip__surface {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tooltip--bottom.tooltip--align-end .tooltip__surface {
+    right: 0;
+}
+
+.tooltip--bottom .tooltip__arrow {
+    top: -5px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.tooltip--bottom.tooltip--align-start .tooltip__arrow {
+    left: 16px;
+}
+
+.tooltip--bottom.tooltip--align-center .tooltip__arrow {
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip--bottom.tooltip--align-end .tooltip__arrow {
+    right: 16px;
+}
+
+/* =========================================================
+   LEFT
+   ========================================================= */
+
+.tooltip--left .tooltip__surface {
+    right: calc(100% + 8px);
+}
+
+.tooltip--left.tooltip--align-start .tooltip__surface {
+    top: 0;
+}
+
+.tooltip--left.tooltip--align-center .tooltip__surface {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tooltip--left.tooltip--align-end .tooltip__surface {
+    bottom: 0;
+}
+
+.tooltip--left .tooltip__arrow {
+    right: -5px;
+    border-bottom: 0;
+    border-left: 0;
+}
+
+.tooltip--left.tooltip--align-start .tooltip__arrow {
+    top: 16px;
+}
+
+.tooltip--left.tooltip--align-center .tooltip__arrow {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.tooltip--left.tooltip--align-end .tooltip__arrow {
+    bottom: 16px;
+}
+
+/* =========================================================
+   RIGHT
+   ========================================================= */
+
+.tooltip--right .tooltip__surface {
+    left: calc(100% + 8px);
+}
+
+.tooltip--right.tooltip--align-start .tooltip__surface {
+    top: 0;
+}
+
+.tooltip--right.tooltip--align-center .tooltip__surface {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tooltip--right.tooltip--align-end .tooltip__surface {
+    bottom: 0;
+}
+
+.tooltip--right .tooltip__arrow {
+    left: -5px;
+    border-top: 0;
+    border-right: 0;
+}
+
+.tooltip--right.tooltip--align-start .tooltip__arrow {
+    top: 16px;
+}
+
+.tooltip--right.tooltip--align-center .tooltip__arrow {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.tooltip--right.tooltip--align-end .tooltip__arrow {
+    bottom: 16px;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .tooltip__surface {
+        transition: none;
+    }
+}

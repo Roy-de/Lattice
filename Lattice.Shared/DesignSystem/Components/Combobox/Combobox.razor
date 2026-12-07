@@ -1,0 +1,177 @@
+﻿@typeparam TValue
+@inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
+
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
+
+@namespace Lattice.Shared.DesignSystem.Components.Combobox
+
+<div class="@RootClass" style="@Style" data-combobox>
+
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="combobox__label" id="@LabelId" for="@InputId">
+            @Label
+
+            @if (Required)
+            {
+                <span class="combobox__required" aria-hidden="true">*</span>
+            }
+        </label>
+    }
+
+    <div class="combobox__control">
+
+        <input id="@InputId"
+               class="combobox__input"
+               type="text"
+               value="@InputText"
+               placeholder="@Placeholder"
+               disabled="@Disabled"
+               readonly="@ReadOnly"
+               autocomplete="off"
+               role="combobox"
+               aria-autocomplete="list"
+               aria-haspopup="listbox"
+               aria-expanded="@IsOpen"
+               aria-controls="@ListboxId"
+               aria-activedescendant="@ActiveOptionId"
+               aria-labelledby="@(string.IsNullOrWhiteSpace(Label) ? null : LabelId)"
+               aria-required="@Required"
+               aria-invalid="@HasValidationErrors"
+               aria-describedby="@DescribedBy"
+               @attributes="AdditionalAttributes"
+               @onfocus="HandleFocus"
+               @oninput="HandleInput"
+               @onkeydown="HandleKeyDown"/>
+
+        <span class="combobox__indicator" aria-hidden="true">
+            <Icon Name="chevron-down" Size="16"/>
+        </span>
+
+        @if (CanClear && SelectedOption is not null)
+        {
+            <button type="button"
+                    class="combobox__clear"
+                    aria-label="Clear selection"
+                    disabled="@Disabled"
+                    @onclick="ClearSelection">
+                <Icon Name="x" Size="14"/>
+            </button>
+        }
+
+        @if (IsOpen)
+        {
+            <div class="combobox__dropdown">
+                <div id="@ListboxId"
+                     class="combobox__options"
+                     role="listbox"
+                     aria-labelledby="@(string.IsNullOrWhiteSpace(Label) ? null : LabelId)">
+
+                    @if (FilteredOptions.Count == 0)
+                    {
+                        <div class="combobox__empty">
+                            @if (NoOptionsContent is not null)
+                            {
+                                @NoOptionsContent
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        @for (var i = 0; i < FilteredOptions.Count; i++)
+                        {
+                            var index = i;
+                            var option = FilteredOptions[index];
+
+                            @if (OptionTemplate is null)
+                            {
+                                <MenuOption
+                                    Mode="MenuOptionMode.Option"
+                                    Appearance="@(IsSelected(option)
+                                                    ? MenuOptionAppearance.Filled
+                                                    : MenuOptionAppearance.Subtle)"
+                                    Size="@GetMenuOptionSize()"
+                                    Id="@GetOptionId(index)"
+                                    Shape="MenuOptionShape.Rounded"
+                                    FullWidth="true"
+                                    Label="@option.Label"
+                                    Description="@option.Description"
+                                    LeadingIcon="@option.Icon"
+                                    Selected="@IsSelected(option)"
+                                    Current="@IsHighlighted(index)"
+                                    Disabled="@option.Disabled"
+                                    TabIndex="-1"
+                                    Class="combobox__option"
+                                    OnClick="@(() => SelectOption(option))">
+
+                                    <TrailingContent>
+                                        @if (IsSelected(option))
+                                        {
+                                            <Icon Name="check" Size="16"/>
+                                        }
+                                    </TrailingContent>
+
+                                </MenuOption>
+                            }
+                            else
+                            {
+                                <MenuOption
+                                    Mode="MenuOptionMode.Option"
+                                    Appearance="@(IsSelected(option)
+                                                    ? MenuOptionAppearance.Filled
+                                                    : MenuOptionAppearance.Subtle)"
+                                    Size="@GetMenuOptionSize()"
+                                    Id="@GetOptionId(index)"
+                                    Shape="MenuOptionShape.Rounded"
+                                    FullWidth="true"
+                                    Selected="@IsSelected(option)"
+                                    Current="@IsHighlighted(index)"
+                                    Disabled="@option.Disabled"
+                                    TabIndex="-1"
+                                    Class="combobox__option"
+                                    OnClick="@(() => SelectOption(option))">
+
+                                    <ChildContent>
+                                        @OptionTemplate(option)
+                                    </ChildContent>
+
+                                    <TrailingContent>
+                                        @if (IsSelected(option))
+                                        {
+                                            <Icon Name="check" Size="16"/>
+                                        }
+                                    </TrailingContent>
+
+                                </MenuOption>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(HelperText))
+    {
+        <span class="combobox__helper" id="@($"{InputId}-helper")">
+            @HelperText
+        </span>
+    }
+
+    @if (ValidationMessages.Count > 0)
+    {
+        <div class="combobox__validation"
+             id="@ValidationMessageId"
+             role="alert">
+
+            @foreach (var message in ValidationMessages)
+            {
+                <span class="combobox__validation-message">
+                    @message
+                </span>
+            }
+        </div>
+    }
+</div>

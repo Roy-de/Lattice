@@ -1,0 +1,146 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Pagination
+@using Lattice.Shared.DesignSystem.Components.Pagination.Models
+
+<nav class="@RootClass"
+     style="@Style"
+     aria-label="Pagination"
+     aria-disabled="@Disabled"
+     @attributes="AdditionalAttributes">
+
+    @if (ShowItemRange)
+    {
+        <div class="pagination__range">
+            @if (TotalItems > 0)
+            {
+                <span class="pagination__range-label">Showing</span>
+                <strong>@StartItem–@EndItem</strong>
+                <span class="pagination__range-label">of @TotalItems</span>
+            }
+            else
+            {
+                <span class="pagination__range-label">No items</span>
+            }
+        </div>
+    }
+
+    <div class="pagination__controls">
+
+        @if (ShowFirstLast && DisplayMode != PaginationDisplayMode.Minimal)
+        {
+            <button type="button"
+                    class="pagination__button pagination__navigation"
+                    aria-label="Go to first page"
+                    title="First page"
+                    disabled="@(!CanGoPrevious)"
+                    @onclick="() => GoToPageAsync(1)">
+                <span aria-hidden="true">«</span>
+            </button>
+        }
+
+        @if (ShowPreviousNext)
+        {
+            <button type="button"
+                    class="pagination__button pagination__navigation"
+                    aria-label="Go to previous page"
+                    title="Previous page"
+                    disabled="@(!CanGoPrevious)"
+                    @onclick="() => GoToPageAsync(EffectiveCurrentPage - 1)">
+                <span aria-hidden="true">‹</span>
+
+                @if (DisplayMode == PaginationDisplayMode.Compact)
+                {
+                    <span>Previous</span>
+                }
+            </button>
+        }
+
+        @if (DisplayMode == PaginationDisplayMode.Default)
+        {
+            <div class="pagination__pages" aria-label="Page numbers">
+                @foreach (var item in VisiblePages)
+                {
+                    @if (item.IsEllipsis)
+                    {
+                        <span class="pagination__ellipsis"
+                              aria-hidden="true">…</span>
+                    }
+                    else
+                    {
+                        var page = item.Page!.Value;
+
+                        <button @key="page"
+                                type="button"
+                                class="@GetPageClass(page)"
+                                aria-label="@($"Go to page {page}")"
+                                aria-current="@(IsCurrentPage(page) ? "page" : null)"
+                                disabled="@Disabled"
+                                @onclick="() => GoToPageAsync(page)">
+                            @(page)
+                        </button>
+                    }
+                }
+            </div>
+        }
+        else if (DisplayMode == PaginationDisplayMode.Compact)
+        {
+            <span class="pagination__compact-label">
+                @if (TotalPages > 0)
+                {
+                    <strong>@EffectiveCurrentPage</strong>
+                    <span>of</span>
+                    <strong>@TotalPages</strong>
+                }
+                else
+                {
+                    <span>0 of 0</span>
+                }
+            </span>
+        }
+
+        @if (ShowPreviousNext)
+        {
+            <button type="button"
+                    class="pagination__button pagination__navigation"
+                    aria-label="Go to next page"
+                    title="Next page"
+                    disabled="@(!CanGoNext)"
+                    @onclick="() => GoToPageAsync(EffectiveCurrentPage + 1)">
+                @if (DisplayMode == PaginationDisplayMode.Compact)
+                {
+                    <span>Next</span>
+                }
+
+                <span aria-hidden="true">›</span>
+            </button>
+        }
+
+        @if (ShowFirstLast && DisplayMode != PaginationDisplayMode.Minimal)
+        {
+            <button type="button"
+                    class="pagination__button pagination__navigation"
+                    aria-label="Go to last page"
+                    title="Last page"
+                    disabled="@(!CanGoNext)"
+                    @onclick="() => GoToPageAsync(TotalPages)">
+                <span aria-hidden="true">»</span>
+            </button>
+        }
+    </div>
+
+    @if (ShowPageSize)
+    {
+        <div class="pagination__page-size">
+            <label for="@PageSizeSelectId">Rows per page</label>
+
+            <select id="@PageSizeSelectId"
+                    value="@EffectivePageSize"
+                    disabled="@Disabled"
+                    @onchange="HandlePageSizeChangedAsync">
+                @foreach (var size in EffectivePageSizeOptions)
+                {
+                    <option value="@size">@size</option>
+                }
+            </select>
+        </div>
+    }
+</nav>

@@ -1,0 +1,37 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.ProgressBar
+@using Lattice.Shared.DesignSystem.Components.ProgressBar.Models
+
+<div class="@RootClass"
+     style="@Style">
+
+    @if (!string.IsNullOrWhiteSpace(Label) || ShowValue)
+    {
+        <div class="progress-bar__header">
+            @if (!string.IsNullOrWhiteSpace(Label))
+            {
+                <span class="progress-bar__label">@Label</span>
+            }
+
+            @if (ShowValue)
+            {
+                <span class="progress-bar__value">
+                    @(ValueText ?? $"{NormalizedValue:0}%")
+                </span>
+            }
+        </div>
+    }
+
+    <div class="progress-bar__track"
+         role="progressbar"
+         aria-label="@AriaLabel"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="@(!Indeterminate ? NormalizedValue : null)"
+         aria-valuetext="@(!Indeterminate ? (ValueText ?? $"{NormalizedValue:0}%") : null)"
+         aria-busy="@Indeterminate">
+
+        <div class="progress-bar__fill"
+             style="@FillStyle">
+        </div>
+    </div>
+</div>

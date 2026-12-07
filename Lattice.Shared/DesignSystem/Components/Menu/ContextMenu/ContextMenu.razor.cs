@@ -1,0 +1,257 @@
+﻿using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu.Model;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
+
+namespace Lattice.Shared.DesignSystem.Components.Menu.ContextMenu;
+
+public partial class ContextMenu : ComponentBase, IAsyncDisposable
+{
+    private ElementReference _rootElement;
+    private ElementReference _triggerElement;
+    private ElementReference _contextTargetElement;
+    private ElementReference _menuElement;
+
+    private IJSObjectReference? _jsModule;
+    private DotNetObjectReference<ContextMenu>? _dotNetReference;
+
+    private int _menuId;
+
+    private bool _isOpen;
+    private bool _isAttached;
+    private bool _disposed;
+
+    private bool _openedByContext;
+    private bool _restoreFocusOnClose;
+
+    private double? _contextX;
+    private double? _contextY;
+
+    [Inject]
+    private IJSRuntime JS { get; set; } = default!;
+
+    // Content
+
+    [Parameter]
+    public RenderFragment? TriggerContent { get; set; }
+
+    [Parameter]
+    public RenderFragment? ContextContent { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    // Visibility
+
+    [Parameter]
+    public bool? Open { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> OpenChanged { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    // Positioning
+
+    [Parameter]
+    public ContextMenuPosition Position { get; set; }
+        = ContextMenuPosition.Auto;
+
+    [Parameter]
+    public ContextMenuAlignment Alignment { get; set; }
+        = ContextMenuAlignment.Start;
+
+    // Behavior
+
+    [Parameter]
+    public bool CloseOnSelect { get; set; } = true;
+
+    [Parameter]
+    public string AriaLabel { get; set; } = "Context menu";
+
+    // Styling
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string? Style { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    // State
+
+    private bool IsOpen => Open ?? _isOpen;
+
+    private string RootClass => string.Join(" ", new[]
+    {
+        "context-menu",
+        IsOpen ? "context-menu--open" : null,
+        Disabled ? "context-menu--disabled" : null,
+        Class
+    }.Where(x => !string.IsNullOrWhiteSpace(x)));
+
+    private string RootStyle => Style ?? string.Empty;
+
+    // Lifecycle
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_disposed)
+            return;
+
+        try
+        {
+            if (_jsModule is null)
+            {
+                _jsModule = await JS.InvokeAsync<IJSObjectReference>(
+                    "import",
+                    "./_content/Lattice.Shared/DesignSystem/Components/Menu/ContextMenu/ContextMenu.razor.js");
+
+                _dotNetReference = DotNetObjectReference.Create(this);
+            }
+
+            if (!_isAttached)
+            {
+                var contextTarget = ContextContent is not null
+                    ? _contextTargetElement
+                    : TriggerContent is not null
+                        ? _triggerElement
+                        : default;
+
+                _menuId = await _jsModule.InvokeAsync<int>(
+                    "attach",
+                    _rootElement,
+                    TriggerContent is not null ? _triggerElement : null,
+                    contextTarget,
+                    _dotNetReference);
+
+                _isAttached = true;
+            }
+
+            await _jsModule.InvokeVoidAsync(
+                "update",
+                _menuId,
+                IsOpen,
+                IsOpen ? _menuElement : null,
+                Position.ToString().ToLowerInvariant(),
+                Alignment.ToString().ToLowerInvariant(),
+                _openedByContext,
+                _contextX,
+                _contextY,
+                CloseOnSelect,
+                _restoreFocusOnClose,
+                Disabled);
+
+            _restoreFocusOnClose = false;
+        }
+        catch (JSDisconnectedException)
+        {
+            // The Blazor circuit or WebView is shutting down.
+        }
+        catch (ObjectDisposedException)
+        {
+            // The component or JS runtime has already been disposed.
+        }
+    }
+
+    // Trigger
+
+    private async Task ToggleAsync()
+    {
+        if (Disabled)
+            return;
+
+        if (IsOpen)
+        {
+            await SetOpenAsync(false);
+            return;
+        }
+
+        _openedByContext = false;
+        _contextX = null;
+        _contextY = null;
+
+        await SetOpenAsync(true);
+    }
+
+    // JavaScript callbacks
+
+    [JSInvokable]
+    public async Task HandleContextMenu(double x, double y)
+    {
+        if (Disabled)
+            return;
+
+        _openedByContext = true;
+        _contextX = x;
+        _contextY = y;
+
+        await SetOpenAsync(true);
+    }
+
+    [JSInvokable]
+    public async Task HandleCloseFromJs(bool restoreFocus)
+    {
+        if (!IsOpen)
+            return;
+
+        _restoreFocusOnClose = restoreFocus;
+
+        await SetOpenAsync(false);
+    }
+
+    // State updates
+
+    private async Task SetOpenAsync(bool value)
+    {
+        if (IsOpen == value)
+            return;
+
+        if (Open.HasValue)
+        {
+            await OpenChanged.InvokeAsync(value);
+        }
+        else
+        {
+            _isOpen = value;
+        }
+
+        StateHasChanged();
+    }
+
+    // Disposal
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+
+        try
+        {
+            if (_isAttached && _jsModule is not null)
+            {
+                await _jsModule.InvokeVoidAsync("detach", _menuId);
+                _isAttached = false;
+            }
+
+            _dotNetReference?.Dispose();
+
+            if (_jsModule is not null)
+            {
+                await _jsModule.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // Runtime already disconnected.
+        }
+        catch (ObjectDisposedException)
+        {
+            // Runtime already disposed.
+        }
+    }
+}

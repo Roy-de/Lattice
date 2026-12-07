@@ -1,0 +1,38 @@
+﻿@using Lattice.Shared.DesignSystem.Components.Icons
+@namespace Lattice.Shared.DesignSystem.Components.Collapsible
+
+<div class="@RootClass"
+     style="@RootStyle"
+     @attributes="AdditionalAttributes">
+
+    <button type="button"
+            class="collapsible__trigger"
+            disabled="@Disabled"
+            aria-expanded="@IsExpanded"
+            aria-controls="@PanelId"
+            @onclick="ToggleAsync">
+
+        @if (TriggerContent is not null)
+        {
+            @TriggerContent
+        }
+
+        <span class="collapsible__indicator"
+              aria-hidden="true">
+            <Icon Name="chevron-down" Size="16" />
+        </span>
+
+    </button>
+
+    <div id="@PanelId"
+         class="collapsible__panel"
+         aria-hidden="@(!IsExpanded)"
+         inert="@(!IsExpanded)">
+
+        <div class="collapsible__panel-inner">
+            @ChildContent
+        </div>
+
+    </div>
+
+</div>

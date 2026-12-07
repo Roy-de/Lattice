@@ -1,0 +1,31 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Tooltip
+
+<span class="@RootClass"
+      style="@Style"
+      @onmouseenter="HandlePointerEnterAsync"
+      @onmouseleave="HandlePointerLeaveAsync"
+      @onfocusin="HandleFocusEnterAsync"
+      @onfocusout="HandleFocusLeaveAsync">
+
+    <span class="tooltip__trigger"
+          aria-describedby="@(IsOpen ? TooltipId : null)">
+        @TriggerContent
+    </span>
+
+    @if (IsOpen)
+    {
+        <span @key="TooltipId"
+              id="@TooltipId"
+              class="@TooltipClass"
+              role="tooltip">
+            <span class="tooltip__content">
+                @ChildContent
+            </span>
+
+            @if (ShowArrow)
+            {
+                <span class="tooltip__arrow" aria-hidden="true"></span>
+            }
+        </span>
+    }
+</span>

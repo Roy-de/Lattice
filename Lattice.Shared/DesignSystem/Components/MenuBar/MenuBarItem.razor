@@ -1,0 +1,54 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.MenuBar
+
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
+
+<ContextMenu Open="@IsOpen"
+             OpenChanged="HandleOpenChanged"
+             Disabled="@Disabled"
+             CloseOnSelect="true"
+             AriaLabel="@MenuAriaLabel">
+
+    <TriggerContent>
+        <button type="button"
+                id="@_resolvedId"
+                class="@TriggerClass"
+                disabled="@Disabled"
+                data-menu-bar-trigger
+                aria-haspopup="menu"
+                aria-expanded="@IsOpen"
+                aria-controls="@($"{_resolvedId}-menu")"
+                @onfocus="HandleTriggerFocus">
+
+            @if (TriggerContent is not null)
+            {
+                @TriggerContent
+            }
+            else
+            {
+                <span class="menu-bar-item__label">
+                    @Label
+                </span>
+            }
+
+            @if (ShowChevron)
+            {
+                <Icon Name="chevron-down"
+                      Size="14"
+                      Class="menu-bar-item__chevron" />
+            }
+
+        </button>
+    </TriggerContent>
+
+    @* Actual dropdown content belongs here. *@
+    <ChildContent>
+        <div id="@($"{_resolvedId}-menu")"
+             class="menu-bar-item__content">
+
+            @ChildContent
+
+        </div>
+    </ChildContent>
+
+</ContextMenu>

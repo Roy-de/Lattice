@@ -1,0 +1,138 @@
+﻿/* =========================================================
+   ROOT
+   ========================================================= */
+
+.collapsible {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   TRIGGER
+   ========================================================= */
+
+.collapsible__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+    gap: 12px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+            background-color 100ms ease,
+            color 100ms ease;
+}
+
+.collapsible__trigger:hover:not(:disabled) {
+    background: var(--surface-secondary);
+}
+
+.collapsible__trigger:focus-visible {
+    outline: 2px solid var(--content-tertiary);
+    outline-offset: 2px;
+}
+
+.collapsible__trigger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   INDICATOR
+   ========================================================= */
+
+.collapsible__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    color: var(--text-secondary);
+
+    transform: rotate(0deg);
+
+    transition: transform 180ms ease;
+}
+
+.collapsible--expanded .collapsible__indicator {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   PANEL
+   ========================================================= */
+
+.collapsible__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    min-width: 0;
+
+    visibility: hidden;
+
+    transition:
+            grid-template-rows 180ms ease,
+            visibility 0s linear 180ms;
+}
+
+.collapsible--expanded .collapsible__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+
+    transition:
+            grid-template-rows 180ms ease,
+            visibility 0s;
+}
+
+/* =========================================================
+   PANEL CONTENT
+   ========================================================= */
+
+.collapsible__panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
+
+.collapsible--disabled .collapsible__trigger {
+    cursor: not-allowed;
+}
+
+.collapsible--disabled .collapsible__indicator {
+    opacity: 0.45;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .collapsible__panel,
+    .collapsible__indicator,
+    .collapsible__trigger {
+        transition: none;
+    }
+}

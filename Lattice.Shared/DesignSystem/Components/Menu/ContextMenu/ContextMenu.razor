@@ -1,0 +1,43 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
+
+<div @ref="_rootElement"
+     class="@RootClass"
+     style="@RootStyle"
+     @attributes="AdditionalAttributes">
+
+    @if (TriggerContent is not null)
+    {
+        <span @ref="_triggerElement"
+              class="context-menu__trigger"
+              @onclick="ToggleAsync">
+
+            @TriggerContent
+
+        </span>
+    }
+
+    @if (ContextContent is not null)
+    {
+        <span @ref="_contextTargetElement"
+              class="context-menu__target">
+
+            @ContextContent
+
+        </span>
+    }
+
+    @if (IsOpen)
+    {
+        <div @ref="_menuElement"
+             class="context-menu__surface"
+             role="menu"
+             tabindex="-1"
+             aria-label="@AriaLabel"
+             aria-orientation="vertical">
+
+            @ChildContent
+
+        </div>
+    }
+
+</div>

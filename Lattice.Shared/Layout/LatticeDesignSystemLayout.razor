@@ -16,10 +16,22 @@
 @using Lattice.Shared.DesignSystem.Components.Calendar.Model
 @using Lattice.Shared.DesignSystem.Components.Clock
 @using Lattice.Shared.DesignSystem.Components.Clock.Model
+@using Lattice.Shared.DesignSystem.Components.Collapsible
+@using Lattice.Shared.DesignSystem.Components.Combobox
+@using Lattice.Shared.DesignSystem.Components.Combobox.Models
+@using Lattice.Shared.DesignSystem.Components.HoverCard
+@using Lattice.Shared.DesignSystem.Components.HoverCard.Models
 @using Lattice.Shared.DesignSystem.Components.Input.Model
+@using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
+@using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu.Model
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
+@using Lattice.Shared.DesignSystem.Components.MenuBar
+@using Lattice.Shared.DesignSystem.Components.Pagination
+@using Lattice.Shared.DesignSystem.Components.Pagination.Models
 @using Lattice.Shared.DesignSystem.Components.Paragraph
+@using Lattice.Shared.DesignSystem.Components.ProgressBar
+@using Lattice.Shared.DesignSystem.Components.ProgressBar.Models
 @using Lattice.Shared.DesignSystem.Components.Select
 @using Lattice.Shared.DesignSystem.Components.Select.Models
 @using Lattice.Shared.DesignSystem.Components.Separator
@@ -27,6 +39,10 @@
 @using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model
 @using Lattice.Shared.DesignSystem.Components.TimePicker
 @using Lattice.Shared.DesignSystem.Components.TimePicker.Model
+@using Lattice.Shared.DesignSystem.Components.Tooltip
+@using Lattice.Shared.DesignSystem.Components.Tooltip.Models
+@using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.StackLayout
 @inherits LayoutComponentBase
 
 <div class="ds-showcase">
@@ -745,7 +761,7 @@
               @bind-SelectedDate="_selectedDate" />*@
     <div>
         <Calendar Mode="CalendarMode.Range"
-                  Presentation="CalendarPresentation.Full"
+                  Presentation="CalendarPresentation.Both"
                   MinDate="DateOnly.FromDateTime(DateTime.Today)"
                   MaxDate="DateOnly.FromDateTime(DateTime.Today.AddMonths(6))"
                   DisabledDates="_disabledDates"
@@ -771,28 +787,407 @@
             Min="0"
             Max="360"
             Step="72"
-
+            ShowStepMarkers="false"
             ShowValue="true"
             FormatValue="FormatDuration"
             Label="Timer"
             FullWidth="false" />
     
-    <Separator />
-    
-    <Separator>
-        <Icon Name="brain" />
-        <Text>Continue with</Text>
-    </Separator>
     
     <Separator>
         <Badge Variant="BadgeVariant.Secondary">
             Advanced
         </Badge>
     </Separator>
+    
+    <ContextMenu>
+        <TriggerContent>
+            <Buttons Appearance="ButtonAppearance.Ghost"
+                    Size="ButtonSize.Small">
+                <Icon Name="ellipsis" />
+            </Buttons>
+        </TriggerContent>
+
+        <ChildContent>
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Edit"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="pencil" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Duplicate"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="copy" />
+
+            <Separator />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Appearance="MenuOptionAppearance.Destructive"
+                        Label="Delete"
+                        LeadingIcon="trash-2" />
+        </ChildContent>
+    </ContextMenu>
+    
+    <ContextMenu>
+        <ContextContent>
+            <div class="document-card">
+                <Text>Project documentation</Text>
+                <Text>Right-click this card</Text>
+            </div>
+        </ContextContent>
+
+        <ChildContent>
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Open"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="folder-open" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Rename"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="pencil" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Copy link"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="link" />
+        </ChildContent>
+    </ContextMenu>
+    
+    <ContextMenu @bind-Open="_contextMenuOpen">
+        <TriggerContent>
+            <Buttons Appearance="ButtonAppearance.Outline">
+                Actions
+            </Buttons>
+        </TriggerContent>
+
+        <ChildContent>
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Settings"
+                        Appearance="MenuOptionAppearance.Subtle"
+                        LeadingIcon="settings" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Help"
+                        Appearance="MenuOptionAppearance.Default"
+                        LeadingIcon="circle-help" />
+        </ChildContent>
+    </ContextMenu>
+
+    <ContextMenu Position="ContextMenuPosition.Bottom"
+                 Alignment="ContextMenuAlignment.End">
+        <TriggerContent>
+            <Buttons Appearance="ButtonAppearance.Ghost">
+                More options
+            </Buttons>
+        </TriggerContent>
+
+        <ChildContent>
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Appearance="MenuOptionAppearance.Filled"
+                        Label="Edit" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Appearance="MenuOptionAppearance.Destructive"
+                        Label="Delete" />
+        </ChildContent>
+    </ContextMenu>
+    
+    <Collapsible>
+        <TriggerContent>
+            <Text>More information</Text>
+        </TriggerContent>
+
+        <ChildContent>
+            <Text>
+                Additional information goes here.
+            </Text>
+        </ChildContent>
+    </Collapsible>
+    
+    <Collapsible DefaultExpanded="true">
+        <TriggerContent>
+            <Text>Account settings</Text>
+        </TriggerContent>
+
+        <ChildContent>
+            <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
+                   Label="Username"
+                   Placeholder="Enter username" @bind-Value="FullName" />
+
+            <Toggle Label="Enable notifications" />
+
+            <Buttons Variant="ButtonVariant.Primary">
+                Save changes
+            </Buttons>
+        </ChildContent>
+    </Collapsible>
+    
+    <Collapsible DefaultExpanded="true"
+                 AllowCollapse="false">
+        <TriggerContent>
+            <Text>Required information</Text>
+        </TriggerContent>
+
+        <ChildContent>
+            <Text>This section cannot be collapsed.</Text>
+        </ChildContent>
+    </Collapsible>
+    <Combobox TValue="string"
+              Label="Currency"
+              Placeholder="Search currency"
+              Options="@Currencies"
+              FilterMode="ComboBoxFilterMode.StartsWith"
+              Appearance="SelectAppearance.Outline"
+              Variant="SelectVariant.Primary"
+              Size="SelectSize.Medium"
+              Clearable="true"
+              @bind-Value="SelectedCurrency" />
+    <Combobox TValue="string"
+              Label="Choose a country"
+              Options="@Countries"
+              @bind-Value="SelectedCountry">
+
+        <OptionTemplate Context="option">
+            <div class="country-option">
+                @if (!string.IsNullOrWhiteSpace(option.Icon))
+                {
+                    <Icon Name="@option.Icon" Size="18" />
+                }
+
+                <span>@option.Label</span>
+
+                @if (!string.IsNullOrWhiteSpace(option.Description))
+                {
+                    <span>@option.Description</span>
+                }
+            </div>
+        </OptionTemplate>
+
+    </Combobox>
+    <Combobox TValue="string"
+              Label="Add a tag"
+              Placeholder="Search or type a new tag"
+              Options="@Tags"
+              AllowCustomValue="true"
+              @bind-Value="SelectedTag" />
+    
+    <HoverCard Position="HoverCardPosition.Auto"
+               Alignment="HoverCardAlignment.Start"
+               OpenDelay="250">
+
+        <TriggerContent>
+            <Text Typography="Typography.Body2">
+                Hover over this text
+            </Text>
+        </TriggerContent>
+
+        <ChildContent>
+            <div class="user-preview">
+                <Text Typography="Typography.Body1">
+                    Account information
+                </Text>
+
+                <Text Typography="Typography.Body2">
+                    Additional details about this account.
+                </Text>
+
+                <Buttons Label="View profile"
+                         Variant="ButtonVariant.Primary" />
+            </div>
+        </ChildContent>
+    </HoverCard>
+    
+    <MenuBar>
+
+        <MenuBarItem Label="File">
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="New"
+                        LeadingIcon="file-plus" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Open"
+                        LeadingIcon="folder-open" />
+
+            <div class="menu-bar__separator" role="separator"></div>
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Save"
+                        LeadingIcon="save"/>
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Exit"
+                        LeadingIcon="log-out"/>
+
+        </MenuBarItem>
+
+        <MenuBarItem Label="Edit">
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Undo"
+                        LeadingIcon="undo" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Redo"
+                        LeadingIcon="redo" />
+
+            <div class="menu-bar__separator" role="separator"></div>
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Select all" />
+
+        </MenuBarItem>
+
+        <MenuBarItem Label="View">
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Zoom in"
+                        LeadingIcon="zoom-in" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Zoom out"
+                        LeadingIcon="zoom-out" />
+
+        </MenuBarItem>
+
+        <MenuBarItem Label="Help">
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="Documentation"
+                        LeadingIcon="book-open" />
+
+            <MenuOption Mode="MenuOptionMode.MenuItem"
+                        Label="About"
+                        LeadingIcon="info" />
+
+        </MenuBarItem>
+
+    </MenuBar>
+    
+    <Pagination @bind-CurrentPage="CurrentPage"
+                TotalItems="250"
+                PageSize="2"
+                DisplayMode="PaginationDisplayMode.Minimal"
+                ShowItemRange="false"
+                ShowFirstLast="false" />
+    <Pagination @bind-CurrentPage="CurrentPage"
+                TotalItems="250"
+                PageSize="2"
+                DisplayMode="PaginationDisplayMode.Compact" />
+    <Pagination @bind-CurrentPage="CurrentPage"
+                @bind-PageSize="PageSize"
+                TotalItems="@Products.Count"
+                ShowPageSize="true"
+                ShowItemRange="true"
+                PageSizeOptions="@(new[] { 10, 20, 50, 100 })" />
+    <Pagination CurrentPage="@CurrentPage"
+                TotalItems="250"
+                PageSize="2" />
+    
+    <ProgressBar Value="65" />
+    
+    <ProgressBar Value="45"
+                 Label="Installing updates"
+                 ShowValue="true"
+                 Striped="true"
+                 Animated="true"
+                 Size="ProgressBarSize.Large" />
+
+    <ProgressBar Value="100"
+                 Label="Upload complete"
+                 ShowValue="true"
+                 Variant="ProgressBarVariant.Success" />
+    
+    <ProgressBar Indeterminate="true"
+                 Label="Processing your request"
+                 Variant="ProgressBarVariant.Accent" />
+    
+    <Tooltip>
+        <TriggerContent>
+            <Buttons Label="Save" />
+        </TriggerContent>
+
+        <ChildContent>
+            Save your changes
+        </ChildContent>
+    </Tooltip>
+    
+    <Tooltip Side="TooltipSide.Top">
+        <TriggerContent>
+            <Buttons Label="Top" />
+        </TriggerContent>
+        <ChildContent>Tooltip above the trigger</ChildContent>
+    </Tooltip>
+
+    <Tooltip Side="TooltipSide.Bottom">
+        <TriggerContent>
+            <Buttons Label="Bottom" />
+        </TriggerContent>
+        <ChildContent>Tooltip below the trigger</ChildContent>
+    </Tooltip>
+
+    <Tooltip Side="TooltipSide.Left">
+        <TriggerContent>
+            <Buttons Label="Left" />
+        </TriggerContent>
+        <ChildContent>Tooltip to the left</ChildContent>
+    </Tooltip>
+
+    <Tooltip Side="TooltipSide.Right">
+        <TriggerContent>
+            <Buttons Label="Right" />
+        </TriggerContent>
+        <ChildContent>Tooltip to the right</ChildContent>
+    </Tooltip>
+    
+    <Stack Direction="LayoutDirection.Vertical"
+           Gap="16px"
+           AlignItems="LayoutAlignment.Stretch">
+
+        <Text Value="Account overview" />
+        <ProgressBar Value="75" />
+        <Buttons Label="Continue" />
+
+    </Stack>
+    
+    <Stack Direction="LayoutDirection.Horizontal"
+           Gap="12px"
+           AlignItems="LayoutAlignment.Center">
+
+        <Buttons Label="Cancel" Appearance="ButtonAppearance.Ghost" />
+        <Buttons Label="Save" />
+
+    </Stack>
+    <Stack Direction="LayoutDirection.Horizontal"
+           JustifyContent="LayoutJustification.SpaceBetween"
+           AlignItems="LayoutAlignment.Center"
+           Width="100%">
+
+        <Text Value="Account settings" />
+
+        <Buttons Label="Edit" />
+
+    </Stack>
+    <Stack Direction="LayoutDirection.Horizontal"
+           Gap="12px"
+           AlignItems="LayoutAlignment.Center"
+           Width="100%">
+
+        <StackItem FlexGrow="1">
+            <Input TValue="string"
+                   Placeholder="Search products" />
+        </StackItem>
+
+        <StackItem FlexShrink="0">
+            <Buttons Label="Search" />
+        </StackItem>
+
+    </Stack>
 </div>
 
 @code {
-
+    private bool _contextMenuOpen;
     private string? _alignment = "left";
     private bool _notificationsEnabled = true;
     private bool _notificationsEnabled2 = true;
@@ -800,7 +1195,25 @@
     private string Email { get; set; } = string.Empty;
     private string Password { get; set; } = string.Empty;
     private string PhoneNumber { get; set; } = string.Empty;
-    
+    private double UploadProgress { get; set; }
+
+    private async Task UploadAsync()
+    {
+        for (var i = 0; i <= 100; i += 5)
+        {
+            UploadProgress = i;
+            await Task.Delay(100);
+        }
+    }
+    private int CurrentPage = 1;
+    private int PageSize = 2;
+
+    private List<string> Products = ["A", "B", "C", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D"];
+
+    private IEnumerable<string> PagedProducts =>
+        Products
+            .Skip((CurrentPage - 1) * PageSize)
+            .Take(PageSize);
     private double Duration { get; set; } = 120;
 
     private static string FormatDuration(double seconds)
@@ -814,6 +1227,31 @@
     
     private CalendarRange? _selectedRange;
     private TimeRange? _selectedTimeRange;
+    private string? SelectedCurrency { get; set; }
+    private string? SelectedTag { get; set; }
+
+    private IReadOnlyList<SelectOption<string>> Countries { get; } =
+    [
+        new() { Value = "KE", Label = "Kenya", Description = "East Africa" },
+        new() { Value = "UG", Label = "Uganda", Description = "East Africa" },
+        new() { Value = "TZ", Label = "Tanzania", Description = "East Africa" },
+        new() { Value = "RW", Label = "Rwanda", Description = "East Africa" }
+    ];
+
+    private IReadOnlyList<SelectOption<string>> Currencies { get; } =
+    [
+        new() { Value = "KES", Label = "KES — Kenyan Shilling" },
+        new() { Value = "UGX", Label = "UGX — Ugandan Shilling" },
+        new() { Value = "TZS", Label = "TZS — Tanzanian Shilling" },
+        new() { Value = "USD", Label = "USD — US Dollar" }
+    ];
+
+    private IReadOnlyList<SelectOption<string>> Tags { get; } =
+    [
+        new() { Value = "Backend", Label = "Backend" },
+        new() { Value = "Frontend", Label = "Frontend" },
+        new() { Value = "Platform", Label = "Platform" }
+    ];
     
     private DateOnly? _selectedDate;
 

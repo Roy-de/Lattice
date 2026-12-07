@@ -1,0 +1,15 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.MenuBar
+
+<CascadingValue Value="this" IsFixed="true">
+    <div @ref="_rootElement"
+         class="@RootClass"
+         role="menubar"
+         aria-label="@AriaLabel"
+         data-menu-open="@HasOpenMenu.ToString().ToLowerInvariant()"
+         style="@Style"
+         @attributes="AdditionalAttributes">
+
+        @ChildContent
+
+    </div>
+</CascadingValue>

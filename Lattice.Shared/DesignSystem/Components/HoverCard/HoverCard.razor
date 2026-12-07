@@ -1,0 +1,31 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.HoverCard
+
+<div @ref="_rootElement"
+     class="@RootClass"
+     style="@Style"
+     @attributes="AdditionalAttributes">
+
+    <div @ref="_triggerElement"
+         class="hover-card__trigger"
+         tabindex="0"
+         aria-expanded="@IsOpen"
+         aria-controls="@_panelId"
+         @onclick="HandleTriggerClick">
+
+        @TriggerContent
+    </div>
+
+    <div @ref="_panelElement"
+         id="@_panelId"
+         class="hover-card__panel"
+         role="region"
+         aria-label="@AriaLabel"
+         hidden="@(!IsOpen)">
+
+        <div class="hover-card__content">
+            @ChildContent
+        </div>
+
+    </div>
+
+</div>

@@ -119,6 +119,8 @@
     <ItemGroup>
       <AdditionalFiles Include="DesignSystem\Components\Text\Highlight\Highlight.razor" />
       <AdditionalFiles Include="DesignSystem\Components\Text\Text.razor" />
+      <AdditionalFiles Include="DesignSystem\Layout\StackLayout\Stack.razor" />
+      <AdditionalFiles Include="DesignSystem\Layout\StackLayout\StackItem.razor" />
     </ItemGroup>
 
 </Project>

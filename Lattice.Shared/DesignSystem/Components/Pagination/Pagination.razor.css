@@ -1,0 +1,288 @@
+﻿/* =========================================================
+   ROOT
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--text-primary);
+    font-family: var(--body2-font-family);
+    font-size: var(--body2-font-size);
+}
+
+.pagination--full-width {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.pagination--disabled {
+    opacity: 0.55;
+}
+
+/* =========================================================
+   RANGE
+   ========================================================= */
+
+.pagination__range {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.pagination__range-label {
+    color: var(--text-secondary);
+}
+
+.pagination__range strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+.pagination__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pagination__pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pagination__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    font: inherit;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+            background-color 120ms ease,
+            border-color 120ms ease,
+            color 120ms ease;
+}
+
+.pagination__button:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.pagination__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.pagination__page {
+    border-color: transparent;
+    background: transparent;
+}
+
+.pagination__page:hover:not(:disabled) {
+    background: var(--surface-secondary);
+}
+
+.pagination__page--active {
+    background: var(--surface-secondary);
+    border-color: var(--border-default);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.pagination__page--active:hover:not(:disabled) {
+    background: var(--surface-secondary);
+}
+
+.pagination__navigation {
+    color: var(--text-secondary);
+}
+
+.pagination__navigation:hover:not(:disabled) {
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+.pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+/* =========================================================
+   COMPACT
+   ========================================================= */
+
+.pagination__compact-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 55px;
+    justify-content: center;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.pagination__compact-label strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* =========================================================
+   PAGE SIZE
+   ========================================================= */
+
+.pagination__page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.pagination__page-size select {
+    min-width: 64px;
+    padding: 7px 26px 7px 9px;
+
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.pagination__page-size select:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.pagination__page-size select:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   SIZES
+   ========================================================= */
+
+.pagination--small {
+    gap: 10px;
+    font-size: var(--caption1-font-size);
+}
+
+.pagination--small .pagination__button {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 6px;
+}
+
+.pagination--small .pagination__navigation {
+    min-width: 28px;
+}
+
+.pagination--medium {
+    gap: 16px;
+    font-size: var(--body2-font-size);
+}
+
+.pagination--medium .pagination__button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+}
+
+.pagination--medium .pagination__navigation {
+    min-width: 36px;
+}
+
+.pagination--large {
+    gap: 18px;
+    font-size: var(--body1-font-size);
+}
+
+.pagination--large .pagination__button {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+}
+
+.pagination--large .pagination__navigation {
+    min-width: 44px;
+}
+
+/* =========================================================
+   DISPLAY MODES
+   ========================================================= */
+
+.pagination--minimal {
+    gap: 8px;
+}
+
+.pagination--minimal .pagination__controls {
+    gap: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .pagination {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .pagination--full-width {
+        justify-content: center;
+    }
+
+    .pagination__range {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pagination__page-size {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagination__button {
+        transition: none;
+    }
+}
