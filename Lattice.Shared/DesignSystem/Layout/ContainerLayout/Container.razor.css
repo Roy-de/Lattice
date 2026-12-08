@@ -1,0 +1,149 @@
+﻿.lattice-container {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: var(--container-max-width, 1024px);
+
+    padding-inline: var(--container-padding-x, 16px);
+    padding-block: var(--container-padding-y, 0);
+
+    min-width: 0;
+}
+
+.lattice-container--centered {
+    margin-inline: auto;
+}
+
+.lattice-container--fluid {
+    max-width: 100%;
+}
+
+/* Small: 640px */
+@media (min-width: 640px) {
+    .lattice-container {
+        max-width: var(
+                --container-sm-max-width,
+                var(--container-max-width, 1024px)
+        );
+
+        padding-inline: var(
+                --container-sm-padding-x,
+                var(--container-padding-x, 16px)
+        );
+
+        padding-block: var(
+                --container-sm-padding-y,
+                var(--container-padding-y, 0)
+        );
+    }
+}
+
+/* Medium: 768px */
+@media (min-width: 768px) {
+    .lattice-container {
+        max-width: var(
+                --container-md-max-width,
+                var(--container-sm-max-width,
+                var(--container-max-width, 1024px))
+        );
+
+        padding-inline: var(
+                --container-md-padding-x,
+                var(--container-sm-padding-x,
+                var(--container-padding-x, 16px))
+        );
+
+        padding-block: var(
+                --container-md-padding-y,
+                var(--container-sm-padding-y,
+                var(--container-padding-y, 0))
+        );
+    }
+}
+
+/* Large: 1024px */
+@media (min-width: 1024px) {
+    .lattice-container {
+        max-width: var(
+                --container-lg-max-width,
+                var(--container-md-max-width,
+                var(--container-sm-max-width,
+                        var(--container-max-width, 1024px)))
+        );
+
+        padding-inline: var(
+                --container-lg-padding-x,
+                var(--container-md-padding-x,
+                var(--container-sm-padding-x,
+                        var(--container-padding-x, 16px)))
+        );
+
+        padding-block: var(
+                --container-lg-padding-y,
+                var(--container-md-padding-y,
+                var(--container-sm-padding-y,
+                        var(--container-padding-y, 0)))
+        );
+    }
+}
+
+/* ExtraLarge: 1280px */
+@media (min-width: 1280px) {
+    .lattice-container {
+        max-width: var(
+                --container-xl-max-width,
+                var(--container-lg-max-width,
+                var(--container-md-max-width,
+                        var(--container-sm-max-width,
+                                var(--container-max-width, 1024px))))
+        );
+
+        padding-inline: var(
+                --container-xl-padding-x,
+                var(--container-lg-padding-x,
+                var(--container-md-padding-x,
+                        var(--container-sm-padding-x,
+                                var(--container-padding-x, 16px))))
+        );
+
+        padding-block: var(
+                --container-xl-padding-y,
+                var(--container-lg-padding-y,
+                var(--container-md-padding-y,
+                        var(--container-sm-padding-y,
+                                var(--container-padding-y, 0))))
+        );
+    }
+}
+
+/* ExtraExtraLarge: 1536px */
+@media (min-width: 1536px) {
+    .lattice-container {
+        max-width: var(
+                --container-xxl-max-width,
+                var(--container-xl-max-width,
+                var(--container-lg-max-width,
+                        var(--container-md-max-width,
+                                var(--container-sm-max-width,
+                                        var(--container-max-width, 1024px)))))
+        );
+
+        padding-inline: var(
+                --container-xxl-padding-x,
+                var(--container-xl-padding-x,
+                var(--container-lg-padding-x,
+                        var(--container-md-padding-x,
+                                var(--container-sm-padding-x,
+                                        var(--container-padding-x, 16px)))))
+        );
+
+        padding-block: var(
+                --container-xxl-padding-y,
+                var(--container-xl-padding-y,
+                var(--container-lg-padding-y,
+                        var(--container-md-padding-y,
+                                var(--container-sm-padding-y,
+                                        var(--container-padding-y, 0)))))
+        );
+    }
+}

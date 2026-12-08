@@ -1,0 +1,27 @@
+﻿.primitive-palette__count {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.primitive-palette__tone {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    min-width: 0;
+}
+
+.primitive-palette__preview {
+    min-height: 52px;
+}
+
+.primitive-palette__metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}

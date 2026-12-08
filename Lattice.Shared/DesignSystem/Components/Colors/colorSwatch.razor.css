@@ -1,0 +1,40 @@
+﻿.color-swatch {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-primary);
+}
+
+.color-swatch__preview {
+    min-height: 76px;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.color-swatch__details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    min-width: 0;
+}
+
+.color-swatch__name {
+    color: var(--text-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.color-swatch__value {
+    color: var(--text-secondary);
+    font-family: var(--font-numbers);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.color-swatch__description {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}

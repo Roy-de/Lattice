@@ -1,4 +1,5 @@
 ﻿using Lattice.DesignSystem.DesignSystem.Colors;
+using Lattice.DesignSystem.DesignSystem.Colors.Models.Services;
 using Lattice.DesignSystem.DesignSystem.Icons;
 using Lattice.DesignSystem.DesignSystem.Semantics;
 using Lattice.DesignSystem.DesignSystem.Typography;
@@ -14,6 +15,8 @@ public static class ResourceServiceExtension
         services.AddSingleton<IResourceLoader, EmbeddedResourceLoader>();
 
         // Colors
+        services.AddScoped<ColorExplorerProvider>();
+        
         services.AddSingleton<ColorInitializer>();
         services.AddSingleton<ColorToneGenerator>();
         services.AddSingleton<ColorRegistry>();

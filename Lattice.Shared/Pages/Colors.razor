@@ -1,0 +1,285 @@
+﻿@page "/colors"
+@using Lattice.DesignSystem.DesignSystem.Colors.Models
+@using Lattice.DesignSystem.DesignSystem.Colors.Models.Services
+@using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Colors
+@using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
+@using Lattice.Shared.DesignSystem.Components.Paragraph
+@using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.DesignSystem.Layout.ContainerLayout
+@using Lattice.Shared.DesignSystem.Layout.ContainerLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.GridLayout
+@using Lattice.Shared.DesignSystem.Layout.GridLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.StackLayout
+@using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
+
+@inject ColorExplorerProvider Explorer
+
+<PageTitle>Colors | Lattice</PageTitle>
+
+<Container Size="ContainerSize.Full" PaddingX="24px" PaddingY="24px">
+
+    <Stack Direction="LayoutDirection.Vertical" Gap="24px">
+
+        <ContextMenu AriaLabel="Main navigation"
+                     CloseOnSelect="true">
+
+            <TriggerContent>
+                <Buttons LeadingIcon="menu"
+                         aria-label="Open navigation" />
+            </TriggerContent>
+
+            <ChildContent>
+
+                <MenuOption Mode="MenuOptionMode.Link"
+                            Label="Colors"
+                            Size="MenuOptionSize.Small"
+                            LeadingIcon="palette"
+                            Href="/colors" />
+
+                <MenuOption Mode="MenuOptionMode.Link"
+                            Label="Typography"
+                            LeadingIcon="type"
+                            Size="MenuOptionSize.Small"
+                            Href="/typography" />
+
+            </ChildContent>
+
+        </ContextMenu>
+
+    </Stack>
+
+</Container>
+
+<Container Size="ContainerSize.Full" PaddingX="24px" PaddingY="24px">
+    <Stack Direction="LayoutDirection.Vertical" Gap="24px">
+        <Text Variant="TextVariant.Display">Colors</Text>
+    </Stack>
+</Container>
+
+
+
+<Container Size="ContainerSize.Full"
+           Centered="true"
+           PaddingX="24px"
+           PaddingY="24px">
+
+    <Stack Direction="LayoutDirection.Vertical" Gap="32px">
+
+        @if (_documents.Count == 0)
+        {
+            <Stack Direction="LayoutDirection.Vertical" Gap="8px">
+                <Text Variant="TextVariant.H2">Colors</Text>
+                <p>No semantic token documents have been registered.</p>
+            </Stack>
+        }
+        else
+        {
+            <Stack Direction="LayoutDirection.Vertical" Gap="8px">
+                <Text Variant="TextVariant.H1">Colors</Text>
+                <Paragraph>Explore semantic tokens, themes and primitive color palettes.</Paragraph>
+            </Stack>
+
+            @if (_documents.Count > 1)
+            {
+                <Stack Direction="LayoutDirection.Vertical" Gap="12px">
+                    <Text Variant="TextVariant.H3">Token documents</Text>
+
+                    <Stack Direction="LayoutDirection.Horizontal"
+                           Wrap="LayoutWrap.Wrap"
+                           Gap="8px">
+
+                        @foreach (var document in _documents)
+                        {
+                            <Buttons @key="document.Id"
+                                     Label="@document.Name"
+                                     Size="ButtonSize.Small"
+                                     OnClick="@(() => SelectDocument(document.Id))" />
+                        }
+
+                    </Stack>
+                </Stack>
+            }
+
+            @if (_selectedDocument is not null)
+            {
+                <Stack Direction="LayoutDirection.Vertical" Gap="16px">
+
+                    <Stack Direction="LayoutDirection.Vertical" Gap="4px">
+                        <Text Variant="TextVariant.H2">@_selectedDocument.Name</Text>
+                        <Paragraph>@_selectedDocument.Id</Paragraph>
+                    </Stack>
+
+                    <Stack Direction="LayoutDirection.Vertical" Gap="12px">
+                        <Text Variant="TextVariant.H3">Themes</Text>
+
+                        <Stack Direction="LayoutDirection.Horizontal"
+                               Wrap="LayoutWrap.Wrap"
+                               Gap="8px">
+
+                            @foreach (var theme in _selectedDocument.Themes)
+                            {
+                                <Buttons @key="theme.Id"
+                                         Label="@theme.Name"
+                                         Size="ButtonSize.Small"
+                                         OnClick="@(() => SelectTheme(theme.Id))" />
+                            }
+
+                        </Stack>
+                    </Stack>
+
+                    <Stack Direction="LayoutDirection.Vertical" Gap="16px">
+                        <Text Variant="TextVariant.H2">Semantic colors</Text>
+
+                        @if (_categories.Count == 0)
+                        {
+                            <Paragraph>No color tokens are defined in this document.</Paragraph>
+                        }
+                        else
+                        {
+                            @foreach (var category in _categories)
+                            {
+                                var categoryTokens = _tokens
+                                    .Where(token => string.Equals(
+                                        token.Category,
+                                        category.Id,
+                                        StringComparison.OrdinalIgnoreCase))
+                                    .ToList();
+
+                                @if (categoryTokens.Count > 0)
+                                {
+                                    <Stack Direction="LayoutDirection.Vertical"
+                                           Gap="12px">
+
+                                        <Stack Direction="LayoutDirection.Vertical"
+                                               Gap="4px">
+                                            <Text Variant="TextVariant.H3">@category.Name</Text>
+
+                                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                                            {
+                                                <Paragraph>@category.Description</Paragraph>
+                                            }
+                                        </Stack>
+
+                                        <Grid Large="@(new GridResponsiveOptions{Columns = 6})" 
+                                              Medium="@(new GridResponsiveOptions{Columns = 4})"
+                                              Small="@(new GridResponsiveOptions{Columns = 2})"
+                                              Gap="12px">
+
+                                            @foreach (var token in categoryTokens)
+                                            {
+                                                <GridItem>
+                                                    <ColorSwatch
+                                                        @key="token.Id"
+                                                        Name="@token.Name"
+                                                        Value="@token.ResolvedValue"
+                                                        PreviewValue="@token.CssValue"
+                                                        Description="@token.Id" />
+                                                </GridItem>
+                                            }
+
+                                        </Grid>
+
+                                    </Stack>
+                                }
+                            }
+                        }
+                    </Stack>
+
+                    <Stack Direction="LayoutDirection.Vertical" Gap="16px">
+                        <Text Variant="TextVariant.H2">Primitive palettes</Text>
+
+                        @if (_primitiveFamilies.Count == 0)
+                        {
+                            <Paragraph>
+                                No generated primitive palettes match the selected
+                                semantic theme.
+                            </Paragraph>
+                        }
+                        else
+                        {
+                            @foreach (var family in _primitiveFamilies)
+                            {
+                                <PrimitivePalette
+                                    @key="family.Name"
+                                    Family="family" />
+                            }
+                        }
+                    </Stack>
+
+                </Stack>
+            }
+        }
+
+    </Stack>
+
+</Container>
+
+@code {
+    private IReadOnlyList<ColorExplorerDocument> _documents = [];
+
+    private ColorExplorerDocument? _selectedDocument;
+
+    private IReadOnlyList<ColorExplorerCategory> _categories = [];
+
+    private IReadOnlyList<ColorExplorerToken> _tokens = [];
+
+    private IReadOnlyList<ColorExplorerPrimitiveFamily> _primitiveFamilies = [];
+
+    private string? _selectedTheme;
+
+    protected override void OnInitialized()
+    {
+        _documents = Explorer.GetDocuments();
+
+        if (_documents.Count == 0)
+            return;
+
+        SelectDocument(_documents[0].Id);
+    }
+
+    private void SelectDocument(string documentId)
+    {
+        _selectedDocument = Explorer.GetDocument(documentId);
+
+        _selectedTheme = _selectedDocument.DefaultTheme;
+
+        LoadThemeData();
+    }
+
+    private void SelectTheme(string themeName)
+    {
+        if (_selectedDocument is null)
+            return;
+
+        if (!_selectedDocument.Themes.Any(theme =>
+            string.Equals(
+                theme.Id,
+                themeName,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            return;
+        }
+
+        _selectedTheme = themeName;
+
+        LoadThemeData();
+    }
+
+    private void LoadThemeData()
+    {
+        if (_selectedDocument is null || _selectedTheme is null)
+            return;
+
+        _tokens = Explorer.GetColorTokens(
+            _selectedDocument.Id,
+            _selectedTheme);
+
+        _categories = _selectedDocument.Categories;
+
+        _primitiveFamilies = Explorer.GetPrimitiveFamilies(
+            _selectedTheme);
+    }
+}

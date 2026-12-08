@@ -1,0 +1,52 @@
+﻿@page "/typography"
+@using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
+@using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
+@using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.DesignSystem.Layout.ContainerLayout
+@using Lattice.Shared.DesignSystem.Layout.ContainerLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.StackLayout
+@using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
+
+<PageTitle>Typography | Lattice</PageTitle>
+
+<Container Size="ContainerSize.Full" PaddingX="24px" PaddingY="24px">
+
+    <Stack Direction="LayoutDirection.Vertical" Gap="24px">
+
+        <ContextMenu AriaLabel="Main navigation"
+                     CloseOnSelect="true">
+
+            <TriggerContent>
+                <Buttons LeadingIcon="menu"
+                         aria-label="Open navigation" />
+            </TriggerContent>
+
+            <ChildContent>
+
+                <MenuOption Mode="MenuOptionMode.Link"
+                            Label="Colors"
+                            Size="MenuOptionSize.Small"
+                            LeadingIcon="palette"
+                            Href="/colors" />
+
+                <MenuOption Mode="MenuOptionMode.Link"
+                            Label="Typography"
+                            LeadingIcon="type"
+                            Size="MenuOptionSize.Small"
+                            Href="/typography" />
+
+            </ChildContent>
+
+        </ContextMenu>
+
+    </Stack>
+
+</Container>
+
+<Container Size="ContainerSize.Full" PaddingX="24px" PaddingY="24px">
+    <Stack Direction="LayoutDirection.Vertical" Gap="24px">
+        <Text Variant="TextVariant.Display">Typography</Text>
+    </Stack>
+</Container>

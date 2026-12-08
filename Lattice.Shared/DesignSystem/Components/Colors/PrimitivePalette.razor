@@ -1,0 +1,52 @@
+﻿@using Lattice.DesignSystem.DesignSystem.Colors.Models
+@using Lattice.Shared.DesignSystem.Layout.GridLayout
+@using Lattice.Shared.DesignSystem.Layout.GridLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.StackLayout
+@using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
+
+@namespace Lattice.Shared.DesignSystem.Components.Colors
+
+<Stack Direction="LayoutDirection.Vertical" Gap="12px">
+
+    <Stack Direction="LayoutDirection.Horizontal"
+           AlignItems="LayoutAlignment.Center"
+           JustifyContent="LayoutJustification.SpaceBetween">
+
+        <strong>@Family.Name</strong>
+
+        <span class="primitive-palette__count">
+            @Family.Tones.Count tones
+        </span>
+
+    </Stack>
+
+    <Grid Gap="8px" Medium="@(new GridResponsiveOptions{Columns = 4})" 
+          Large="@(new GridResponsiveOptions{Columns = 6})" 
+          Small="@(new GridResponsiveOptions{Columns = 2})">
+
+        @foreach (var tone in Family.Tones)
+        {
+        <GridItem>
+            <div class="primitive-palette__tone">
+
+                <div class="primitive-palette__preview"
+                     style="@($"background-color: {tone.Hex}")">
+                </div>
+
+                <div class="primitive-palette__metadata">
+                    <span>@tone.Level</span>
+                    <span>@tone.Hex</span>
+                </div>
+
+            </div>
+        </GridItem>
+        }
+
+    </Grid>
+
+</Stack>
+
+@code {
+[Parameter, EditorRequired]
+public ColorExplorerPrimitiveFamily Family { get; set; } = default!;
+}

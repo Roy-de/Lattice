@@ -1,5 +1,357 @@
-﻿.lattice-stack {
+﻿/* =========================================================
+   BASE
+   ========================================================= */
+
+.lattice-stack {
+    display: var(--stack-display, flex);
+
+    --stack-r-base-direction: var(--stack-direction, column);
+    --stack-r-base-wrap: var(--stack-wrap, nowrap);
+    --stack-r-base-justify: var(--stack-justify, flex-start);
+    --stack-r-base-align: var(--stack-align, stretch);
+    --stack-r-base-align-content: var(--stack-align-content, stretch);
+
+    --stack-r-base-gap: var(--stack-gap, 0);
+    --stack-r-base-row-gap: var(--stack-row-gap, var(--stack-r-base-gap));
+    --stack-r-base-column-gap: var(--stack-column-gap, var(--stack-r-base-gap));
+
+    --stack-r-base-width: var(--stack-width, auto);
+    --stack-r-base-height: var(--stack-height, auto);
+    --stack-r-base-min-width: var(--stack-min-width, 0);
+    --stack-r-base-max-width: var(--stack-max-width, none);
+    --stack-r-base-min-height: var(--stack-min-height, 0);
+    --stack-r-base-max-height: var(--stack-max-height, none);
+
+    --stack-r-base-flex: var(--stack-flex, 0 1 auto);
+    --stack-r-base-flex-grow: var(--stack-flex-grow, initial);
+    --stack-r-base-flex-shrink: var(--stack-flex-shrink, initial);
+    --stack-r-base-flex-basis: var(--stack-flex-basis, auto);
+    --stack-r-base-align-self: var(--stack-align-self, auto);
+    --stack-r-base-order: var(--stack-order, 0);
+
+    flex-direction: var(--stack-r-base-direction);
+    flex-wrap: var(--stack-r-base-wrap);
+    justify-content: var(--stack-r-base-justify);
+    align-items: var(--stack-r-base-align);
+    align-content: var(--stack-r-base-align-content);
+
+    gap: var(--stack-r-base-gap);
+    row-gap: var(--stack-r-base-row-gap);
+    column-gap: var(--stack-r-base-column-gap);
+
+    width: var(--stack-r-base-width);
+    height: var(--stack-r-base-height);
+    min-width: var(--stack-r-base-min-width);
+    max-width: var(--stack-r-base-max-width);
+    min-height: var(--stack-r-base-min-height);
+    max-height: var(--stack-r-base-max-height);
+
+    flex: var(--stack-r-base-flex);
+    flex-grow: var(--stack-r-base-flex-grow);
+    flex-shrink: var(--stack-r-base-flex-shrink);
+    flex-basis: var(--stack-r-base-flex-basis);
+    align-self: var(--stack-r-base-align-self);
+    order: var(--stack-r-base-order);
+
     box-sizing: border-box;
-    min-width: 0;
-    min-height: 0;
+}
+
+/* =========================================================
+   SMALL: >= 640px
+   ========================================================= */
+
+@media (min-width: 640px) {
+    .lattice-stack {
+        --stack-r-sm-direction:
+                var(--stack-sm-direction, var(--stack-r-base-direction));
+        --stack-r-sm-wrap:
+                var(--stack-sm-wrap, var(--stack-r-base-wrap));
+        --stack-r-sm-justify:
+                var(--stack-sm-justify, var(--stack-r-base-justify));
+        --stack-r-sm-align:
+                var(--stack-sm-align, var(--stack-r-base-align));
+        --stack-r-sm-align-content:
+                var(--stack-sm-align-content, var(--stack-r-base-align-content));
+
+        --stack-r-sm-gap:
+                var(--stack-sm-gap, var(--stack-r-base-gap));
+        --stack-r-sm-row-gap:
+                var(--stack-sm-row-gap, var(--stack-sm-gap, var(--stack-r-base-row-gap)));
+        --stack-r-sm-column-gap:
+                var(--stack-sm-column-gap, var(--stack-sm-gap, var(--stack-r-base-column-gap)));
+
+        --stack-r-sm-width:
+                var(--stack-sm-width, var(--stack-r-base-width));
+        --stack-r-sm-height:
+                var(--stack-sm-height, var(--stack-r-base-height));
+        --stack-r-sm-min-width:
+                var(--stack-sm-min-width, var(--stack-r-base-min-width));
+        --stack-r-sm-max-width:
+                var(--stack-sm-max-width, var(--stack-r-base-max-width));
+        --stack-r-sm-min-height:
+                var(--stack-sm-min-height, var(--stack-r-base-min-height));
+        --stack-r-sm-max-height:
+                var(--stack-sm-max-height, var(--stack-r-base-max-height));
+
+        --stack-r-sm-flex:
+                var(--stack-sm-flex, var(--stack-r-base-flex));
+        --stack-r-sm-flex-grow:
+                var(--stack-sm-flex-grow, var(--stack-r-base-flex-grow));
+        --stack-r-sm-flex-shrink:
+                var(--stack-sm-flex-shrink, var(--stack-r-base-flex-shrink));
+        --stack-r-sm-flex-basis:
+                var(--stack-sm-flex-basis, var(--stack-r-base-flex-basis));
+        --stack-r-sm-align-self:
+                var(--stack-sm-align-self, var(--stack-r-base-align-self));
+        --stack-r-sm-order:
+                var(--stack-sm-order, var(--stack-r-base-order));
+
+        flex-direction: var(--stack-r-sm-direction);
+        flex-wrap: var(--stack-r-sm-wrap);
+        justify-content: var(--stack-r-sm-justify);
+        align-items: var(--stack-r-sm-align);
+        align-content: var(--stack-r-sm-align-content);
+
+        gap: var(--stack-r-sm-gap);
+        row-gap: var(--stack-r-sm-row-gap);
+        column-gap: var(--stack-r-sm-column-gap);
+
+        width: var(--stack-r-sm-width);
+        height: var(--stack-r-sm-height);
+        min-width: var(--stack-r-sm-min-width);
+        max-width: var(--stack-r-sm-max-width);
+        min-height: var(--stack-r-sm-min-height);
+        max-height: var(--stack-r-sm-max-height);
+
+        flex: var(--stack-r-sm-flex);
+        flex-grow: var(--stack-r-sm-flex-grow);
+        flex-shrink: var(--stack-r-sm-flex-shrink);
+        flex-basis: var(--stack-r-sm-flex-basis);
+        align-self: var(--stack-r-sm-align-self);
+        order: var(--stack-r-sm-order);
+    }
+}
+
+/* =========================================================
+   MEDIUM: >= 768px
+   ========================================================= */
+
+@media (min-width: 768px) {
+    .lattice-stack {
+        --stack-r-md-direction: var(--stack-md-direction, var(--stack-r-sm-direction));
+        --stack-r-md-wrap: var(--stack-md-wrap, var(--stack-r-sm-wrap));
+        --stack-r-md-justify: var(--stack-md-justify, var(--stack-r-sm-justify));
+        --stack-r-md-align: var(--stack-md-align, var(--stack-r-sm-align));
+        --stack-r-md-align-content: var(--stack-md-align-content, var(--stack-r-sm-align-content));
+
+        --stack-r-md-gap: var(--stack-md-gap, var(--stack-r-sm-gap));
+        --stack-r-md-row-gap: var(--stack-md-row-gap, var(--stack-md-gap, var(--stack-r-sm-row-gap)));
+        --stack-r-md-column-gap: var(--stack-md-column-gap, var(--stack-md-gap, var(--stack-r-sm-column-gap)));
+
+        --stack-r-md-width: var(--stack-md-width, var(--stack-r-sm-width));
+        --stack-r-md-height: var(--stack-md-height, var(--stack-r-sm-height));
+        --stack-r-md-min-width: var(--stack-md-min-width, var(--stack-r-sm-min-width));
+        --stack-r-md-max-width: var(--stack-md-max-width, var(--stack-r-sm-max-width));
+        --stack-r-md-min-height: var(--stack-md-min-height, var(--stack-r-sm-min-height));
+        --stack-r-md-max-height: var(--stack-md-max-height, var(--stack-r-sm-max-height));
+
+        --stack-r-md-flex: var(--stack-md-flex, var(--stack-r-sm-flex));
+        --stack-r-md-flex-grow: var(--stack-md-flex-grow, var(--stack-r-sm-flex-grow));
+        --stack-r-md-flex-shrink: var(--stack-md-flex-shrink, var(--stack-r-sm-flex-shrink));
+        --stack-r-md-flex-basis: var(--stack-md-flex-basis, var(--stack-r-sm-flex-basis));
+        --stack-r-md-align-self: var(--stack-md-align-self, var(--stack-r-sm-align-self));
+        --stack-r-md-order: var(--stack-md-order, var(--stack-r-sm-order));
+
+        flex-direction: var(--stack-r-md-direction);
+        flex-wrap: var(--stack-r-md-wrap);
+        justify-content: var(--stack-r-md-justify);
+        align-items: var(--stack-r-md-align);
+        align-content: var(--stack-r-md-align-content);
+
+        gap: var(--stack-r-md-gap);
+        row-gap: var(--stack-r-md-row-gap);
+        column-gap: var(--stack-r-md-column-gap);
+
+        width: var(--stack-r-md-width);
+        height: var(--stack-r-md-height);
+        min-width: var(--stack-r-md-min-width);
+        max-width: var(--stack-r-md-max-width);
+        min-height: var(--stack-r-md-min-height);
+        max-height: var(--stack-r-md-max-height);
+
+        flex: var(--stack-r-md-flex);
+        flex-grow: var(--stack-r-md-flex-grow);
+        flex-shrink: var(--stack-r-md-flex-shrink);
+        flex-basis: var(--stack-r-md-flex-basis);
+        align-self: var(--stack-r-md-align-self);
+        order: var(--stack-r-md-order);
+    }
+}
+
+/* =========================================================
+   LARGE: >= 1024px
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .lattice-stack {
+        --stack-r-lg-direction: var(--stack-lg-direction, var(--stack-r-md-direction));
+        --stack-r-lg-wrap: var(--stack-lg-wrap, var(--stack-r-md-wrap));
+        --stack-r-lg-justify: var(--stack-lg-justify, var(--stack-r-md-justify));
+        --stack-r-lg-align: var(--stack-lg-align, var(--stack-r-md-align));
+        --stack-r-lg-align-content: var(--stack-lg-align-content, var(--stack-r-md-align-content));
+
+        --stack-r-lg-gap: var(--stack-lg-gap, var(--stack-r-md-gap));
+        --stack-r-lg-row-gap: var(--stack-lg-row-gap, var(--stack-lg-gap, var(--stack-r-md-row-gap)));
+        --stack-r-lg-column-gap: var(--stack-lg-column-gap, var(--stack-lg-gap, var(--stack-r-md-column-gap)));
+
+        --stack-r-lg-width: var(--stack-lg-width, var(--stack-r-md-width));
+        --stack-r-lg-height: var(--stack-lg-height, var(--stack-r-md-height));
+        --stack-r-lg-min-width: var(--stack-lg-min-width, var(--stack-r-md-min-width));
+        --stack-r-lg-max-width: var(--stack-lg-max-width, var(--stack-r-md-max-width));
+        --stack-r-lg-min-height: var(--stack-lg-min-height, var(--stack-r-md-min-height));
+        --stack-r-lg-max-height: var(--stack-lg-max-height, var(--stack-r-md-max-height));
+
+        --stack-r-lg-flex: var(--stack-lg-flex, var(--stack-r-md-flex));
+        --stack-r-lg-flex-grow: var(--stack-lg-flex-grow, var(--stack-r-md-flex-grow));
+        --stack-r-lg-flex-shrink: var(--stack-lg-flex-shrink, var(--stack-r-md-flex-shrink));
+        --stack-r-lg-flex-basis: var(--stack-lg-flex-basis, var(--stack-r-md-flex-basis));
+        --stack-r-lg-align-self: var(--stack-lg-align-self, var(--stack-r-md-align-self));
+        --stack-r-lg-order: var(--stack-lg-order, var(--stack-r-md-order));
+
+        flex-direction: var(--stack-r-lg-direction);
+        flex-wrap: var(--stack-r-lg-wrap);
+        justify-content: var(--stack-r-lg-justify);
+        align-items: var(--stack-r-lg-align);
+        align-content: var(--stack-r-lg-align-content);
+
+        gap: var(--stack-r-lg-gap);
+        row-gap: var(--stack-r-lg-row-gap);
+        column-gap: var(--stack-r-lg-column-gap);
+
+        width: var(--stack-r-lg-width);
+        height: var(--stack-r-lg-height);
+        min-width: var(--stack-r-lg-min-width);
+        max-width: var(--stack-r-lg-max-width);
+        min-height: var(--stack-r-lg-min-height);
+        max-height: var(--stack-r-lg-max-height);
+
+        flex: var(--stack-r-lg-flex);
+        flex-grow: var(--stack-r-lg-flex-grow);
+        flex-shrink: var(--stack-r-lg-flex-shrink);
+        flex-basis: var(--stack-r-lg-flex-basis);
+        align-self: var(--stack-r-lg-align-self);
+        order: var(--stack-r-lg-order);
+    }
+}
+
+/* =========================================================
+   EXTRA LARGE: >= 1280px
+   ========================================================= */
+
+@media (min-width: 1280px) {
+    .lattice-stack {
+        --stack-r-xl-direction: var(--stack-xl-direction, var(--stack-r-lg-direction));
+        --stack-r-xl-wrap: var(--stack-xl-wrap, var(--stack-r-lg-wrap));
+        --stack-r-xl-justify: var(--stack-xl-justify, var(--stack-r-lg-justify));
+        --stack-r-xl-align: var(--stack-xl-align, var(--stack-r-lg-align));
+        --stack-r-xl-align-content: var(--stack-xl-align-content, var(--stack-r-lg-align-content));
+
+        --stack-r-xl-gap: var(--stack-xl-gap, var(--stack-r-lg-gap));
+        --stack-r-xl-row-gap: var(--stack-xl-row-gap, var(--stack-xl-gap, var(--stack-r-lg-row-gap)));
+        --stack-r-xl-column-gap: var(--stack-xl-column-gap, var(--stack-xl-gap, var(--stack-r-lg-column-gap)));
+
+        --stack-r-xl-width: var(--stack-xl-width, var(--stack-r-lg-width));
+        --stack-r-xl-height: var(--stack-xl-height, var(--stack-r-lg-height));
+        --stack-r-xl-min-width: var(--stack-xl-min-width, var(--stack-r-lg-min-width));
+        --stack-r-xl-max-width: var(--stack-xl-max-width, var(--stack-r-lg-max-width));
+        --stack-r-xl-min-height: var(--stack-xl-min-height, var(--stack-r-lg-min-height));
+        --stack-r-xl-max-height: var(--stack-xl-max-height, var(--stack-r-lg-max-height));
+
+        --stack-r-xl-flex: var(--stack-xl-flex, var(--stack-r-lg-flex));
+        --stack-r-xl-flex-grow: var(--stack-xl-flex-grow, var(--stack-r-lg-flex-grow));
+        --stack-r-xl-flex-shrink: var(--stack-xl-flex-shrink, var(--stack-r-lg-flex-shrink));
+        --stack-r-xl-flex-basis: var(--stack-xl-flex-basis, var(--stack-r-lg-flex-basis));
+        --stack-r-xl-align-self: var(--stack-xl-align-self, var(--stack-r-lg-align-self));
+        --stack-r-xl-order: var(--stack-xl-order, var(--stack-r-lg-order));
+
+        flex-direction: var(--stack-r-xl-direction);
+        flex-wrap: var(--stack-r-xl-wrap);
+        justify-content: var(--stack-r-xl-justify);
+        align-items: var(--stack-r-xl-align);
+        align-content: var(--stack-r-xl-align-content);
+
+        gap: var(--stack-r-xl-gap);
+        row-gap: var(--stack-r-xl-row-gap);
+        column-gap: var(--stack-r-xl-column-gap);
+
+        width: var(--stack-r-xl-width);
+        height: var(--stack-r-xl-height);
+        min-width: var(--stack-r-xl-min-width);
+        max-width: var(--stack-r-xl-max-width);
+        min-height: var(--stack-r-xl-min-height);
+        max-height: var(--stack-r-xl-max-height);
+
+        flex: var(--stack-r-xl-flex);
+        flex-grow: var(--stack-r-xl-flex-grow);
+        flex-shrink: var(--stack-r-xl-flex-shrink);
+        flex-basis: var(--stack-r-xl-flex-basis);
+        align-self: var(--stack-r-xl-align-self);
+        order: var(--stack-r-xl-order);
+    }
+}
+
+/* =========================================================
+   EXTRA EXTRA LARGE: >= 1536px
+   ========================================================= */
+
+@media (min-width: 1536px) {
+    .lattice-stack {
+        --stack-r-xxl-direction: var(--stack-xxl-direction, var(--stack-r-xl-direction));
+        --stack-r-xxl-wrap: var(--stack-xxl-wrap, var(--stack-r-xl-wrap));
+        --stack-r-xxl-justify: var(--stack-xxl-justify, var(--stack-r-xl-justify));
+        --stack-r-xxl-align: var(--stack-xxl-align, var(--stack-r-xl-align));
+        --stack-r-xxl-align-content: var(--stack-xxl-align-content, var(--stack-r-xl-align-content));
+
+        --stack-r-xxl-gap: var(--stack-xxl-gap, var(--stack-r-xl-gap));
+        --stack-r-xxl-row-gap: var(--stack-xxl-row-gap, var(--stack-xxl-gap, var(--stack-r-xl-row-gap)));
+        --stack-r-xxl-column-gap: var(--stack-xxl-column-gap, var(--stack-xxl-gap, var(--stack-r-xl-column-gap)));
+
+        --stack-r-xxl-width: var(--stack-xxl-width, var(--stack-r-xl-width));
+        --stack-r-xxl-height: var(--stack-xxl-height, var(--stack-r-xl-height));
+        --stack-r-xxl-min-width: var(--stack-xxl-min-width, var(--stack-r-xl-min-width));
+        --stack-r-xxl-max-width: var(--stack-xxl-max-width, var(--stack-r-xl-max-width));
+        --stack-r-xxl-min-height: var(--stack-xxl-min-height, var(--stack-r-xl-min-height));
+        --stack-r-xxl-max-height: var(--stack-xxl-max-height, var(--stack-r-xl-max-height));
+
+        --stack-r-xxl-flex: var(--stack-xxl-flex, var(--stack-r-xl-flex));
+        --stack-r-xxl-flex-grow: var(--stack-xxl-flex-grow, var(--stack-r-xl-flex-grow));
+        --stack-r-xxl-flex-shrink: var(--stack-xxl-flex-shrink, var(--stack-r-xl-flex-shrink));
+        --stack-r-xxl-flex-basis: var(--stack-xxl-flex-basis, var(--stack-r-xl-flex-basis));
+        --stack-r-xxl-align-self: var(--stack-xxl-align-self, var(--stack-r-xl-align-self));
+        --stack-r-xxl-order: var(--stack-xxl-order, var(--stack-r-xl-order));
+
+        flex-direction: var(--stack-r-xxl-direction);
+        flex-wrap: var(--stack-r-xxl-wrap);
+        justify-content: var(--stack-r-xxl-justify);
+        align-items: var(--stack-r-xxl-align);
+        align-content: var(--stack-r-xxl-align-content);
+
+        gap: var(--stack-r-xxl-gap);
+        row-gap: var(--stack-r-xxl-row-gap);
+        column-gap: var(--stack-r-xxl-column-gap);
+
+        width: var(--stack-r-xxl-width);
+        height: var(--stack-r-xxl-height);
+        min-width: var(--stack-r-xxl-min-width);
+        max-width: var(--stack-r-xxl-max-width);
+        min-height: var(--stack-r-xxl-min-height);
+        max-height: var(--stack-r-xxl-max-height);
+
+        flex: var(--stack-r-xxl-flex);
+        flex-grow: var(--stack-r-xxl-flex-grow);
+        flex-shrink: var(--stack-r-xxl-flex-shrink);
+        flex-basis: var(--stack-r-xxl-flex-basis);
+        align-self: var(--stack-r-xxl-align-self);
+        order: var(--stack-r-xxl-order);
+    }
 }

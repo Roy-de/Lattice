@@ -1,0 +1,135 @@
+﻿.lattice-center {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: var(--center-vertical, center);
+    align-items: var(--center-horizontal, center);
+
+    width: var(--center-width, 100%);
+    height: var(--center-height, auto);
+
+    min-width: var(--center-min-width, 0);
+    max-width: var(--center-max-width, none);
+
+    min-height: var(--center-min-height, 0);
+    max-height: var(--center-max-height, none);
+
+    box-sizing: border-box;
+}
+
+/* Small: 640px */
+@media (min-width: 640px) {
+    .lattice-center {
+        justify-content: var(--center-sm-vertical, var(--center-vertical, center));
+        align-items: var(--center-sm-horizontal, var(--center-horizontal, center));
+
+        width: var(--center-sm-width, var(--center-width, 100%));
+        height: var(--center-sm-height, var(--center-height, auto));
+
+        min-width: var(--center-sm-min-width, var(--center-min-width, 0));
+        max-width: var(--center-sm-max-width, var(--center-max-width, none));
+
+        min-height: var(--center-sm-min-height, var(--center-min-height, 0));
+        max-height: var(--center-sm-max-height, var(--center-max-height, none));
+    }
+}
+
+/* Medium: 768px */
+@media (min-width: 768px) {
+    .lattice-center {
+        justify-content: var(--center-md-vertical,
+        var(--center-sm-vertical, var(--center-vertical, center)));
+        align-items: var(--center-md-horizontal,
+        var(--center-sm-horizontal, var(--center-horizontal, center)));
+
+        width: var(--center-md-width,
+        var(--center-sm-width, var(--center-width, 100%)));
+        height: var(--center-md-height,
+        var(--center-sm-height, var(--center-height, auto)));
+
+        min-width: var(--center-md-min-width,
+        var(--center-sm-min-width, var(--center-min-width, 0)));
+        max-width: var(--center-md-max-width,
+        var(--center-sm-max-width, var(--center-max-width, none)));
+
+        min-height: var(--center-md-min-height,
+        var(--center-sm-min-height, var(--center-min-height, 0)));
+        max-height: var(--center-md-max-height,
+        var(--center-sm-max-height, var(--center-max-height, none)));
+    }
+}
+
+/* Large: 1024px */
+@media (min-width: 1024px) {
+    .lattice-center {
+        justify-content: var(--center-lg-vertical,
+        var(--center-md-vertical, var(--center-sm-vertical, var(--center-vertical, center))));
+        align-items: var(--center-lg-horizontal,
+        var(--center-md-horizontal, var(--center-sm-horizontal, var(--center-horizontal, center))));
+
+        width: var(--center-lg-width,
+        var(--center-md-width, var(--center-sm-width, var(--center-width, 100%))));
+        height: var(--center-lg-height,
+        var(--center-md-height, var(--center-sm-height, var(--center-height, auto))));
+
+        min-width: var(--center-lg-min-width,
+        var(--center-md-min-width, var(--center-sm-min-width, var(--center-min-width, 0))));
+        max-width: var(--center-lg-max-width,
+        var(--center-md-max-width, var(--center-sm-max-width, var(--center-max-width, none))));
+
+        min-height: var(--center-lg-min-height,
+        var(--center-md-min-height, var(--center-sm-min-height, var(--center-min-height, 0))));
+        max-height: var(--center-lg-max-height,
+        var(--center-md-max-height, var(--center-sm-max-height, var(--center-max-height, none))));
+    }
+}
+
+/* Extra large: 1280px */
+@media (min-width: 1280px) {
+    .lattice-center {
+        justify-content: var(--center-xl-vertical,
+        var(--center-lg-vertical, var(--center-md-vertical, var(--center-sm-vertical, var(--center-vertical, center)))));
+        align-items: var(--center-xl-horizontal,
+        var(--center-lg-horizontal, var(--center-md-horizontal, var(--center-sm-horizontal, var(--center-horizontal, center)))));
+
+        width: var(--center-xl-width,
+        var(--center-lg-width, var(--center-md-width, var(--center-sm-width, var(--center-width, 100%)))));
+        height: var(--center-xl-height,
+        var(--center-lg-height, var(--center-md-height, var(--center-sm-height, var(--center-height, auto)))));
+
+        min-width: var(--center-xl-min-width,
+        var(--center-lg-min-width, var(--center-md-min-width, var(--center-sm-min-width, var(--center-min-width, 0)))));
+        max-width: var(--center-xl-max-width,
+        var(--center-lg-max-width, var(--center-md-max-width, var(--center-sm-max-width, var(--center-max-width, none)))));
+
+        min-height: var(--center-xl-min-height,
+        var(--center-lg-min-height, var(--center-md-min-height, var(--center-sm-min-height, var(--center-min-height, 0)))));
+        max-height: var(--center-xl-max-height,
+        var(--center-lg-max-height, var(--center-md-max-height, var(--center-sm-max-height, var(--center-max-height, none)))));
+    }
+}
+
+/* Extra extra large: 1536px */
+@media (min-width: 1536px) {
+    .lattice-center {
+        justify-content: var(--center-xxl-vertical,
+        var(--center-xl-vertical, var(--center-lg-vertical, var(--center-md-vertical, var(--center-sm-vertical, var(--center-vertical, center))))));
+        align-items: var(--center-xxl-horizontal,
+        var(--center-xl-horizontal, var(--center-lg-horizontal, var(--center-md-horizontal, var(--center-sm-horizontal, var(--center-horizontal, center))))));
+
+        width: var(--center-xxl-width,
+        var(--center-xl-width, var(--center-lg-width, var(--center-md-width, var(--center-sm-width, var(--center-width, 100%))))));
+        height: var(--center-xxl-height,
+        var(--center-xl-height, var(--center-lg-height, var(--center-md-height, var(--center-sm-height, var(--center-height, auto))))));
+
+        min-width: var(--center-xxl-min-width,
+        var(--center-xl-min-width, var(--center-lg-min-width, var(--center-md-min-width, var(--center-sm-min-width, var(--center-min-width, 0))))));
+        max-width: var(--center-xxl-max-width,
+        var(--center-xl-max-width, var(--center-lg-max-width, var(--center-md-max-width, var(--center-sm-max-width, var(--center-max-width, none))))));
+
+        min-height: var(--center-xxl-min-height,
+        var(--center-xl-min-height, var(--center-lg-min-height, var(--center-md-min-height, var(--center-sm-min-height, var(--center-min-height, 0))))));
+        max-height: var(--center-xxl-max-height,
+        var(--center-xl-max-height, var(--center-lg-max-height, var(--center-md-max-height, var(--center-sm-max-height, var(--center-max-height, none))))));
+    }
+}

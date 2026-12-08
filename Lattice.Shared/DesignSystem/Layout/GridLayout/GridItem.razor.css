@@ -1,0 +1,119 @@
+﻿.lattice-grid-item {
+    box-sizing: border-box;
+    grid-column: var(--grid-item-column, auto);
+    grid-row: var(--grid-item-row, auto);
+
+    grid-area: var(--grid-item-area, auto);
+
+    grid-column-end: span var(--grid-item-column-span, 1);
+    grid-row-end: span var(--grid-item-row-span, 1);
+
+    order: var(--grid-item-order, 0);
+
+    align-self: var(--grid-item-align-self, auto);
+    justify-self: var(--grid-item-justify-self, auto);
+
+    width: var(--grid-item-width, auto);
+    height: var(--grid-item-height, auto);
+    min-width: var(--grid-item-min-width, 0);
+    max-width: var(--grid-item-max-width, none);
+    min-height: var(--grid-item-min-height, 0);
+    max-height: var(--grid-item-max-height, none);
+}
+
+@media (min-width: 640px) {
+    .lattice-grid-item {
+        grid-column:
+                var(--grid-item-sm-column-start, var(--grid-item-column-start, auto)) /
+            var(--grid-item-sm-column-end, auto);
+
+        grid-row:
+                var(--grid-item-sm-row-start, var(--grid-item-row-start, auto)) /
+            var(--grid-item-sm-row-end, auto);
+
+        grid-area: var(--grid-item-sm-area, var(--grid-item-area, auto));
+
+        grid-column-end: span var(--grid-item-sm-column-span, var(--grid-item-column-span, 1));
+        grid-row-end: span var(--grid-item-sm-row-span, var(--grid-item-row-span, 1));
+
+        order: var(--grid-item-sm-order, var(--grid-item-order, 0));
+
+        align-self: var(--grid-item-sm-align-self, var(--grid-item-align-self, auto));
+        justify-self: var(--grid-item-sm-justify-self, var(--grid-item-justify-self, auto));
+    }
+}
+
+@media (min-width: 768px) {
+    .lattice-grid-item {
+        grid-column:
+                var(--grid-item-md-column-start, var(--grid-item-sm-column-start, var(--grid-item-column-start, auto))) /
+            var(--grid-item-md-column-end, var(--grid-item-sm-column-end, auto));
+
+        grid-row:
+                var(--grid-item-md-row-start, var(--grid-item-sm-row-start, var(--grid-item-row-start, auto))) /
+            var(--grid-item-md-row-end, var(--grid-item-sm-row-end, auto));
+
+        grid-area: var(--grid-item-md-area, var(--grid-item-sm-area, var(--grid-item-area, auto)));
+
+        grid-column-end: span var(--grid-item-md-column-span, var(--grid-item-sm-column-span, var(--grid-item-column-span, 1)));
+        grid-row-end: span var(--grid-item-md-row-span, var(--grid-item-sm-row-span, var(--grid-item-row-span, 1)));
+
+        order: var(--grid-item-md-order, var(--grid-item-sm-order, var(--grid-item-order, 0)));
+
+        align-self: var(--grid-item-md-align-self, var(--grid-item-sm-align-self, var(--grid-item-align-self, auto)));
+        justify-self: var(--grid-item-md-justify-self, var(--grid-item-sm-justify-self, var(--grid-item-justify-self, auto)));
+    }
+}
+
+@media (min-width: 1024px) {
+    .lattice-grid-item {
+        grid-column:
+                var(--grid-item-lg-column-start, var(--grid-item-md-column-start, var(--grid-item-sm-column-start, var(--grid-item-column-start, auto))) ) /
+            var(--grid-item-lg-column-end, var(--grid-item-md-column-end, var(--grid-item-sm-column-end, auto)));
+
+        grid-row:
+                var(--grid-item-lg-row-start, var(--grid-item-md-row-start, var(--grid-item-sm-row-start, var(--grid-item-row-start, auto))) ) /
+            var(--grid-item-lg-row-end, var(--grid-item-md-row-end, var(--grid-item-sm-row-end, auto)));
+
+        grid-area: var(--grid-item-lg-area, var(--grid-item-md-area, var(--grid-item-sm-area, var(--grid-item-area, auto))));
+
+        grid-column-end: span var(--grid-item-lg-column-span, var(--grid-item-md-column-span, var(--grid-item-sm-column-span, var(--grid-item-column-span, 1))));
+        grid-row-end: span var(--grid-item-lg-row-span, var(--grid-item-md-row-span, var(--grid-item-sm-row-span, var(--grid-item-row-span, 1))));
+
+        order: var(--grid-item-lg-order, var(--grid-item-md-order, var(--grid-item-sm-order, var(--grid-item-order, 0))));
+
+        align-self: var(--grid-item-lg-align-self, var(--grid-item-md-align-self, var(--grid-item-sm-align-self, var(--grid-item-align-self, auto))));
+        justify-self: var(--grid-item-lg-justify-self, var(--grid-item-md-justify-self, var(--grid-item-sm-justify-self, var(--grid-item-justify-self, auto))));
+    }
+}
+
+/* ExtraLarge and ExtraExtraLarge follow the same inheritance pattern. */
+@media (min-width: 1280px) {
+    .lattice-grid-item {
+        grid-column: var(--grid-item-xl-column-start, var(--grid-item-lg-column-start, var(--grid-item-md-column-start, var(--grid-item-sm-column-start, var(--grid-item-column-start, auto))))) /
+                     var(--grid-item-xl-column-end, var(--grid-item-lg-column-end, var(--grid-item-md-column-end, var(--grid-item-sm-column-end, auto))));
+        grid-row: var(--grid-item-xl-row-start, var(--grid-item-lg-row-start, var(--grid-item-md-row-start, var(--grid-item-sm-row-start, var(--grid-item-row-start, auto))))) /
+                  var(--grid-item-xl-row-end, var(--grid-item-lg-row-end, var(--grid-item-md-row-end, var(--grid-item-sm-row-end, auto))));
+        grid-area: var(--grid-item-xl-area, var(--grid-item-lg-area, var(--grid-item-md-area, var(--grid-item-sm-area, var(--grid-item-area, auto)))));
+        grid-column-end: span var(--grid-item-xl-column-span, var(--grid-item-lg-column-span, var(--grid-item-md-column-span, var(--grid-item-sm-column-span, var(--grid-item-column-span, 1)))));
+        grid-row-end: span var(--grid-item-xl-row-span, var(--grid-item-lg-row-span, var(--grid-item-md-row-span, var(--grid-item-sm-row-span, var(--grid-item-row-span, 1)))));
+        order: var(--grid-item-xl-order, var(--grid-item-lg-order, var(--grid-item-md-order, var(--grid-item-sm-order, var(--grid-item-order, 0)))));
+        align-self: var(--grid-item-xl-align-self, var(--grid-item-lg-align-self, var(--grid-item-md-align-self, var(--grid-item-sm-align-self, var(--grid-item-align-self, auto)))));
+        justify-self: var(--grid-item-xl-justify-self, var(--grid-item-lg-justify-self, var(--grid-item-md-justify-self, var(--grid-item-sm-justify-self, var(--grid-item-justify-self, auto)))));
+    }
+}
+
+@media (min-width: 1536px) {
+    .lattice-grid-item {
+        grid-column: var(--grid-item-xxl-column-start, var(--grid-item-xl-column-start, var(--grid-item-lg-column-start, var(--grid-item-md-column-start, var(--grid-item-sm-column-start, var(--grid-item-column-start, auto)))))) /
+                     var(--grid-item-xxl-column-end, var(--grid-item-xl-column-end, var(--grid-item-lg-column-end, var(--grid-item-md-column-end, var(--grid-item-sm-column-end, auto)))));
+        grid-row: var(--grid-item-xxl-row-start, var(--grid-item-xl-row-start, var(--grid-item-lg-row-start, var(--grid-item-md-row-start, var(--grid-item-sm-row-start, var(--grid-item-row-start, auto)))))) /
+                  var(--grid-item-xxl-row-end, var(--grid-item-xl-row-end, var(--grid-item-lg-row-end, var(--grid-item-md-row-end, var(--grid-item-sm-row-end, auto)))));
+        grid-area: var(--grid-item-xxl-area, var(--grid-item-xl-area, var(--grid-item-lg-area, var(--grid-item-md-area, var(--grid-item-sm-area, var(--grid-item-area, auto))))));
+        grid-column-end: span var(--grid-item-xxl-column-span, var(--grid-item-xl-column-span, var(--grid-item-lg-column-span, var(--grid-item-md-column-span, var(--grid-item-sm-column-span, var(--grid-item-column-span, 1))))));
+        grid-row-end: span var(--grid-item-xxl-row-span, var(--grid-item-xl-row-span, var(--grid-item-lg-row-span, var(--grid-item-md-row-span, var(--grid-item-sm-row-span, var(--grid-item-row-span, 1))))));
+        order: var(--grid-item-xxl-order, var(--grid-item-xl-order, var(--grid-item-lg-order, var(--grid-item-md-order, var(--grid-item-sm-order, var(--grid-item-order, 0))))));
+        align-self: var(--grid-item-xxl-align-self, var(--grid-item-xl-align-self, var(--grid-item-lg-align-self, var(--grid-item-md-align-self, var(--grid-item-sm-align-self, var(--grid-item-align-self, auto))))));
+        justify-self: var(--grid-item-xxl-justify-self, var(--grid-item-xl-justify-self, var(--grid-item-lg-justify-self, var(--grid-item-md-justify-self, var(--grid-item-sm-justify-self, var(--grid-item-justify-self, auto))))));
+    }
+}

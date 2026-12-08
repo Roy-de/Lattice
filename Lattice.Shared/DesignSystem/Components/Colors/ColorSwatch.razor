@@ -1,0 +1,41 @@
+﻿@namespace Lattice.Shared.DesignSystem.Components.Colors
+
+<div class="color-swatch">
+    <div class="color-swatch__preview"
+         style="@PreviewStyle">
+    </div>
+
+    <div class="color-swatch__details">
+        <div class="color-swatch__name">
+            @Name
+        </div>
+
+        <div class="color-swatch__value">
+            @Value
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Description))
+        {
+            <div class="color-swatch__description">
+                @Description
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Value { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Description { get; set; }
+
+    [Parameter]
+    public string? PreviewValue { get; set; }
+
+    private string PreviewStyle =>
+        $"background-color: {PreviewValue ?? Value};";
+}

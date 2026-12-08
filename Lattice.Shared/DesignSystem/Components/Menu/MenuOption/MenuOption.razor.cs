@@ -29,7 +29,7 @@ public partial class MenuOption : ComponentBase
 
     [Parameter]
     public MenuOptionAppearance Appearance { get; set; }
-        = MenuOptionAppearance.Default;
+        = MenuOptionAppearance.Subtle;
 
     [Parameter]
     public MenuOptionSize Size { get; set; }
@@ -213,6 +213,9 @@ public partial class MenuOption : ComponentBase
     private string? ResolvedStyle => Style;
 
     // ── Interaction ─────────────────────────────────────
+    
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
 
     private async Task HandleClickAsync()
     {
@@ -220,5 +223,12 @@ public partial class MenuOption : ComponentBase
             return;
 
         await OnClick.InvokeAsync();
+        
+        if (Mode == MenuOptionMode.Link &&
+            !string.IsNullOrWhiteSpace(Href) &&
+            string.IsNullOrWhiteSpace(Target))
+        {
+            Navigation.NavigateTo(Href);
+        }
     }
 }

@@ -150,7 +150,8 @@ else if (Mode == MenuOptionMode.Link)
        aria-controls="@AriaControls"
        aria-describedby="@AriaDescribedBy"
        tabindex="@ResolvedTabIndex"
-       @onclick="HandleClickAsync">
+       @onclick="HandleClickAsync"
+       @onclick:preventDefault="true">
 
         @content
 

@@ -1,0 +1,163 @@
+﻿.lattice-grid {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns:
+        var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))));
+
+    grid-template-rows: var(--grid-template-rows);
+    grid-auto-rows: var(--grid-auto-rows);
+    grid-auto-columns: var(--grid-auto-columns);
+    grid-auto-flow: var(--grid-auto-flow, row);
+
+    gap: var(--grid-gap, 0);
+    row-gap: var(--grid-row-gap, var(--grid-gap, 0));
+    column-gap: var(--grid-column-gap, var(--grid-gap, 0));
+
+    align-items: var(--grid-align-items, stretch);
+    justify-items: var(--grid-justify-items, stretch);
+    align-content: var(--grid-align-content, stretch);
+    justify-content: var(--grid-justify-content, stretch);
+
+    width: var(--grid-width, 100%);
+    height: var(--grid-height, auto);
+    min-width: var(--grid-min-width, 0);
+    max-width: var(--grid-max-width, none);
+    min-height: var(--grid-min-height, 0);
+    max-height: var(--grid-max-height, none);
+}
+
+.lattice-grid--inline {
+    display: inline-grid;
+}
+
+@media (min-width: 640px) {
+    .lattice-grid {
+        grid-template-columns:
+            var(--grid-sm-template-columns,
+            var(--grid-sm-columns,
+                    var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))))));
+
+        grid-template-rows: var(--grid-sm-template-rows, var(--grid-template-rows));
+        grid-auto-rows: var(--grid-sm-auto-rows, var(--grid-auto-rows));
+        grid-auto-columns: var(--grid-sm-auto-columns, var(--grid-auto-columns));
+        grid-auto-flow: var(--grid-sm-auto-flow, var(--grid-auto-flow, row));
+
+        gap: var(--grid-sm-gap, var(--grid-gap, 0));
+        row-gap: var(--grid-sm-row-gap, var(--grid-row-gap, var(--grid-gap, 0)));
+        column-gap: var(--grid-sm-column-gap, var(--grid-column-gap, var(--grid-gap, 0)));
+
+        align-items: var(--grid-sm-align-items, var(--grid-align-items, stretch));
+        justify-items: var(--grid-sm-justify-items, var(--grid-justify-items, stretch));
+        align-content: var(--grid-sm-align-content, var(--grid-align-content, stretch));
+        justify-content: var(--grid-sm-justify-content, var(--grid-justify-content, stretch));
+
+        width: var(--grid-sm-width, var(--grid-width, 100%));
+        height: var(--grid-sm-height, var(--grid-height, auto));
+        min-width: var(--grid-sm-min-width, var(--grid-min-width, 0));
+        max-width: var(--grid-sm-max-width, var(--grid-max-width, none));
+        min-height: var(--grid-sm-min-height, var(--grid-min-height, 0));
+        max-height: var(--grid-sm-max-height, var(--grid-max-height, none));
+    }
+}
+
+@media (min-width: 768px) {
+    .lattice-grid {
+        grid-template-columns:
+            var(--grid-md-template-columns,
+            var(--grid-md-columns,
+                    var(--grid-sm-template-columns,
+                            var(--grid-sm-columns,
+                                    var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))))))));
+
+        grid-template-rows: var(--grid-md-template-rows, var(--grid-sm-template-rows, var(--grid-template-rows)));
+        grid-auto-rows: var(--grid-md-auto-rows, var(--grid-sm-auto-rows, var(--grid-auto-rows)));
+        grid-auto-columns: var(--grid-md-auto-columns, var(--grid-sm-auto-columns, var(--grid-auto-columns)));
+        grid-auto-flow: var(--grid-md-auto-flow, var(--grid-sm-auto-flow, var(--grid-auto-flow, row)));
+
+        gap: var(--grid-md-gap, var(--grid-sm-gap, var(--grid-gap, 0)));
+        row-gap: var(--grid-md-row-gap, var(--grid-sm-row-gap, var(--grid-row-gap, var(--grid-gap, 0))));
+        column-gap: var(--grid-md-column-gap, var(--grid-sm-column-gap, var(--grid-column-gap, var(--grid-gap, 0))));
+
+        align-items: var(--grid-md-align-items, var(--grid-sm-align-items, var(--grid-align-items, stretch)));
+        justify-items: var(--grid-md-justify-items, var(--grid-sm-justify-items, var(--grid-justify-items, stretch)));
+        align-content: var(--grid-md-align-content, var(--grid-sm-align-content, var(--grid-align-content, stretch)));
+        justify-content: var(--grid-md-justify-content, var(--grid-sm-justify-content, var(--grid-justify-content, stretch)));
+
+        width: var(--grid-md-width, var(--grid-sm-width, var(--grid-width, 100%)));
+        height: var(--grid-md-height, var(--grid-sm-height, var(--grid-height, auto)));
+        min-width: var(--grid-md-min-width, var(--grid-sm-min-width, var(--grid-min-width, 0)));
+        max-width: var(--grid-md-max-width, var(--grid-sm-max-width, var(--grid-max-width, none)));
+        min-height: var(--grid-md-min-height, var(--grid-sm-min-height, var(--grid-min-height, 0)));
+        max-height: var(--grid-md-max-height, var(--grid-sm-max-height, var(--grid-max-height, none)));
+    }
+}
+
+/* Large, ExtraLarge and ExtraExtraLarge use the same fallback pattern. */
+@media (min-width: 1024px) {
+    .lattice-grid {
+        grid-template-columns: var(--grid-lg-template-columns, var(--grid-lg-columns, var(--grid-md-template-columns, var(--grid-md-columns, var(--grid-sm-template-columns, var(--grid-sm-columns, var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))))))))));
+        grid-template-rows: var(--grid-lg-template-rows, var(--grid-md-template-rows, var(--grid-sm-template-rows, var(--grid-template-rows))));
+        grid-auto-rows: var(--grid-lg-auto-rows, var(--grid-md-auto-rows, var(--grid-sm-auto-rows, var(--grid-auto-rows))));
+        grid-auto-columns: var(--grid-lg-auto-columns, var(--grid-md-auto-columns, var(--grid-sm-auto-columns, var(--grid-auto-columns))));
+        grid-auto-flow: var(--grid-lg-auto-flow, var(--grid-md-auto-flow, var(--grid-sm-auto-flow, var(--grid-auto-flow, row))));
+        gap: var(--grid-lg-gap, var(--grid-md-gap, var(--grid-sm-gap, var(--grid-gap, 0))));
+        row-gap: var(--grid-lg-row-gap, var(--grid-md-row-gap, var(--grid-sm-row-gap, var(--grid-row-gap, var(--grid-gap, 0)))));
+        column-gap: var(--grid-lg-column-gap, var(--grid-md-column-gap, var(--grid-sm-column-gap, var(--grid-column-gap, var(--grid-gap, 0)))));
+        align-items: var(--grid-lg-align-items, var(--grid-md-align-items, var(--grid-sm-align-items, var(--grid-align-items, stretch))));
+        justify-items: var(--grid-lg-justify-items, var(--grid-md-justify-items, var(--grid-sm-justify-items, var(--grid-justify-items, stretch))));
+        align-content: var(--grid-lg-align-content, var(--grid-md-align-content, var(--grid-sm-align-content, var(--grid-align-content, stretch))));
+        justify-content: var(--grid-lg-justify-content, var(--grid-md-justify-content, var(--grid-sm-justify-content, var(--grid-justify-content, stretch))));
+        width: var(--grid-lg-width, var(--grid-md-width, var(--grid-sm-width, var(--grid-width, 100%))));
+        height: var(--grid-lg-height, var(--grid-md-height, var(--grid-sm-height, var(--grid-height, auto))));
+        min-width: var(--grid-lg-min-width, var(--grid-md-min-width, var(--grid-sm-min-width, var(--grid-min-width, 0))));
+        max-width: var(--grid-lg-max-width, var(--grid-md-max-width, var(--grid-sm-max-width, var(--grid-max-width, none))));
+        min-height: var(--grid-lg-min-height, var(--grid-md-min-height, var(--grid-sm-min-height, var(--grid-min-height, 0))));
+        max-height: var(--grid-lg-max-height, var(--grid-md-max-height, var(--grid-sm-max-height, var(--grid-max-height, none))));
+    }
+}
+
+@media (min-width: 1280px) {
+    .lattice-grid {
+        grid-template-columns: var(--grid-xl-template-columns, var(--grid-xl-columns, var(--grid-lg-template-columns, var(--grid-lg-columns, var(--grid-md-template-columns, var(--grid-md-columns, var(--grid-sm-template-columns, var(--grid-sm-columns, var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))))))))))));
+        grid-template-rows: var(--grid-xl-template-rows, var(--grid-lg-template-rows, var(--grid-md-template-rows, var(--grid-sm-template-rows, var(--grid-template-rows)))));
+        grid-auto-rows: var(--grid-xl-auto-rows, var(--grid-lg-auto-rows, var(--grid-md-auto-rows, var(--grid-sm-auto-rows, var(--grid-auto-rows)))));
+        grid-auto-columns: var(--grid-xl-auto-columns, var(--grid-lg-auto-columns, var(--grid-md-auto-columns, var(--grid-sm-auto-columns, var(--grid-auto-columns)))));
+        grid-auto-flow: var(--grid-xl-auto-flow, var(--grid-lg-auto-flow, var(--grid-md-auto-flow, var(--grid-sm-auto-flow, var(--grid-auto-flow, row)))));
+        gap: var(--grid-xl-gap, var(--grid-lg-gap, var(--grid-md-gap, var(--grid-sm-gap, var(--grid-gap, 0)))));
+        row-gap: var(--grid-xl-row-gap, var(--grid-lg-row-gap, var(--grid-md-row-gap, var(--grid-sm-row-gap, var(--grid-row-gap, var(--grid-gap, 0))))));
+        column-gap: var(--grid-xl-column-gap, var(--grid-lg-column-gap, var(--grid-md-column-gap, var(--grid-sm-column-gap, var(--grid-column-gap, var(--grid-gap, 0))))));
+        align-items: var(--grid-xl-align-items, var(--grid-lg-align-items, var(--grid-md-align-items, var(--grid-sm-align-items, var(--grid-align-items, stretch)))));
+        justify-items: var(--grid-xl-justify-items, var(--grid-lg-justify-items, var(--grid-md-justify-items, var(--grid-sm-justify-items, var(--grid-justify-items, stretch)))));
+        align-content: var(--grid-xl-align-content, var(--grid-lg-align-content, var(--grid-md-align-content, var(--grid-sm-align-content, var(--grid-align-content, stretch)))));
+        justify-content: var(--grid-xl-justify-content, var(--grid-lg-justify-content, var(--grid-md-justify-content, var(--grid-sm-justify-content, var(--grid-justify-content, stretch)))));
+        width: var(--grid-xl-width, var(--grid-lg-width, var(--grid-md-width, var(--grid-sm-width, var(--grid-width, 100%)))));
+        height: var(--grid-xl-height, var(--grid-lg-height, var(--grid-md-height, var(--grid-sm-height, var(--grid-height, auto)))));
+        min-width: var(--grid-xl-min-width, var(--grid-lg-min-width, var(--grid-md-min-width, var(--grid-sm-min-width, var(--grid-min-width, 0)))));
+        max-width: var(--grid-xl-max-width, var(--grid-lg-max-width, var(--grid-md-max-width, var(--grid-sm-max-width, var(--grid-max-width, none)))));
+        min-height: var(--grid-xl-min-height, var(--grid-lg-min-height, var(--grid-md-min-height, var(--grid-sm-min-height, var(--grid-min-height, 0)))));
+        max-height: var(--grid-xl-max-height, var(--grid-lg-max-height, var(--grid-md-max-height, var(--grid-sm-max-height, var(--grid-max-height, none)))));
+    }
+}
+
+@media (min-width: 1536px) {
+    .lattice-grid {
+        grid-template-columns: var(--grid-xxl-template-columns, var(--grid-xxl-columns, var(--grid-xl-template-columns, var(--grid-xl-columns, var(--grid-lg-template-columns, var(--grid-lg-columns, var(--grid-md-template-columns, var(--grid-md-columns, var(--grid-sm-template-columns, var(--grid-sm-columns, var(--grid-template-columns, var(--grid-columns, repeat(1, minmax(0, 1fr))))))))))))));
+        grid-template-rows: var(--grid-xxl-template-rows, var(--grid-xl-template-rows, var(--grid-lg-template-rows, var(--grid-md-template-rows, var(--grid-sm-template-rows, var(--grid-template-rows))))));
+        grid-auto-rows: var(--grid-xxl-auto-rows, var(--grid-xl-auto-rows, var(--grid-lg-auto-rows, var(--grid-md-auto-rows, var(--grid-sm-auto-rows, var(--grid-auto-rows))))));
+        grid-auto-columns: var(--grid-xxl-auto-columns, var(--grid-xl-auto-columns, var(--grid-lg-auto-columns, var(--grid-md-auto-columns, var(--grid-sm-auto-columns, var(--grid-auto-columns))))));
+        grid-auto-flow: var(--grid-xxl-auto-flow, var(--grid-xl-auto-flow, var(--grid-lg-auto-flow, var(--grid-md-auto-flow, var(--grid-sm-auto-flow, var(--grid-auto-flow, row))))));
+        gap: var(--grid-xxl-gap, var(--grid-xl-gap, var(--grid-lg-gap, var(--grid-md-gap, var(--grid-sm-gap, var(--grid-gap, 0))))));
+        row-gap: var(--grid-xxl-row-gap, var(--grid-xl-row-gap, var(--grid-lg-row-gap, var(--grid-md-row-gap, var(--grid-sm-row-gap, var(--grid-row-gap, var(--grid-gap, 0)))))));
+        column-gap: var(--grid-xxl-column-gap, var(--grid-xl-column-gap, var(--grid-lg-column-gap, var(--grid-md-column-gap, var(--grid-sm-column-gap, var(--grid-column-gap, var(--grid-gap, 0)))))));
+        align-items: var(--grid-xxl-align-items, var(--grid-xl-align-items, var(--grid-lg-align-items, var(--grid-md-align-items, var(--grid-sm-align-items, var(--grid-align-items, stretch))))));
+        justify-items: var(--grid-xxl-justify-items, var(--grid-xl-justify-items, var(--grid-lg-justify-items, var(--grid-md-justify-items, var(--grid-sm-justify-items, var(--grid-justify-items, stretch))))));
+        align-content: var(--grid-xxl-align-content, var(--grid-xl-align-content, var(--grid-lg-align-content, var(--grid-md-align-content, var(--grid-sm-align-content, var(--grid-align-content, stretch))))));
+        justify-content: var(--grid-xxl-justify-content, var(--grid-xl-justify-content, var(--grid-lg-justify-content, var(--grid-md-justify-content, var(--grid-sm-justify-content, var(--grid-justify-content, stretch))))));
+        width: var(--grid-xxl-width, var(--grid-xl-width, var(--grid-lg-width, var(--grid-md-width, var(--grid-sm-width, var(--grid-width, 100%))))));
+        height: var(--grid-xxl-height, var(--grid-xl-height, var(--grid-lg-height, var(--grid-md-height, var(--grid-sm-height, var(--grid-height, auto))))));
+        min-width: var(--grid-xxl-min-width, var(--grid-xl-min-width, var(--grid-lg-min-width, var(--grid-md-min-width, var(--grid-sm-min-width, var(--grid-min-width, 0))))));
+        max-width: var(--grid-xxl-max-width, var(--grid-xl-max-width, var(--grid-lg-max-width, var(--grid-md-max-width, var(--grid-sm-max-width, var(--grid-max-width, none))))));
+        min-height: var(--grid-xxl-min-height, var(--grid-xl-min-height, var(--grid-lg-min-height, var(--grid-md-min-height, var(--grid-sm-min-height, var(--grid-min-height, 0))))));
+        max-height: var(--grid-xxl-max-height, var(--grid-xl-max-height, var(--grid-lg-max-height, var(--grid-md-max-height, var(--grid-sm-max-height, var(--grid-max-height, none))))));
+    }
+}
