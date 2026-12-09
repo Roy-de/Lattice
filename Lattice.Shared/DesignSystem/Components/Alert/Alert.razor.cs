@@ -1,47 +1,54 @@
 ﻿
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Alert.Models;
 using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Alert;
 
-public partial class Alert
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Alert",
+    Description = "Displays a contextual message with optional dismissal.",
+    Category = "Feedback",
+    Icon = "triangle-alert")]
+public partial class Alert: LatticeComponentBase
 {
     private bool _isVisible = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the alert's visual style and semantic tone.")]
     public AlertVariant Variant { get; set; } = AlertVariant.Default;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Selects the alert presentation mode.")]
     public AlertMode Mode { get; set; } = AlertMode.Standard;
 
-    [Parameter, EditorRequired]
+    [Parameter, LatticeParameter("Sets the alert's required heading."), EditorRequired]
     public string Title { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the alert's supporting description.")]
     public RenderFragment? Description { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the alert's main content.")]
     public RenderFragment? ChildContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders optional actions within the alert.")]
     public RenderFragment? Actions { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Overrides the icon selected from the alert variant.")]
     public string? Icon { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether the alert can be dismissed.")]
     public bool Dismissible { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the alert is dismissed.")]
     public EventCallback OnDismiss { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the alert root element.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the alert root element.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the alert root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>

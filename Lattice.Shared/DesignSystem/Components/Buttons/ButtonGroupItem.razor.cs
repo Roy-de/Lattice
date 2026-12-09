@@ -1,16 +1,22 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-public partial class ButtonGroupItem : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "ButtonGroupItem",
+    Description = "Represents an item in a button group.",
+    Category = "Actions",
+    Icon = "circle-dot")]
+public partial class ButtonGroupItem : LatticeComponentBase
 {
     [CascadingParameter]
     public ButtonGroup? ParentGroup { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the item's position within the button group.")]
     public ButtonGroupPosition Position { get; set; } = ButtonGroupPosition.Standalone;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the button group's item content.")]
     public RenderFragment? ChildContent { get; set; }
 
     private string CssClass =>

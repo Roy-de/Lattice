@@ -1,10 +1,16 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.Clock.Model;
 
 namespace Lattice.Shared.DesignSystem.Components.Clock;
 
-public partial class Clock : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Clock",
+    Description = "Displays the current or a specified time.",
+    Category = "Data Display",
+    Icon = "clock-3")]
+public partial class Clock : LatticeComponentBase, IAsyncDisposable
 {
     private TimeOnly _currentTime;
     private CancellationTokenSource? _clockCancellation;
@@ -17,25 +23,26 @@ public partial class Clock : ComponentBase, IAsyncDisposable
     /// <summary>
     /// A supplied time. When null, the device's local time is used.
     /// </summary>
-    [Parameter]
+    [Parameter, LatticeParameter("Sets a time to display; when omitted, the current local time is shown.")]
     public TimeOnly? Time { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether time is displayed in twelve-hour or twenty-four-hour format.")]
     public TimeFormat Format { get; set; } = TimeFormat.TwelveHour;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether seconds are displayed.")]
     public bool ShowSeconds { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the clock root element.")]
     public string Class { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the clock root element.")]
     public string? Style { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accessible label for the clock.")]
     public string? AccessibleLabel { get; set; }
 
     [Parameter]
+    [LatticeParameter("Passes additional HTML attributes to the clock root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     // ---------------------------------------------------------

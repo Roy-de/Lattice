@@ -1,62 +1,68 @@
 ﻿
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-public partial class ButtonGroup : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "ButtonGroup",
+    Description = "Groups related buttons and coordinates their shared state.",
+    Category = "Actions",
+    Icon = "square")]
+public partial class ButtonGroup : LatticeComponentBase
 {
     // ── Appearance ─────────────────────────────────────
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the default variant for grouped buttons.")]
     public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
     
-    [Parameter]
+    [Parameter, LatticeParameter("Controls whether grouped buttons are connected or spaced apart.")]
     public ButtonGroupLayout Layout { get; set; } = ButtonGroupLayout.Connected;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the default appearance for grouped buttons.")]
     public ButtonAppearance Appearance { get; set; } =
         ButtonAppearance.Solid;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the default size for grouped buttons.")]
     public ButtonSize Size { get; set; } = ButtonSize.Medium;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the default shape for grouped buttons.")]
     public ButtonShape Shape { get; set; } = ButtonShape.Pill;
 
     // ── Layout ─────────────────────────────────────────
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the direction in which buttons are arranged.")]
     public ButtonGroupOrientation Orientation { get; set; } = ButtonGroupOrientation.Horizontal;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the gap in pixels between grouped buttons.")]
     public int Gap { get; set; } = 0;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Makes the button group fill its available width.")]
     public bool FullWidth { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Stretches buttons to share available space.")]
     public bool StretchItems { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Allows buttons to wrap onto multiple lines.")]
     public bool Wrap { get; set; }
 
     // ── Content ────────────────────────────────────────
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the buttons contained in the group.")]
     public RenderFragment? ChildContent { get; set; }
 
     // ── Customization ──────────────────────────────────
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the button group.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the button group.")]
     public string? Style { get; set; }
     
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accessible label for the button group.")]
     public string? AccessibleLabel { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("References the element that labels the button group.")]
     public string? AriaLabelledBy { get; set; }
 
     private string ResolvedRole =>
@@ -64,29 +70,30 @@ public partial class ButtonGroup : ComponentBase
             ? "radiogroup"
             : "group";
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected value when single selection is enabled.")]
     public string? SelectedValue { get; set; }
     
-    [Parameter]
+    [Parameter, LatticeParameter("Selects whether the group allows no, single, or multiple selection.")]
     public ButtonGroupSelectionMode SelectionMode { get; set; } = ButtonGroupSelectionMode.None;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected value changes.")]
     public EventCallback<string?> SelectedValueChanged { get; set; }
     
     
-    [Parameter]
+    [Parameter, LatticeParameter("Provides the selected values when multiple selection is enabled.")]
     public IReadOnlyCollection<string> SelectedValues { get; set; } = Array.Empty<string>();
     
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected values change.")]
     public EventCallback<IReadOnlyCollection<string>> SelectedValuesChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the appearance of selected buttons.")]
     public ButtonAppearance SelectedAppearance { get; set; } = ButtonAppearance.Solid;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the appearance of unselected buttons.")]
     public ButtonAppearance UnselectedAppearance { get; set; } = ButtonAppearance.Outline;
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the button group root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes
     {
         get;

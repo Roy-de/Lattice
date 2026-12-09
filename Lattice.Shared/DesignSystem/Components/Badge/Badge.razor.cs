@@ -1,44 +1,51 @@
 ﻿using System.Text.RegularExpressions;
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Badge.Model;
 using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Badge;
 
-public partial class Badge : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Badge",
+    Description = "Displays a compact status, label, or count.",
+    Category = "Data Display",
+    Icon = "badge")]
+public partial class Badge : LatticeComponentBase
 {
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter("Renders the badge's content.")] public RenderFragment? ChildContent { get; set; }
 
-    [Parameter] public string? Id { get; set; }
+    [Parameter, LatticeParameter("Sets the badge root element's id.")] public string? Id { get; set; }
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the badge root element.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the badge root element.")] public string? Style { get; set; }
 
-    [Parameter] public string? Title { get; set; }
+    [Parameter, LatticeParameter("Sets the badge's title attribute.")] public string? Title { get; set; }
 
-    [Parameter] public string? AccessibleLabel { get; set; }
+    [Parameter, LatticeParameter("Sets an accessible label for the badge.")] public string? AccessibleLabel { get; set; }
 
-    [Parameter] public BadgeAppearance Appearance { get; set; } = BadgeAppearance.Default;
+    [Parameter, LatticeParameter("Sets the badge's visual appearance.")] public BadgeAppearance Appearance { get; set; } = BadgeAppearance.Default;
     
-    [Parameter] public BadgeType Type { get; set; } = BadgeType.Ghost;
+    [Parameter, LatticeParameter("Sets whether the badge uses a solid or ghost style.")] public BadgeType Type { get; set; } = BadgeType.Ghost;
 
-    [Parameter] public BadgeSize Size { get; set; } = BadgeSize.Medium;
+    [Parameter, LatticeParameter("Sets the badge's size.")] public BadgeSize Size { get; set; } = BadgeSize.Medium;
 
-    [Parameter] public BadgeShape Shape { get; set; } = BadgeShape.Rounded;
+    [Parameter, LatticeParameter("Sets the badge's shape.")] public BadgeShape Shape { get; set; } = BadgeShape.Rounded;
 
-    [Parameter] public string? BackgroundColor { get; set; }
+    [Parameter, LatticeParameter("Sets a custom badge background color.")] public string? BackgroundColor { get; set; }
 
-    [Parameter] public string? TextColor { get; set; }
+    [Parameter, LatticeParameter("Sets a custom badge text color.")] public string? TextColor { get; set; }
 
-    [Parameter] public bool ShowDot { get; set; }
+    [Parameter, LatticeParameter("Determines whether a status dot is displayed.")] public bool ShowDot { get; set; }
     
-    [Parameter] public string? LeadingIcon { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed before the badge content.")] public string? LeadingIcon { get; set; }
 
-    [Parameter] public string? TrailingIcon { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed after the badge content.")] public string? TrailingIcon { get; set; }
 
-    [Parameter] public string? DotColor { get; set; }
+    [Parameter, LatticeParameter("Sets a custom color for the status dot.")] public string? DotColor { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the badge root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private static readonly Regex HexColorPattern = new(

@@ -1,0 +1,108 @@
+﻿
+@page "/sdui-renderer-test"
+
+@using System.Text.Json.Nodes
+@using Lattice.SDUI.Definitions.Components
+@using Lattice.SDUI.Registry.Models
+@using Lattice.SDUI.Service
+@using Lattice.Shared.Rendering
+
+@inject ComponentRegistry Registry
+
+<PageTitle>SDUI Nested Renderer Test</PageTitle>
+
+<div class="renderer-test">
+    <h3>SDUI Nested Renderer</h3>
+
+    @if (_node is not null)
+    {
+        <SduiComponent Node="_node" />
+    }
+</div>
+
+@code {
+    private ComponentNode? _node;
+
+    protected override void OnInitialized()
+    {
+        var stack = Registry.Get("Stack");
+        var button = Registry.Get("Button");
+
+        var contentParameter = stack.Parameters.FirstOrDefault(
+            p => p.Kind == ComponentParameterKind.Content &&
+                 p.ParameterType == typeof(RenderFragment));
+
+        if (contentParameter is null)
+        {
+            throw new InvalidOperationException(
+                "Stack does not expose a RenderFragment content parameter.");
+        }
+
+        var slotName = contentParameter.Name;
+
+        ComponentNode CreateButton(
+            string id,
+            string label,
+            string appearance)
+        {
+            return new ComponentNode
+            {
+                Id = id,
+                Component = button.Name,
+                Properties = new()
+                {
+                    ["Label"] = JsonValue.Create(label),
+                    ["Variant"] = JsonValue.Create("Primary"),
+                    ["Appearance"] = JsonValue.Create(appearance),
+                    ["Size"] = JsonValue.Create("Medium"),
+                    ["Shape"] = JsonValue.Create("Pill")
+                }
+            };
+        }
+
+        var nestedStack = new ComponentNode
+        {
+            Id = "nested-stack",
+            Component = stack.Name,
+            Slots = new()
+            {
+                [slotName] = new ComponentSlot
+                {
+                    Children =
+                    [
+                        CreateButton(
+                            "nested-button",
+                            "Nested Button",
+                            "Outline")
+                    ]
+                }
+            }
+        };
+
+        _node = new ComponentNode
+        {
+            Id = "root-stack",
+            Component = stack.Name,
+            Slots = new()
+            {
+                [slotName] = new ComponentSlot
+                {
+                    Children =
+                    [
+                        CreateButton(
+                            "primary-button",
+                            "Create Account",
+                            "Solid"),
+
+                        CreateButton(
+                            "ghost-button",
+                            "Cancel",
+                            "Ghost"),
+
+                        nestedStack
+                    ]
+                }
+            }
+        };
+    }
+}

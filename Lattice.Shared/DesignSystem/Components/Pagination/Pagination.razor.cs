@@ -1,49 +1,56 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.Pagination.Models;
 
 namespace Lattice.Shared.DesignSystem.Components.Pagination;
 
-public partial class Pagination : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Pagination",
+    Description = "Navigates through a sequence of pages.",
+    Category = "Navigation",
+    Icon = "chevrons-left-right")]
+public partial class Pagination : LatticeComponentBase
 {
-    [Parameter] public int CurrentPage { get; set; } = 1;
+    [Parameter, LatticeParameter("Sets the current page number.")] public int CurrentPage { get; set; } = 1;
 
-    [Parameter] public EventCallback<int> CurrentPageChanged { get; set; }
+    [Parameter, LatticeParameter("Notifies when the current page changes.")] public EventCallback<int> CurrentPageChanged { get; set; }
 
-    [Parameter] public int TotalItems { get; set; }
+    [Parameter, LatticeParameter("Sets the total number of items across all pages.")] public int TotalItems { get; set; }
 
-    [Parameter] public int PageSize { get; set; } = 10;
+    [Parameter, LatticeParameter("Sets the number of items displayed per page.")] public int PageSize { get; set; } = 10;
 
-    [Parameter] public EventCallback<int> PageSizeChanged { get; set; }
+    [Parameter, LatticeParameter("Notifies when the page size changes.")] public EventCallback<int> PageSizeChanged { get; set; }
 
-    [Parameter] public int[] PageSizeOptions { get; set; } = [10, 20, 50, 100];
+    [Parameter, LatticeParameter("Provides the available page sizes.")] public int[] PageSizeOptions { get; set; } = [10, 20, 50, 100];
 
-    [Parameter] public int SiblingCount { get; set; } = 1;
+    [Parameter, LatticeParameter("Sets the number of page links shown beside the current page.")] public int SiblingCount { get; set; } = 1;
 
-    [Parameter] public int BoundaryCount { get; set; } = 1;
+    [Parameter, LatticeParameter("Sets the number of page links shown at each end of the range.")] public int BoundaryCount { get; set; } = 1;
 
-    [Parameter] public bool ShowFirstLast { get; set; } = true;
+    [Parameter, LatticeParameter("Determines whether first-page and last-page controls are shown.")] public bool ShowFirstLast { get; set; } = true;
 
-    [Parameter] public bool ShowPreviousNext { get; set; } = true;
+    [Parameter, LatticeParameter("Determines whether previous-page and next-page controls are shown.")] public bool ShowPreviousNext { get; set; } = true;
 
-    [Parameter] public bool ShowPageSize { get; set; }
+    [Parameter, LatticeParameter("Determines whether the page-size selector is shown.")] public bool ShowPageSize { get; set; }
 
-    [Parameter] public bool ShowItemRange { get; set; } = true;
+    [Parameter, LatticeParameter("Determines whether the current item range is shown.")] public bool ShowItemRange { get; set; } = true;
 
-    [Parameter] public bool Disabled { get; set; }
+    [Parameter, LatticeParameter("Prevents pagination controls from being used.")] public bool Disabled { get; set; }
 
-    [Parameter] public bool FullWidth { get; set; }
+    [Parameter, LatticeParameter("Makes the pagination component fill its available width.")] public bool FullWidth { get; set; }
 
-    [Parameter] public PaginationDisplayMode DisplayMode { get; set; }
+    [Parameter, LatticeParameter("Sets which pagination controls are displayed.")] public PaginationDisplayMode DisplayMode { get; set; }
         = PaginationDisplayMode.Default;
 
-    [Parameter] public PaginationSize Size { get; set; }
+    [Parameter, LatticeParameter("Sets the pagination control size.")] public PaginationSize Size { get; set; }
         = PaginationSize.Medium;
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the pagination root element.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the pagination root element.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the pagination root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private readonly string PageSizeSelectId =

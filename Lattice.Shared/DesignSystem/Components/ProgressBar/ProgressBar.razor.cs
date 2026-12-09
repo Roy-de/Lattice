@@ -1,38 +1,44 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.ProgressBar.Models;
 
 namespace Lattice.Shared.DesignSystem.Components.ProgressBar;
 
-public partial class ProgressBar : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "ProgressBar",
+    Description = "Communicates the progress of a task or process.",
+    Category = "Feedback",
+    Icon = "chart-no-axes-column-increasing")]
+public partial class ProgressBar : LatticeComponentBase
 {
-    [Parameter] public double Value { get; set; }
+    [Parameter, LatticeParameter("Sets the progress value as a percentage.")] public double Value { get; set; }
 
-    [Parameter] public string? Label { get; set; }
+    [Parameter, LatticeParameter("Sets the visible progress label.")] public string? Label { get; set; }
 
-    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter, LatticeParameter("Sets the accessible label for the progress bar.")] public string? AriaLabel { get; set; }
 
-    [Parameter] public string? ValueText { get; set; }
+    [Parameter, LatticeParameter("Provides a human-readable description of the current progress value.")] public string? ValueText { get; set; }
 
-    [Parameter] public bool ShowValue { get; set; }
+    [Parameter, LatticeParameter("Determines whether the numeric progress value is displayed.")] public bool ShowValue { get; set; }
 
-    [Parameter] public bool Indeterminate { get; set; }
+    [Parameter, LatticeParameter("Displays progress without a defined completion value.")] public bool Indeterminate { get; set; }
 
-    [Parameter] public bool Animated { get; set; } = true;
+    [Parameter, LatticeParameter("Animates progress changes and the progress indicator.")] public bool Animated { get; set; } = true;
 
-    [Parameter] public bool Striped { get; set; }
+    [Parameter, LatticeParameter("Displays a striped progress indicator.")] public bool Striped { get; set; }
 
-    [Parameter] public bool FullWidth { get; set; } = true;
+    [Parameter, LatticeParameter("Makes the progress bar fill its available width.")] public bool FullWidth { get; set; } = true;
 
-    [Parameter] public ProgressBarSize Size { get; set; }
+    [Parameter, LatticeParameter("Sets the progress bar's size.")] public ProgressBarSize Size { get; set; }
         = ProgressBarSize.Medium;
 
-    [Parameter] public ProgressBarVariant Variant { get; set; }
+    [Parameter, LatticeParameter("Sets the progress bar's visual variant.")] public ProgressBarVariant Variant { get; set; }
         = ProgressBarVariant.Primary;
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the progress bar.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the progress bar.")] public string? Style { get; set; }
 
     private double NormalizedValue =>
         double.IsNaN(Value) || double.IsInfinity(Value)

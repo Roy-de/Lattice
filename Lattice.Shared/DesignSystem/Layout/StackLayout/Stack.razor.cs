@@ -1,97 +1,107 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Layout.StackLayout.Models;
 
 namespace Lattice.Shared.DesignSystem.Layout.StackLayout;
 
-public partial class Stack : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Stack",
+    Description = "Arranges child content in a vertical or horizontal stack.",
+    Category = "Layout",
+    Icon = "rows-2")]
+public partial class Stack : LatticeComponentBase
 {
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter("Renders the items arranged in the stack.")] public RenderFragment? ChildContent { get; set; }
 
     // Container properties
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the direction in which stack items are arranged.")]
     public LayoutDirection Direction { get; set; }
         = LayoutDirection.Vertical;
 
-    [Parameter] public bool Reverse { get; set; }
+    [Parameter, LatticeParameter("Reverses the order of stack items.")] public bool Reverse { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether stack items wrap onto additional lines.")]
     public LayoutWrap Wrap { get; set; }
         = LayoutWrap.NoWrap;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets how stack items are distributed along the main axis.")]
     public LayoutJustification JustifyContent { get; set; }
         = LayoutJustification.Start;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets how stack items are aligned along the cross axis.")]
     public LayoutAlignment AlignItems { get; set; }
         = LayoutAlignment.Stretch;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets how wrapped rows or columns are aligned within the stack.")]
     public LayoutContentAlignment AlignContent { get; set; }
         = LayoutContentAlignment.Stretch;
+    
+    [Parameter, LatticeParameter("Sets whether the stack fills available space or fits its content.")]
+    public LayoutSizing Sizing { get; set; } = LayoutSizing.Fill;
 
     // Spacing
 
-    [Parameter] public string? Gap { get; set; }
+    [Parameter, LatticeParameter("Sets the gap between stack items.")] public string? Gap { get; set; }
 
-    [Parameter] public string? RowGap { get; set; }
+    [Parameter, LatticeParameter("Sets the gap between stack rows.")] public string? RowGap { get; set; }
 
-    [Parameter] public string? ColumnGap { get; set; }
+    [Parameter, LatticeParameter("Sets the gap between stack columns.")] public string? ColumnGap { get; set; }
 
     // Dimensions
 
-    [Parameter] public string? Width { get; set; }
+    [Parameter, LatticeParameter("Sets the stack width.")] public string? Width { get; set; }
 
-    [Parameter] public string? Height { get; set; }
+    [Parameter, LatticeParameter("Sets the stack height.")] public string? Height { get; set; }
 
-    [Parameter] public string? MinWidth { get; set; }
+    [Parameter, LatticeParameter("Sets the minimum stack width.")] public string? MinWidth { get; set; }
 
-    [Parameter] public string? MaxWidth { get; set; }
+    [Parameter, LatticeParameter("Sets the maximum stack width.")] public string? MaxWidth { get; set; }
 
-    [Parameter] public string? MinHeight { get; set; }
+    [Parameter, LatticeParameter("Sets the minimum stack height.")] public string? MinHeight { get; set; }
 
-    [Parameter] public string? MaxHeight { get; set; }
+    [Parameter, LatticeParameter("Sets the maximum stack height.")] public string? MaxHeight { get; set; }
 
     // Flex-item properties.
     // Useful when this Stack is itself nested inside another Stack.
 
-    [Parameter] public string? Flex { get; set; }
+    [Parameter, LatticeParameter("Sets the stack's flex shorthand when it is nested in another layout.")] public string? Flex { get; set; }
 
-    [Parameter] public double? FlexGrow { get; set; }
+    [Parameter, LatticeParameter("Sets the stack's flex-grow factor when nested in another layout.")] public double? FlexGrow { get; set; }
 
-    [Parameter] public double? FlexShrink { get; set; }
+    [Parameter, LatticeParameter("Sets the stack's flex-shrink factor when nested in another layout.")] public double? FlexShrink { get; set; }
 
-    [Parameter] public string? FlexBasis { get; set; }
+    [Parameter, LatticeParameter("Sets the stack's flex-basis when nested in another layout.")] public string? FlexBasis { get; set; }
 
-    [Parameter] public LayoutSelfAlignment? AlignSelf { get; set; }
+    [Parameter, LatticeParameter("Overrides the stack's alignment within its parent layout.")] public LayoutSelfAlignment? AlignSelf { get; set; }
 
-    [Parameter] public int? Order { get; set; }
+    [Parameter, LatticeParameter("Sets the stack's order within its parent layout.")] public int? Order { get; set; }
 
     // Display
 
-    [Parameter] public bool Inline { get; set; }
+    [Parameter, LatticeParameter("Displays the stack as an inline layout.")] public bool Inline { get; set; }
 
     // Customization
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the stack.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the stack.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the stack root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     // Responsive configurations
 
-    [Parameter] public StackResponsiveOptions? Small { get; set; }
+    [Parameter, LatticeParameter("Sets responsive stack options for small screens.")] public StackResponsiveOptions? Small { get; set; }
 
-    [Parameter] public StackResponsiveOptions? Medium { get; set; }
+    [Parameter, LatticeParameter("Sets responsive stack options for medium screens.")] public StackResponsiveOptions? Medium { get; set; }
 
-    [Parameter] public StackResponsiveOptions? Large { get; set; }
+    [Parameter, LatticeParameter("Sets responsive stack options for large screens.")] public StackResponsiveOptions? Large { get; set; }
 
-    [Parameter] public StackResponsiveOptions? ExtraLarge { get; set; }
+    [Parameter, LatticeParameter("Sets responsive stack options for extra-large screens.")] public StackResponsiveOptions? ExtraLarge { get; set; }
 
-    [Parameter] public StackResponsiveOptions? ExtraExtraLarge { get; set; }
+    [Parameter, LatticeParameter("Sets responsive stack options for extra-extra-large screens.")] public StackResponsiveOptions? ExtraExtraLarge { get; set; }
 
     private string RootClass
     {
@@ -161,6 +171,22 @@ public partial class Stack : ComponentBase
 
             if (!string.IsNullOrWhiteSpace(Style))
                 styles.Add(Style.Trim().TrimEnd(';'));
+            
+            var display = Inline ? "inline-flex" : "flex";
+
+            styles.Add($"--stack-display: {display}");
+
+            switch (Sizing)
+            {
+                case LayoutSizing.Hug:
+                    styles.Add("--stack-width: fit-content");
+                    styles.Add("--stack-height: fit-content");
+                    break;
+
+                case LayoutSizing.Fill:
+                    styles.Add("--stack-width: 100%");
+                    break;
+            }
 
             return string.Join("; ", styles) + ";";
         }

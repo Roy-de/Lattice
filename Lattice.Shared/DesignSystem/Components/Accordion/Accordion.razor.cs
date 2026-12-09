@@ -1,5 +1,6 @@
 ﻿
 using System.Text;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using Lattice.Shared.DesignSystem.Components.Accordion.Models;
@@ -7,7 +8,12 @@ using Lattice.Shared.DesignSystem.Components.Accordion.States;
 
 namespace Lattice.Shared.DesignSystem.Components.Accordion;
 
-public partial class Accordion : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Accordion",
+    Description = "Displays collapsible sections of related content.",
+    Category = "Disclosure",
+    Icon = "list-collapse")]
+public partial class Accordion : LatticeComponentBase, IAsyncDisposable
 {
     [Inject]
     private IJSRuntime JSRuntime { get; set; } = default!;
@@ -24,28 +30,29 @@ public partial class Accordion : ComponentBase, IAsyncDisposable
     private bool _needsSync = true;
     private bool _animateNextRender;
 
-    [Parameter, EditorRequired]
+    [Parameter, LatticeParameter("Provides the accordion state and item configuration."), EditorRequired]
     public AccordionState State { get; set; } = default!;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accordion root element's id.")]
     public string? Id { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the accordion root element.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the accordion root element.")]
     public string? Style { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom content for each accordion item.")]
     public RenderFragment<AccordionItem>? ItemContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom actions for each accordion item.")]
     public RenderFragment<AccordionItem>? ItemActions { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders content before each accordion item header.")]
     public RenderFragment<AccordionItem>? HeaderLeadingContent { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the accordion root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootId => string.IsNullOrWhiteSpace(Id)

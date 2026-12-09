@@ -3,22 +3,28 @@ using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Layout.SpacerLayout;
 
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Spacer",
+    Description = "Adds configurable spacing between layout items.",
+    Category = "Layout",
+    Icon = "move-vertical")]
 public partial class Spacer
 {
     // Flex behavior
-    [Parameter] public double FlexGrow { get; set; } = 1;
-    [Parameter] public double FlexShrink { get; set; } = 1;
-    [Parameter] public string FlexBasis { get; set; } = "0px";
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the flex-grow factor for the spacer.")] public double FlexGrow { get; set; } = 1;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the flex-shrink factor for the spacer.")] public double FlexShrink { get; set; } = 1;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the flex-basis for the spacer.")] public string FlexBasis { get; set; } = "0px";
 
     // Optional minimum dimensions
-    [Parameter] public string? MinWidth { get; set; }
-    [Parameter] public string? MinHeight { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum spacer width.")] public string? MinWidth { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum spacer height.")] public string? MinHeight { get; set; }
 
     // Presentation
-    [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Adds CSS classes to the spacer.")] public string? Class { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets inline CSS styles on the spacer.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [Lattice.SDUI.Registry.LatticeParameter("Passes unmatched attributes to the spacer root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>

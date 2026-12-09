@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.Calendar.Model;
 using Lattice.Shared.DesignSystem.Components.Clock.Model;
@@ -6,7 +7,12 @@ using Lattice.Shared.DesignSystem.Components.TimePicker.Model;
 
 namespace Lattice.Shared.DesignSystem.Components.Calendar;
 
-public partial class Calendar
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Calendar",
+    Description = "Displays a calendar for navigating and selecting dates.",
+    Category = "Forms",
+    Icon = "calendar")]
+public partial class Calendar: LatticeComponentBase
 {
     private DateOnly _displayedMonth = GetCurrentMonth();
 
@@ -27,68 +33,69 @@ public partial class Calendar
     // Parameters
     // ---------------------------------------------------------
 
-    [Parameter]
+    [Parameter, LatticeParameter("Selects whether the calendar selects a date or a date range.")]
     public CalendarMode Mode { get; set; } = CalendarMode.Range;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets which calendar and time picker views are displayed.")]
     public CalendarPresentation Presentation { get; set; }
         = CalendarPresentation.Both;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the first day of the displayed week.")]
     public DayOfWeek FirstDayOfWeek { get; set; }
         = DayOfWeek.Sunday;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected date in single-date mode.")]
     public DateOnly? SelectedDate { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected date changes.")]
     public EventCallback<DateOnly?> SelectedDateChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected date range.")]
     public CalendarRange? SelectedRange { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected date range changes.")]
     public EventCallback<CalendarRange?> SelectedRangeChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the month initially displayed by the calendar.")]
     public DateOnly? VisibleMonth { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the displayed month changes.")]
     public EventCallback<DateOnly?> VisibleMonthChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the earliest selectable date.")]
     public DateOnly? MinDate { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the latest selectable date.")]
     public DateOnly? MaxDate { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Provides dates that cannot be selected.")]
     public IReadOnlyCollection<DateOnly>? DisabledDates { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether weekday headings are displayed.")]
     public bool ShowWeekdays { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the calendar root element.")]
     public string Class { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the calendar root element.")]
     public string? Style { get; set; }
 
     [Parameter]
+    [LatticeParameter("Passes additional HTML attributes to the calendar root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
     
     // =========================================================
 // TIME CONFIGURATION
 // =========================================================
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether time selection is displayed.")]
     public bool ShowTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the time display format.")]
     public TimeFormat TimeFormat { get; set; }
         = TimeFormat.TwelveHour;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the minute increments available for time selection.")]
     public int MinuteInterval { get; set; } = 5;
 
 
@@ -96,10 +103,10 @@ public partial class Calendar
 // SINGLE TIME SELECTION
 // =========================================================
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time in single-time mode.")]
     public TimeOnly? SelectedTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time changes.")]
     public EventCallback<TimeOnly?> SelectedTimeChanged { get; set; }
 
 
@@ -107,10 +114,10 @@ public partial class Calendar
 // TIME RANGE SELECTION
 // =========================================================
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time range.")]
     public TimeRange? SelectedTimeRange { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time range changes.")]
     public EventCallback<TimeRange?> SelectedTimeRangeChanged { get; set; }
 
 

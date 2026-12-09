@@ -1,4 +1,5 @@
 ﻿
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using Lattice.Shared.DesignSystem.Components.Clock.Model;
@@ -6,7 +7,12 @@ using Lattice.Shared.DesignSystem.Components.TimePicker.Model;
 
 namespace Lattice.Shared.DesignSystem.Components.Calendar.CalendarTimePicker;
 
-public partial class CalendarTimePicker : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "CalendarTimePicker",
+    Description = "Combines calendar date selection with time selection.",
+    Category = "Forms",
+    Icon = "calendar-clock")]
+public partial class CalendarTimePicker : LatticeComponentBase, IAsyncDisposable
 {
     [Inject]
     private IJSRuntime JS { get; set; } = default!;
@@ -78,28 +84,28 @@ public partial class CalendarTimePicker : ComponentBase, IAsyncDisposable
                 IsDisabled ? "calendar-time-picker--disabled" : null
             }.Where(x => !string.IsNullOrWhiteSpace(x)));
 
-    [Parameter]
+    [Parameter, LatticeParameter("Selects single-time or time-range mode.")]
     public TimePickerMode Mode { get; set; } = TimePickerMode.Single;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the time display format.")]
     public TimeFormat Format { get; set; } = TimeFormat.TwelveHour;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time in single-time mode.")]
     public TimeOnly? SelectedTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time changes.")]
     public EventCallback<TimeOnly?> SelectedTimeChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time range.")]
     public TimeRange? SelectedRange { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time range changes.")]
     public EventCallback<TimeRange?> SelectedRangeChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the minute increments available for selection.")]
     public int MinuteInterval { get; set; } = 5;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents time selection and interaction.")]
     public bool IsDisabled { get; set; }
 
     private bool IsEndpointOpen(TimeRangeEndpoint endpoint) =>

@@ -1,58 +1,65 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-public partial class Toggle : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Toggle",
+    Description = "Switches a boolean setting on or off.",
+    Category = "Forms",
+    Icon = "toggle-right")]
+public partial class Toggle : LatticeComponentBase
 {
     // Appearance configuration
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the toggle's visual variant.")]
     public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the toggle's size.")]
     public ButtonSize Size { get; set; } = ButtonSize.Medium;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the toggle's shape.")]
     public ButtonShape Shape { get; set; } = ButtonShape.Pill;
 
     // Content
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the toggle's label.")]
     public string? Label { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom toggle label content.")]
     public RenderFragment? ChildContent { get; set; }
 
     // State
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether the toggle is pressed.")]
     public bool Pressed { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the pressed state changes.")]
     public EventCallback<bool> PressedChanged { get; set; }
 
     // Behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the toggle from being changed.")]
     public bool Disabled { get; set; }
 
     // Accessibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets an accessible label for the toggle.")]
     public string? AccessibleLabel { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets explanatory text displayed as a tooltip.")]
     public string? Tooltip { get; set; }
 
     // Customization
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the toggle.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the toggle.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the toggle root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string AriaChecked => Pressed ? "true" : "false";

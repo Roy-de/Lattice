@@ -3,40 +3,46 @@ using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Layout.CenterLayout;
 
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Center",
+    Description = "Centers content within its available space.",
+    Category = "Layout",
+    Icon = "align-center")]
 public partial class Center
 {
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Renders the content to center.")]
     public RenderFragment? ChildContent { get; set; }
 
     // Alignment
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the horizontal alignment of the content.")]
     public CenterHorizontalAlignment HorizontalAlignment { get; set; }
         = CenterHorizontalAlignment.Center;
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the vertical alignment of the content.")]
     public CenterVerticalAlignment VerticalAlignment { get; set; }
         = CenterVerticalAlignment.Center;
 
     // Dimensions
-    [Parameter] public string? Width { get; set; } = "100%";
-    [Parameter] public string? Height { get; set; }
-    [Parameter] public string? MinWidth { get; set; }
-    [Parameter] public string? MaxWidth { get; set; }
-    [Parameter] public string? MinHeight { get; set; }
-    [Parameter] public string? MaxHeight { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the content container width.")] public string? Width { get; set; } = "100%";
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the content container height.")] public string? Height { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum content container width.")] public string? MinWidth { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the maximum content container width.")] public string? MaxWidth { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum content container height.")] public string? MinHeight { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the maximum content container height.")] public string? MaxHeight { get; set; }
 
     // Responsive behavior
-    [Parameter] public CenterResponsiveOptions? Small { get; set; }
-    [Parameter] public CenterResponsiveOptions? Medium { get; set; }
-    [Parameter] public CenterResponsiveOptions? Large { get; set; }
-    [Parameter] public CenterResponsiveOptions? ExtraLarge { get; set; }
-    [Parameter] public CenterResponsiveOptions? ExtraExtraLarge { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive centering options for small screens.")] public CenterResponsiveOptions? Small { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive centering options for medium screens.")] public CenterResponsiveOptions? Medium { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive centering options for large screens.")] public CenterResponsiveOptions? Large { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive centering options for extra-large screens.")] public CenterResponsiveOptions? ExtraLarge { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive centering options for extra-extra-large screens.")] public CenterResponsiveOptions? ExtraExtraLarge { get; set; }
 
     // Presentation
-    [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Adds CSS classes to the center container.")] public string? Class { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets inline CSS styles on the center container.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [Lattice.SDUI.Registry.LatticeParameter("Passes unmatched attributes to the center container.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>

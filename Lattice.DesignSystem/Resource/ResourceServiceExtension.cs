@@ -4,6 +4,10 @@ using Lattice.DesignSystem.DesignSystem.Icons;
 using Lattice.DesignSystem.DesignSystem.Semantics;
 using Lattice.DesignSystem.DesignSystem.Typography;
 using Lattice.DesignSystem.Resource;
+using Lattice.SDUI.Registry;
+using Lattice.SDUI.Service;
+using Lattice.SDUI.Validation;
+using Lattice.SDUI.Validation.Metadata;
 using Microsoft.Extensions.DependencyInjection;
 
 public static class ResourceServiceExtension
@@ -44,6 +48,9 @@ public static class ResourceServiceExtension
 
         // Application startup
         //services.AddHostedService<LatticeStartupService>();
+        
+        services.AddSingleton<ScreenDefinitionValidator>();
+        
 
         return services;
     }

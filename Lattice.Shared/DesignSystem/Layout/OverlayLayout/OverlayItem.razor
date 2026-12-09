@@ -1,0 +1,13 @@
+﻿@namespace Lattice.Shared.DesignSystem.Layout.OverlayLayout
+
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="@RootClass"
+     style="@ComputedStyle"
+     @attributes="AdditionalAttributes">
+
+    <div class="lattice-overlay-item__content @(Fill ? "is-fill" : null)">
+        @ChildContent
+    </div>
+
+</div>

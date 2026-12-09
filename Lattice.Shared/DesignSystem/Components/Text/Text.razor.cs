@@ -1,88 +1,95 @@
-﻿using Lattice.Shared.Navigation;
+﻿using Lattice.SDUI.Registry;
+using Lattice.Shared.Navigation;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Lattice.Shared.DesignSystem.Components.Text;
 
-public partial class Text : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Text",
+    Description = "Renders text with design-system typography options.",
+    Category = "Typography",
+    Icon = "type")]
+public partial class Text : LatticeComponentBase
 {
     // Typography
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the typography style used to render the text.")]
     public TextVariant Variant { get; set; } = TextVariant.Body2;
 
     // HTML semantics
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the HTML element used to render the text.")]
     public string? As { get; set; }
 
     // Content
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the text value to render.")]
     public string? Value { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the text content.")]
     public RenderFragment? ChildContent { get; set; }
 
     // Link behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the link destination.")]
     public string? Href { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the link target.")]
     public string? Target { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the link relationship.")]
     public string? Rel { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets a file name to use when downloading the linked resource.")]
     public string? Download { get; set; }
 
     // Interaction
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the text element is clicked.")]
     public EventCallback<MouseEventArgs> OnClick { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents link navigation and interaction.")]
     public bool Disabled { get; set; }
 
     // Presentation
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the text element.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the text element.")]
     public string? Style { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the text color when the element is not a link.")]
     public string? Color { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the title attribute for the rendered element.")]
     public string? Title { get; set; }
 
     // Accessibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the rendered element's id.")]
     public string? Id { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the ARIA role of the rendered element.")]
     public string? Role { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets an accessible label for the rendered element.")]
     public string? AccessibleLabel { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the rendered element's tab order position.")]
     public int? TabIndex { get; set; }
 
     // Additional HTML attributes
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the rendered text element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
     
     [Inject]
     private IInAppBrowserService BrowserService { get; set; } = default!;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Opens the link using the in-app browser when available.")]
     public bool OpenInApp { get; set; }
 
     private string ResolvedElement =>

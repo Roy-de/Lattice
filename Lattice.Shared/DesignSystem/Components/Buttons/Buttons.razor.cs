@@ -1,9 +1,15 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-public partial class Buttons : ComponentBase, IAsyncDisposable
+[LatticeComponent(
+    Name = "Button",
+    Description = "Triggers an action or navigation when activated.",
+    Category = "Actions",
+    Icon = "mouse-pointer-click")]
+public partial class Buttons : LatticeComponentBase, IAsyncDisposable
 {
     [Inject]
     private IJSRuntime JsRuntime { get; set; } = null!;
@@ -26,7 +32,7 @@ public partial class Buttons : ComponentBase, IAsyncDisposable
     [CascadingParameter]
     public ButtonGroup? ParentGroup { get; set; }
     
-    [Parameter]
+    [Parameter, LatticeParameter("Provides the value used to select this button within a group.")]
     public string? SelectionValue { get; set; }
 
 // Group settings take precedence when the button is inside a group.
@@ -46,49 +52,49 @@ public partial class Buttons : ComponentBase, IAsyncDisposable
 
     private ButtonShape ResolvedShape => ParentGroup?.Shape ?? Shape;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the button's position within a button group.")]
     public ButtonGroupPosition Position { get; set; } = ButtonGroupPosition.Standalone;
     // ── Appearance ─────────────────────────────────────
 
-    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
-    [Parameter] public ButtonAppearance Appearance { get; set; } = ButtonAppearance.Solid;
-    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Medium;
-    [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.Pill;
+    [Parameter, LatticeParameter("Sets the button's visual variant.")] public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
+    [Parameter, LatticeParameter("Sets the button's appearance style.")] public ButtonAppearance Appearance { get; set; } = ButtonAppearance.Solid;
+    [Parameter, LatticeParameter("Sets the button's size.")] public ButtonSize Size { get; set; } = ButtonSize.Medium;
+    [Parameter, LatticeParameter("Sets the button's shape.")] public ButtonShape Shape { get; set; } = ButtonShape.Pill;
 
     // ── Content ────────────────────────────────────────
 
-    [Parameter] public string? Label { get; set; }
-    [Parameter] public string? LeadingIcon { get; set; }
-    [Parameter] public string? TrailingIcon { get; set; }
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter("Sets the button's text label.")] public string? Label { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed before the button label.")] public string? LeadingIcon { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed after the button label.")] public string? TrailingIcon { get; set; }
+    [Parameter, LatticeParameter("Renders custom content inside the button.")] public RenderFragment? ChildContent { get; set; }
 
     // ── State ──────────────────────────────────────────
 
-    [Parameter] public bool Toggle { get; set; }
-    [Parameter] public bool Pressed { get; set; }
-    [Parameter] public EventCallback<bool> PressedChanged { get; set; }
+    [Parameter, LatticeParameter("Enables toggle-button behavior.")] public bool Toggle { get; set; }
+    [Parameter, LatticeParameter("Sets whether the toggle button is pressed.")] public bool Pressed { get; set; }
+    [Parameter, LatticeParameter("Notifies when the pressed state changes.")] public EventCallback<bool> PressedChanged { get; set; }
 
     // ── Content extras ─────────────────────────────────
 
-    [Parameter] public string? Badge { get; set; }
-    [Parameter] public string? BadgeVariant { get; set; }
-    [Parameter] public string? Tooltip { get; set; }
+    [Parameter, LatticeParameter("Displays a badge with the supplied text on the button.")] public string? Badge { get; set; }
+    [Parameter, LatticeParameter("Sets the visual variant for the button badge.")] public string? BadgeVariant { get; set; }
+    [Parameter, LatticeParameter("Sets explanatory text displayed as a tooltip.")] public string? Tooltip { get; set; }
 
     // ── Loading ────────────────────────────────────────
 
-    [Parameter] public bool Loading { get; set; }
-    [Parameter] public string? LoadingText { get; set; }
-    [Parameter] public RenderFragment? LoadingContent { get; set; }
+    [Parameter, LatticeParameter("Displays the button in its loading state.")] public bool Loading { get; set; }
+    [Parameter, LatticeParameter("Sets the accessible text shown while loading.")] public string? LoadingText { get; set; }
+    [Parameter, LatticeParameter("Renders custom content while the button is loading.")] public RenderFragment? LoadingContent { get; set; }
 
     // ── Behavior ───────────────────────────────────────
 
-    [Parameter] public string Type { get; set; } = "button";
-    [Parameter] public bool Disabled { get; set; }
-    [Parameter] public bool FullWidth { get; set; }
+    [Parameter, LatticeParameter("Sets the button's HTML type.")] public string Type { get; set; } = "button";
+    [Parameter, LatticeParameter("Prevents the button from being activated.")] public bool Disabled { get; set; }
+    [Parameter, LatticeParameter("Makes the button fill its available width.")] public bool FullWidth { get; set; }
 
-    [Parameter] public bool PreventDoubleClick { get; set; } = true;
+    [Parameter, LatticeParameter("Prevents repeated clicks while an action is executing.")] public bool PreventDoubleClick { get; set; } = true;
 
-    [Parameter] public EventCallback OnClick { get; set; }
+    [Parameter, LatticeParameter("Notifies when the button is clicked.")] public EventCallback OnClick { get; set; }
     
     private bool IsRadioOption => ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Single;
 
@@ -110,30 +116,31 @@ public partial class Buttons : ComponentBase, IAsyncDisposable
 
     // ── HTML form semantics ────────────────────────────
 
-    [Parameter] public string? Name { get; set; }
-    [Parameter] public string? Value { get; set; }
-    [Parameter] public string? Form { get; set; }
+    [Parameter, LatticeParameter("Sets the button's form field name.")] public string? Name { get; set; }
+    [Parameter, LatticeParameter("Sets the value submitted with the button.")] public string? Value { get; set; }
+    [Parameter, LatticeParameter("Associates the button with a form by its id.")] public string? Form { get; set; }
 
     // ── Accessibility ──────────────────────────────────
 
-    [Parameter] public string? AccessibleLabel { get; set; }
-    [Parameter] public string? AriaDescribedBy { get; set; }
-    [Parameter] public string? AriaLabelledBy { get; set; }
-    [Parameter] public string? AriaControls { get; set; }
-    [Parameter] public bool? AriaExpanded { get; set; }
-    [Parameter] public string? AriaHasPopup { get; set; }
+    [Parameter, LatticeParameter("Sets the accessible name of the button.")] public string? AccessibleLabel { get; set; }
+    [Parameter, LatticeParameter("References elements that describe the button.")] public string? AriaDescribedBy { get; set; }
+    [Parameter, LatticeParameter("References the element that labels the button.")] public string? AriaLabelledBy { get; set; }
+    [Parameter, LatticeParameter("References the element controlled by the button.")] public string? AriaControls { get; set; }
+    [Parameter, LatticeParameter("Sets whether the controlled element is expanded.")] public bool? AriaExpanded { get; set; }
+    [Parameter, LatticeParameter("Sets the type of popup the button controls.")] public string? AriaHasPopup { get; set; }
 
-    [Parameter] public int? TabIndex { get; set; }
-    [Parameter] public bool AutoFocus { get; set; }
+    [Parameter, LatticeParameter("Sets the button's tab order position.")] public int? TabIndex { get; set; }
+    [Parameter, LatticeParameter("Focuses the button automatically when rendered.")] public bool AutoFocus { get; set; }
 
     // ── Customization ──────────────────────────────────
 
-    [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
-    [Parameter] public string? IconColor { get; set; }
-    [Parameter] public string? IconSizeOverride { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the button.")] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the button.")] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets the color used by button icons.")] public string? IconColor { get; set; }
+    [Parameter, LatticeParameter("Overrides the default size of button icons.")] public string? IconSizeOverride { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the button element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     // ── Derived state ──────────────────────────────────

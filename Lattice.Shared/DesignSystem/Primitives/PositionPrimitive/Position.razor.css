@@ -1,0 +1,23 @@
+﻿.lattice-position {
+    position: var(--position-mode, relative);
+
+    top: var(--position-top, auto);
+    right: var(--position-right, auto);
+    bottom: var(--position-bottom, auto);
+    left: var(--position-left, auto);
+
+    inset: var(--position-inset);
+
+    z-index: var(--position-z-index, auto);
+
+    width: var(--position-width, auto);
+    height: var(--position-height, auto);
+
+    min-width: var(--position-min-width, 0);
+    max-width: var(--position-max-width, none);
+
+    min-height: var(--position-min-height, 0);
+    max-height: var(--position-max-height, none);
+
+    box-sizing: border-box;
+}

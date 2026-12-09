@@ -3,55 +3,61 @@ using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Layout.ContainerLayout;
 
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Container",
+    Description = "Constrains content to a centered responsive width.",
+    Category = "Layout",
+    Icon = "box")]
 public partial class Container
 {
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Renders the content inside the container.")]
     public RenderFragment? ChildContent { get; set; }
 
     // Width configuration
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the maximum-width preset for the container.")]
     public ContainerSize Size { get; set; } = ContainerSize.Large;
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Overrides the container's maximum width.")]
     public string? MaxWidth { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Allows the container to use the full available width.")]
     public bool Fluid { get; set; }
 
     // Spacing
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the horizontal inner padding.")]
     public string? PaddingX { get; set; } = "16px";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the vertical inner padding.")]
     public string? PaddingY { get; set; }
 
     // Responsive configuration
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive container options for small screens.")]
     public ContainerResponsiveOptions? Small { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive container options for medium screens.")]
     public ContainerResponsiveOptions? Medium { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive container options for large screens.")]
     public ContainerResponsiveOptions? Large { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive container options for extra-large screens.")]
     public ContainerResponsiveOptions? ExtraLarge { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive container options for extra-extra-large screens.")]
     public ContainerResponsiveOptions? ExtraExtraLarge { get; set; }
 
     // Presentation
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Centers the container horizontally.")]
     public bool Centered { get; set; } = true;
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Adds CSS classes to the container.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets inline CSS styles on the container.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [Lattice.SDUI.Registry.LatticeParameter("Passes unmatched attributes to the container root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>

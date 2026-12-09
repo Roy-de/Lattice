@@ -1,7 +1,12 @@
 ﻿using System.Diagnostics;
+using System.Text.Json.Nodes;
+using Lattice.SDUI.Definitions;
+using Lattice.SDUI.Definitions.Components;
+using Lattice.SDUI.Service;
+using Lattice.SDUI.Validation;
 using Lattice.Services;
 using Lattice.Shared.Navigation;
-using Microsoft.Extensions.DependencyInjection;
+using Lattice.Shared.Services;
 using Microsoft.Extensions.Logging;
 
 namespace Lattice;
@@ -25,6 +30,10 @@ public static class MauiProgram
             InAppBrowserService>();
 
         builder.Services.AddTransient<InAppBrowserPage>();
+        
+        builder.Services.AddLatticeSDUI();
+        builder.Services.AddLatticeSduiBlazor();
+        
 
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();
@@ -60,6 +69,144 @@ public static class MauiProgram
 
             Debug.WriteLine(
                 $"[DI] AppShell resolved: {shell.GetType().FullName}");
+            
+            var registry = app.Services.GetRequiredService<ComponentRegistry>();
+            var validator = app.Services.GetRequiredService<ScreenDefinitionValidator>();
+
+            Debug.WriteLine($"[SDUI] Registered components: {registry.GetAll().Count()}");
+            Debug.WriteLine($"[SDUI] Validator resolved: {validator.GetType().FullName}");
+            
+            var button = registry.GetAll()
+                .FirstOrDefault(x => x.Name.Equals(
+                    "Button",
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (button is null)
+            {
+                Debug.WriteLine("[SDUI TEST] Button was not registered.");
+                return app;
+            }
+
+            var validScreen = new ScreenDefinition
+            {
+                Id = "test-screen",
+                Name = "Validator Test",
+                Root = new ComponentNode
+                {
+                    Id = "root",
+                    Component = button.Name
+                }
+            };
+
+            var validResult = validator.Validate(validScreen);
+
+            Debug.WriteLine($"[SDUI TEST] Valid screen: {validResult.IsValid}");
+
+            foreach (var issue in validResult.Issues)
+            {
+                Debug.WriteLine($"[{issue.Code}] {issue.Path}: {issue.Message}");
+            }
+            
+            var unknownComponentScreen = new ScreenDefinition
+            {
+                Id = "invalid-component-screen",
+                Name = "Invalid Component Test",
+                Root = new ComponentNode
+                {
+                    Id = "root",
+                    Component = "NonExistentComponent"
+                }
+            };
+
+            var unknownComponentResult = validator.Validate(unknownComponentScreen);
+
+            Debug.WriteLine(
+                $"[SDUI TEST] Unknown component rejected: {!unknownComponentResult.IsValid}");
+
+            foreach (var issue in unknownComponentResult.Issues)
+            {
+                Debug.WriteLine($"[{issue.Code}] {issue.Path}: {issue.Message}");
+            }
+            
+            var invalidPropertyScreen = new ScreenDefinition
+            {
+                Id = "invalid-property-screen",
+                Name = "Invalid Property Test",
+                Root = new ComponentNode
+                {
+                    Id = "root",
+                    Component = button.Name,
+                    Properties = new Dictionary<string, JsonNode?>
+                    {
+                        ["DefinitelyNotAParameter"] = JsonValue.Create("invalid")
+                    }
+                }
+            };
+
+            var invalidPropertyResult = validator.Validate(invalidPropertyScreen);
+
+            Debug.WriteLine(
+                $"[SDUI TEST] Unknown property rejected: {!invalidPropertyResult.IsValid}");
+
+            foreach (var issue in invalidPropertyResult.Issues)
+            {
+                Debug.WriteLine($"[{issue.Code}] {issue.Path}: {issue.Message}");
+            }
+            
+            var invalidValueScreen = new ScreenDefinition
+            {
+                Id = "invalid-value-screen",
+                Name = "Invalid Value Test",
+                Root = new ComponentNode
+                {
+                    Id = "root",
+                    Component = button.Name,
+                    Properties = new Dictionary<string, JsonNode?>
+                    {
+                        ["Size"] = JsonValue.Create("NotARealSize")
+                    }
+                }
+            };
+
+            var invalidValueResult = validator.Validate(invalidValueScreen);
+
+            Debug.WriteLine(
+                $"[SDUI TEST] Invalid value rejected: {!invalidValueResult.IsValid}");
+
+            foreach (var issue in invalidValueResult.Issues)
+            {
+                Debug.WriteLine($"[{issue.Code}] {issue.Path}: {issue.Message}");
+            }
+            
+            var enumParameter = button.Parameters.FirstOrDefault(p =>
+                p.ParameterType.IsEnum);
+
+            if (enumParameter is not null)
+            {
+                var invalidEnumScreen = new ScreenDefinition
+                {
+                    Id = "invalid-enum-screen",
+                    Name = "Invalid Enum Test",
+                    Root = new ComponentNode
+                    {
+                        Id = "root",
+                        Component = button.Name,
+                        Properties = new Dictionary<string, JsonNode?>
+                        {
+                            [enumParameter.Name] = JsonValue.Create("__INVALID_ENUM_VALUE__")
+                        }
+                    }
+                };
+
+                var result = validator.Validate(invalidEnumScreen);
+
+                Debug.WriteLine(
+                    $"[SDUI TEST] Invalid enum rejected: {!result.IsValid}");
+
+                foreach (var issue in result.Issues)
+                    Debug.WriteLine($"[{issue.Code}] {issue.Path}: {issue.Message}");
+            }
+            
         }
         catch (Exception ex)
         {

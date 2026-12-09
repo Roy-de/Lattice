@@ -1,0 +1,12 @@
+﻿@namespace Lattice.Shared.DesignSystem.Layout.OverlayLayout
+@using Lattice.Shared.DesignSystem.Layout.OverlayLayout.Models
+
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="@RootClass"
+     style="@ComputedStyle"
+     @attributes="AdditionalAttributes">
+
+    @ChildContent
+
+</div>

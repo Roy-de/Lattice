@@ -1,5 +1,13 @@
 ﻿@namespace Lattice.Shared.DesignSystem.Components.Colors
 
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+@attribute [Lattice.SDUI.Registry.LatticeComponent(
+    Name = "ColorSwatch",
+    Description = "Displays a color sample with its name and value.",
+    Category = "Data Display",
+    Icon = "palette")]
+
 <div class="color-swatch">
     <div class="color-swatch__preview"
          style="@PreviewStyle">
@@ -24,16 +32,16 @@
 </div>
 
 @code {
-    [Parameter, EditorRequired]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the displayed color name."), EditorRequired]
     public string Name { get; set; } = string.Empty;
 
-    [Parameter, EditorRequired]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the displayed color value."), EditorRequired]
     public string Value { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Displays an optional description of the color.")]
     public string? Description { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Overrides the color used in the preview swatch.")]
     public string? PreviewValue { get; set; }
 
     private string PreviewStyle =>

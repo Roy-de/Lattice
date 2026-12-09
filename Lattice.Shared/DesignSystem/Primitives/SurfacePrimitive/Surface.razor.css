@@ -1,0 +1,29 @@
+﻿.lattice-surface {
+    display: block;
+    position: relative;
+
+    box-sizing: border-box;
+
+    background: var(--surface-background, transparent);
+    color: var(--surface-foreground, inherit);
+
+    border: var(--surface-border, none);
+    border-color: var(--surface-border-color, initial);
+    border-width: var(--surface-border-width, initial);
+    border-style: var(--surface-border-style, initial);
+
+    border-radius: var(--surface-radius, 0);
+    box-shadow: var(--surface-shadow, none);
+
+    padding: var(--surface-padding, 0);
+    overflow: var(--surface-overflow, visible);
+
+    width: var(--surface-width, auto);
+    height: var(--surface-height, auto);
+
+    min-width: var(--surface-min-width, 0);
+    max-width: var(--surface-max-width, none);
+
+    min-height: var(--surface-min-height, 0);
+    max-height: var(--surface-max-height, none);
+}

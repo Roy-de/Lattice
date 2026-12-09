@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Input.Model;
 using Lattice.Shared.DesignSystem.Components.Input.States;
 using Microsoft.AspNetCore.Components;
@@ -6,57 +7,65 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Lattice.Shared.DesignSystem.Components.Input;
 
-public partial class Input<TValue>
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Input",
+    Description = "Captures a single-line value with configurable appearance and validation.",
+    Category = "Forms",
+    Icon = "text-cursor-input")]
+public partial class Input<TValue>: LatticeInputBase<TValue>
 {
     protected InputState State { get; } = new();
 
     // Appearance
 
-    [Parameter] public string? Label { get; set; }
+    [Parameter] 
+    [LatticeParameter("This contains the actual label of the field users will see " +
+                      "before filling in the input details")]
+    public string? Label { get; set; }
 
-    [Parameter] public string? Placeholder { get; set; }
+    [Parameter, LatticeParameter("Sets the placeholder shown when the input is empty.")] public string? Placeholder { get; set; }
 
-    [Parameter] public InputType Type { get; set; } = InputType.Text;
+    [Parameter, LatticeParameter("Sets the HTML input type.")] public InputType Type { get; set; } = InputType.Text;
 
-    [Parameter] public InputSize Size { get; set; } = InputSize.Medium;
+    [Parameter, LatticeParameter("Sets the input's size.")] public InputSize Size { get; set; } = InputSize.Medium;
 
-    [Parameter] public string? LeadingIcon { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed before the input.")] public string? LeadingIcon { get; set; }
 
-    [Parameter] public string? TrailingIcon { get; set; }
+    [Parameter, LatticeParameter("Sets the icon displayed after the input.")] public string? TrailingIcon { get; set; }
 
-    [Parameter] public string? HelperText { get; set; }
+    [Parameter, LatticeParameter("Displays helper text below the input.")] public string? HelperText { get; set; }
 
-    [Parameter] public string? ValidationMessage { get; set; }
+    [Parameter, LatticeParameter("Sets a validation message to display for the input.")] public string? ValidationMessage { get; set; }
 
-    [Parameter] public InputValidationState? ValidationState { get; set; }
+    [Parameter, LatticeParameter("Sets the input's validation state.")] public InputValidationState? ValidationState { get; set; }
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the input.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the input.")] public string? Style { get; set; }
 
     // Behavior
 
-    [Parameter] public bool Disabled { get; set; }
+    [Parameter, LatticeParameter("Prevents the input from being changed.")] public bool Disabled { get; set; }
 
-    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter, LatticeParameter("Allows the input value to be viewed but not edited.")] public bool ReadOnly { get; set; }
 
-    [Parameter] public bool Required { get; set; }
+    [Parameter, LatticeParameter("Marks the input as required.")] public bool Required { get; set; }
 
-    [Parameter] public bool Clearable { get; set; }
+    [Parameter, LatticeParameter("Displays a control for clearing the input value.")] public bool Clearable { get; set; }
 
-    [Parameter] public bool ShowPasswordStrength { get; set; }
+    [Parameter, LatticeParameter("Displays password strength feedback for password inputs.")] public bool ShowPasswordStrength { get; set; }
 
-    [Parameter] public IReadOnlyList<InputRequirement> Requirements { get; set; } = Array.Empty<InputRequirement>();
+    [Parameter, LatticeParameter("Provides requirements used to evaluate the input value.")] public IReadOnlyList<InputRequirement> Requirements { get; set; } = Array.Empty<InputRequirement>();
     
-    [Parameter] public RenderFragment? LeadingContent { get; set; }
+    [Parameter, LatticeParameter("Renders custom content before the input control.")] public RenderFragment? LeadingContent { get; set; }
 
-    [Parameter] public RenderFragment? TrailingContent { get; set; }
+    [Parameter, LatticeParameter("Renders custom content after the input control.")] public RenderFragment? TrailingContent { get; set; }
     
-    [Parameter] public bool Copyable { get; set; }
+    [Parameter, LatticeParameter("Displays a control for copying the input value.")] public bool Copyable { get; set; }
 
-    [Parameter] public string CopyLabel { get; set; } = "Copy";
+    [Parameter, LatticeParameter("Sets the accessible label for the copy control.")] public string CopyLabel { get; set; } = "Copy";
 
-    [Parameter] public string CopiedLabel { get; set; } = "Copied";
+    [Parameter, LatticeParameter("Sets the label displayed after the value is copied.")] public string CopiedLabel { get; set; } = "Copied";
 
     // Derived state
 
@@ -68,7 +77,7 @@ public partial class Input<TValue>
 
     // Accessibility
 
-    [Parameter] public string? Id { get; set; }
+    [Parameter, LatticeParameter("Sets the input element's id.")] public string? Id { get; set; }
 
     private readonly string _generatedId = $"lattice-input-{Guid.NewGuid():N}";
 

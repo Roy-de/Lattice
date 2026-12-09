@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Input.Model;
 using Lattice.Shared.DesignSystem.Components.Input.States;
 using Lattice.Shared.DesignSystem.Components.Text.Highlight.Model;
@@ -7,51 +8,56 @@ using Microsoft.AspNetCore.Components.Forms;
 
 namespace Lattice.Shared.DesignSystem.Components.Text;
 
-public partial class TextArea : InputBase<string>
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "TextArea",
+    Description = "Captures multi-line text with form binding and validation support.",
+    Category = "Forms",
+    Icon = "text-cursor-input")]
+public partial class TextArea : LatticeInputBase<string>
 {
     // Appearance
-    [Parameter] public string? Label { get; set; }
-    [Parameter] public string? Placeholder { get; set; }
-    [Parameter] public InputSize Size { get; set; } = InputSize.Medium;
-    [Parameter] public string? HelperText { get; set; }
-    [Parameter] public string? ValidationMessage { get; set; }
-    [Parameter] public InputValidationState? ValidationState { get; set; }
-    [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets the text area label.")] public string? Label { get; set; }
+    [Parameter, LatticeParameter("Sets the placeholder shown when the text area is empty.")] public string? Placeholder { get; set; }
+    [Parameter, LatticeParameter("Sets the text area's size.")] public InputSize Size { get; set; } = InputSize.Medium;
+    [Parameter, LatticeParameter("Displays helper text below the text area.")] public string? HelperText { get; set; }
+    [Parameter, LatticeParameter("Sets a validation message to display for the text area.")] public string? ValidationMessage { get; set; }
+    [Parameter, LatticeParameter("Sets the text area's validation state.")] public InputValidationState? ValidationState { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the text area.")] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the text area.")] public string? Style { get; set; }
 
     // Content
-    [Parameter] public RenderFragment? LeadingContent { get; set; }
-    [Parameter] public RenderFragment? TrailingContent { get; set; }
+    [Parameter, LatticeParameter("Renders custom content before the text area.")] public RenderFragment? LeadingContent { get; set; }
+    [Parameter, LatticeParameter("Renders custom content after the text area.")] public RenderFragment? TrailingContent { get; set; }
 
     // Behavior
-    [Parameter] public bool Disabled { get; set; }
-    [Parameter] public bool ReadOnly { get; set; }
-    [Parameter] public bool Required { get; set; }
-    [Parameter] public bool Clearable { get; set; }
-    [Parameter] public bool Resizable { get; set; } = true;
-    [Parameter] public bool SpellCheck { get; set; } = true;
+    [Parameter, LatticeParameter("Prevents the text area from being changed.")] public bool Disabled { get; set; }
+    [Parameter, LatticeParameter("Allows the text to be viewed but not edited.")] public bool ReadOnly { get; set; }
+    [Parameter, LatticeParameter("Marks the text area as required.")] public bool Required { get; set; }
+    [Parameter, LatticeParameter("Displays a control for clearing the text area value.")] public bool Clearable { get; set; }
+    [Parameter, LatticeParameter("Allows the text area to be resized by the user.")] public bool Resizable { get; set; } = true;
+    [Parameter, LatticeParameter("Enables browser spell checking for the text area.")] public bool SpellCheck { get; set; } = true;
 
     // Dimensions
-    [Parameter] public int Rows { get; set; } = 4;
-    [Parameter] public int? MaxLength { get; set; }
+    [Parameter, LatticeParameter("Sets the number of visible text rows.")] public int Rows { get; set; } = 4;
+    [Parameter, LatticeParameter("Sets the maximum number of characters allowed.")] public int? MaxLength { get; set; }
 
     // Character count
-    [Parameter] public bool ShowCharacterCount { get; set; }
+    [Parameter, LatticeParameter("Displays the current character count.")] public bool ShowCharacterCount { get; set; }
 
     // Requirements
-    [Parameter]
+    [Parameter, LatticeParameter("Provides requirements used to evaluate the text area value.")]
     public IReadOnlyList<InputRequirement> Requirements { get; set; }
         = Array.Empty<InputRequirement>();
 
     // Accessibility
-    [Parameter] public string? Id { get; set; }
+    [Parameter, LatticeParameter("Sets the text area element's id.")] public string? Id { get; set; }
 
     private readonly string _generatedId =
         $"lattice-textarea-{Guid.NewGuid():N}";
     
     protected int CharacterCount => CurrentValueAsString?.Length ?? 0;
     
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the visual style for text that exceeds the maximum length.")]
     public HighlightVariant OverflowVariant { get; set; } = HighlightVariant.Error;
 
     protected int ExcessCharacterCount =>

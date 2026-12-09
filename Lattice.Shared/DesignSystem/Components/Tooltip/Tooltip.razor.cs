@@ -1,34 +1,41 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.Tooltip.Models;
 
 namespace Lattice.Shared.DesignSystem.Components.Tooltip;
 
-public partial class Tooltip : ComponentBase, IDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Tooltip",
+    Description = "Displays brief explanatory content when a trigger is focused or hovered.",
+    Category = "Overlays",
+    Icon = "message-circle-question")]
+public partial class Tooltip : LatticeComponentBase, IDisposable
 {
-    [Parameter] public RenderFragment? TriggerContent { get; set; }
+    [Parameter, LatticeParameter("Renders the content that triggers the tooltip.")] public RenderFragment? TriggerContent { get; set; }
 
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter("Renders the tooltip's explanatory content.")] public RenderFragment? ChildContent { get; set; }
 
-    [Parameter] public TooltipSide Side { get; set; } = TooltipSide.Top;
+    [Parameter, LatticeParameter("Sets the preferred side of the tooltip.")] public TooltipSide Side { get; set; } = TooltipSide.Top;
 
-    [Parameter] public TooltipAlignment Alignment { get; set; }
+    [Parameter, LatticeParameter("Sets the tooltip's alignment relative to its trigger.")] public TooltipAlignment Alignment { get; set; }
         = TooltipAlignment.Center;
 
-    [Parameter] public int Delay { get; set; } = 500;
+    [Parameter, LatticeParameter("Sets the delay in milliseconds before the tooltip opens.")] public int Delay { get; set; } = 500;
 
-    [Parameter] public int CloseDelay { get; set; } = 100;
+    [Parameter, LatticeParameter("Sets the delay in milliseconds before the tooltip closes.")] public int CloseDelay { get; set; } = 100;
 
-    [Parameter] public bool ShowArrow { get; set; } = true;
+    [Parameter, LatticeParameter("Determines whether an arrow is shown on the tooltip.")] public bool ShowArrow { get; set; } = true;
 
-    [Parameter] public bool Disabled { get; set; }
+    [Parameter, LatticeParameter("Prevents the tooltip from opening.")] public bool Disabled { get; set; }
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the tooltip root element.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the tooltip root element.")] public string? Style { get; set; }
 
-    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter, LatticeParameter("Sets the accessible label for the tooltip.")] public string? AriaLabel { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the tooltip root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private readonly string TooltipId = $"tooltip-{Guid.NewGuid():N}";

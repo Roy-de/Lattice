@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Combobox.Models;
 using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models;
 using Lattice.Shared.DesignSystem.Components.Select.Models;
@@ -8,7 +9,12 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Lattice.Shared.DesignSystem.Components.Combobox;
 
-public partial class Combobox<TValue> : InputBase<TValue>
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Combobox",
+    Description = "Provides a searchable input for choosing from available options.",
+    Category = "Forms",
+    Icon = "list-filter")]
+public partial class Combobox<TValue> : LatticeInputBase<TValue>
 {
     private readonly List<SelectOption<TValue>> _filteredOptions = [];
 
@@ -16,71 +22,71 @@ public partial class Combobox<TValue> : InputBase<TValue>
     private int _highlightedIndex = -1;
     private string _searchText = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Provides the options available for selection.")]
     public IReadOnlyList<SelectOption<TValue>> Options { get; set; } = [];
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox label.")]
     public string? Label { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the placeholder shown when no option is selected.")]
     public string Placeholder { get; set; } = "Search options";
 
-    [Parameter]
+    [Parameter, LatticeParameter("Displays helper text below the combobox.")]
     public string? HelperText { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox's visual appearance.")]
     public SelectAppearance Appearance { get; set; } = SelectAppearance.Outline;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox's visual variant.")]
     public SelectVariant Variant { get; set; } = SelectVariant.Default;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets how the combobox is presented within its context.")]
     public SelectPresentation Presentation { get; set; } = SelectPresentation.Standalone;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox's size.")]
     public SelectSize Size { get; set; } = SelectSize.Medium;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox's shape.")]
     public SelectShape Shape { get; set; } = SelectShape.Rounded;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets how typed text is matched against options.")]
     public ComboBoxFilterMode FilterMode { get; set; } =
         ComboBoxFilterMode.Contains;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether users can filter options by typing.")]
     public bool Filterable { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Allows values that are not present in the options list.")]
     public bool AllowCustomValue { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the combobox from being changed.")]
     public bool Disabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Allows the current value to be viewed but not edited.")]
     public bool ReadOnly { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Marks the combobox as required.")]
     public bool Required { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Displays a control for clearing the current selection.")]
     public bool Clearable { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the minimum number of characters before filtering options.")]
     public int MinCharacters { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the combobox.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the combobox.")]
     public string? Style { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the combobox input's id.")]
     public string? Id { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders each option using a custom template.")]
     public RenderFragment<SelectOption<TValue>>? OptionTemplate { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom content when there are no matching options.")]
     public RenderFragment? NoOptionsContent { get; set; }
 
     private readonly string _generatedId = $"combobox-{Guid.NewGuid():N}";

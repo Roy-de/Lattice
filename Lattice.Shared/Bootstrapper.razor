@@ -1,10 +1,9 @@
-﻿
-@using Lattice.DesignSystem.DesignSystem.Colors
+﻿@using Lattice.DesignSystem.DesignSystem.Colors
 @using Lattice.DesignSystem.DesignSystem.Semantics
 @using Lattice.DesignSystem.DesignSystem.Typography
 @using Lattice.DesignSystem.DesignSystem.Typography.Model
+@using Lattice.Shared.Services
 @using Microsoft.Extensions.Logging
-
 @inject ColorInitializer ColorInitializer
 @inject ColorRegistry ColorRegistry
 @inject PrimitiveColorCssGenerator PrimitiveColorCssGenerator
@@ -69,7 +68,36 @@
 
             Logger.LogInformation(
                 "Lattice resource initialization completed");
-            
+
+            /*var scanner = new ComponentScanner();
+
+            var registry = new ComponentRegistry();
+
+            registry.RegisterAssembly(scanner, typeof(LatticeComponentsAssemblyMarker).Assembly);
+
+            var assembly = typeof(LatticeComponentsAssemblyMarker).Assembly;
+
+            Console.WriteLine($"Assembly: {assembly.FullName}");*/
+
+            /*
+            foreach (var component in registry.GetAll())
+            {
+                Console.WriteLine($"--------------------------{component.Name}-----------------------------");
+                Console.WriteLine($"{component.Name} ({component.Kind})");
+
+                Console.WriteLine(component.Description);
+
+                foreach (var parameter in component.Parameters)
+                {
+                    Console.WriteLine($"  {parameter.Name}: {parameter.ParameterType.Name}");
+
+                    Console.WriteLine($"  Kind: {parameter.Kind}");
+
+                    Console.WriteLine($"  Description: {parameter.Description}");
+                }
+            }
+            */
+
         }
         
         catch (Exception ex)
@@ -80,6 +108,20 @@
 
             throw;
         }
+    }
+    
+    static bool InheritsFromGeneric(Type type, Type genericBase)
+    {
+        for (var current = type; current is not null; current = current.BaseType)
+        {
+            if (current.IsGenericType &&
+                current.GetGenericTypeDefinition() == genericBase)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // =========================================================

@@ -1,10 +1,10 @@
 ﻿@typeparam TValue
-@inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
 
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Input.Model
 @namespace Lattice.Shared.DesignSystem.Components.Input
 
+@inherits Lattice.SDUI.Registry.LatticeInputBase<TValue>
 <div class="@RootClass"
      style="@RootStyle"
      data-input

@@ -1,10 +1,16 @@
-﻿using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu.Model;
+﻿using Lattice.SDUI.Registry;
+using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu.Model;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Menu.ContextMenu;
 
-public partial class ContextMenu : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "ContextMenu",
+    Description = "Provides context-specific actions from a menu.",
+    Category = "Navigation",
+    Icon = "mouse-pointer-2")]
+public partial class ContextMenu : LatticeComponentBase, IAsyncDisposable
 {
     private ElementReference _rootElement;
     private ElementReference _triggerElement;
@@ -31,53 +37,54 @@ public partial class ContextMenu : ComponentBase, IAsyncDisposable
 
     // Content
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the content that opens the context menu.")]
     public RenderFragment? TriggerContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders content shown when the context menu is opened.")]
     public RenderFragment? ContextContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the context menu's items.")]
     public RenderFragment? ChildContent { get; set; }
 
     // Visibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether the context menu is open in controlled mode.")]
     public bool? Open { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the open state changes.")]
     public EventCallback<bool> OpenChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the context menu from being opened.")]
     public bool Disabled { get; set; }
 
     // Positioning
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the preferred position of the context menu.")]
     public ContextMenuPosition Position { get; set; }
         = ContextMenuPosition.Auto;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the alignment of the context menu relative to its position.")]
     public ContextMenuAlignment Alignment { get; set; }
         = ContextMenuAlignment.Start;
 
     // Behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Closes the context menu after an item is selected.")]
     public bool CloseOnSelect { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accessible label for the context menu.")]
     public string AriaLabel { get; set; } = "Context menu";
 
     // Styling
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the context menu root element.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the context menu root element.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the context menu root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     // State

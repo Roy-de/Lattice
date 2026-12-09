@@ -1,0 +1,131 @@
+﻿.lattice-cluster {
+    display: flex;
+    flex-direction: var(--cluster-flex-direction, row);
+    flex-wrap: var(--cluster-wrap, wrap);
+
+    align-items: var(--cluster-align-items, center);
+    justify-content: var(--cluster-justify-content, flex-start);
+    align-content: var(--cluster-align-content, flex-start);
+
+    gap: var(--cluster-gap, 0);
+    row-gap: var(--cluster-row-gap, var(--cluster-gap, 0));
+    column-gap: var(--cluster-column-gap, var(--cluster-gap, 0));
+
+    width: var(--cluster-width, 100%);
+    height: var(--cluster-height, auto);
+
+    min-width: var(--cluster-min-width, 0);
+    max-width: var(--cluster-max-width, none);
+
+    min-height: var(--cluster-min-height, 0);
+    max-height: var(--cluster-max-height, none);
+
+    box-sizing: border-box;
+}
+
+.lattice-cluster-inline {
+    display: inline-flex;
+    width: var(--cluster-width, auto);
+}
+
+@media (min-width: 576px) {
+    .lattice-cluster {
+        flex-wrap: var(--cluster-sm-wrap, var(--cluster-wrap, wrap));
+        flex-direction: var(--cluster-sm-flex-direction, var(--cluster-flex-direction, row));
+
+        align-items: var(--cluster-sm-align-items, var(--cluster-align-items, center));
+        justify-content: var(--cluster-sm-justify-content, var(--cluster-justify-content, flex-start));
+        align-content: var(--cluster-sm-align-content, var(--cluster-align-content, flex-start));
+
+        gap: var(--cluster-sm-gap, var(--cluster-gap, 0));
+        row-gap: var(--cluster-sm-row-gap, var(--cluster-sm-gap, var(--cluster-row-gap, var(--cluster-gap, 0))));
+        column-gap: var(--cluster-sm-column-gap, var(--cluster-sm-gap, var(--cluster-column-gap, var(--cluster-gap, 0))));
+
+        width: var(--cluster-sm-width, var(--cluster-width, 100%));
+        height: var(--cluster-sm-height, var(--cluster-height, auto));
+
+        min-width: var(--cluster-sm-min-width, var(--cluster-min-width, 0));
+        max-width: var(--cluster-sm-max-width, var(--cluster-max-width, none));
+
+        min-height: var(--cluster-sm-min-height, var(--cluster-min-height, 0));
+        max-height: var(--cluster-sm-max-height, var(--cluster-max-height, none));
+    }
+}
+
+@media (min-width: 768px) {
+    .lattice-cluster {
+        flex-wrap: var(--cluster-md-wrap, var(--cluster-sm-wrap, var(--cluster-wrap, wrap)));
+        flex-direction: var(--cluster-md-flex-direction, var(--cluster-sm-flex-direction, var(--cluster-flex-direction, row)));
+
+        align-items: var(--cluster-md-align-items, var(--cluster-sm-align-items, var(--cluster-align-items, center)));
+        justify-content: var(--cluster-md-justify-content, var(--cluster-sm-justify-content, var(--cluster-justify-content, flex-start)));
+        align-content: var(--cluster-md-align-content, var(--cluster-sm-align-content, var(--cluster-align-content, flex-start)));
+
+        gap: var(--cluster-md-gap, var(--cluster-sm-gap, var(--cluster-gap, 0)));
+        row-gap: var(--cluster-md-row-gap, var(--cluster-sm-row-gap, var(--cluster-row-gap, var(--cluster-gap, 0))));
+        column-gap: var(--cluster-md-column-gap, var(--cluster-sm-column-gap, var(--cluster-column-gap, var(--cluster-gap, 0))));
+
+        width: var(--cluster-md-width, var(--cluster-sm-width, var(--cluster-width, 100%)));
+        height: var(--cluster-md-height, var(--cluster-sm-height, var(--cluster-height, auto)));
+
+        min-width: var(--cluster-md-min-width, var(--cluster-sm-min-width, var(--cluster-min-width, 0)));
+        max-width: var(--cluster-md-max-width, var(--cluster-sm-max-width, var(--cluster-max-width, none)));
+
+        min-height: var(--cluster-md-min-height, var(--cluster-sm-min-height, var(--cluster-min-height, 0)));
+        max-height: var(--cluster-md-max-height, var(--cluster-sm-max-height, var(--cluster-max-height, none)));
+    }
+}
+
+@media (min-width: 992px) {
+    .lattice-cluster {
+        flex-wrap: var(--cluster-lg-wrap, var(--cluster-md-wrap, var(--cluster-sm-wrap, var(--cluster-wrap, wrap))));
+        flex-direction: var(--cluster-lg-flex-direction, var(--cluster-md-flex-direction, var(--cluster-sm-flex-direction, var(--cluster-flex-direction, row))));
+
+        align-items: var(--cluster-lg-align-items, var(--cluster-md-align-items, var(--cluster-sm-align-items, var(--cluster-align-items, center))));
+        justify-content: var(--cluster-lg-justify-content, var(--cluster-md-justify-content, var(--cluster-sm-justify-content, var(--cluster-justify-content, flex-start))));
+        align-content: var(--cluster-lg-align-content, var(--cluster-md-align-content, var(--cluster-sm-align-content, var(--cluster-align-content, flex-start))));
+
+        gap: var(--cluster-lg-gap, var(--cluster-md-gap, var(--cluster-sm-gap, var(--cluster-gap, 0))));
+        row-gap: var(--cluster-lg-row-gap, var(--cluster-md-row-gap, var(--cluster-sm-row-gap, var(--cluster-row-gap, var(--cluster-gap, 0)))));
+        column-gap: var(--cluster-lg-column-gap, var(--cluster-md-column-gap, var(--cluster-sm-column-gap, var(--cluster-column-gap, var(--cluster-gap, 0)))));
+
+        width: var(--cluster-lg-width, var(--cluster-md-width, var(--cluster-sm-width, var(--cluster-width, 100%))));
+        height: var(--cluster-lg-height, var(--cluster-md-height, var(--cluster-sm-height, var(--cluster-height, auto))));
+
+        min-width: var(--cluster-lg-min-width, var(--cluster-md-min-width, var(--cluster-sm-min-width, var(--cluster-min-width, 0))));
+        max-width: var(--cluster-lg-max-width, var(--cluster-md-max-width, var(--cluster-sm-max-width, var(--cluster-max-width, none))));
+
+        min-height: var(--cluster-lg-min-height, var(--cluster-md-min-height, var(--cluster-sm-min-height, var(--cluster-min-height, 0))));
+        max-height: var(--cluster-lg-max-height, var(--cluster-md-max-height, var(--cluster-sm-max-height, var(--cluster-max-height, none))));
+    }
+}
+
+@media (min-width: 1200px) {
+    .lattice-cluster {
+        flex-wrap: var(--cluster-xl-wrap, var(--cluster-lg-wrap, var(--cluster-md-wrap, var(--cluster-sm-wrap, var(--cluster-wrap, wrap)))));
+        flex-direction: var(--cluster-xl-flex-direction, var(--cluster-lg-flex-direction, var(--cluster-md-flex-direction, var(--cluster-sm-flex-direction, var(--cluster-flex-direction, row)))));
+
+        align-items: var(--cluster-xl-align-items, var(--cluster-lg-align-items, var(--cluster-md-align-items, var(--cluster-sm-align-items, var(--cluster-align-items, center)))));
+        justify-content: var(--cluster-xl-justify-content, var(--cluster-lg-justify-content, var(--cluster-md-justify-content, var(--cluster-sm-justify-content, var(--cluster-justify-content, flex-start)))));
+        align-content: var(--cluster-xl-align-content, var(--cluster-lg-align-content, var(--cluster-md-align-content, var(--cluster-sm-align-content, var(--cluster-align-content, flex-start)))));
+
+        gap: var(--cluster-xl-gap, var(--cluster-lg-gap, var(--cluster-md-gap, var(--cluster-sm-gap, var(--cluster-gap, 0)))));
+        row-gap: var(--cluster-xl-row-gap, var(--cluster-lg-row-gap, var(--cluster-md-row-gap, var(--cluster-sm-row-gap, var(--cluster-row-gap, var(--cluster-gap, 0))))));
+        column-gap: var(--cluster-xl-column-gap, var(--cluster-lg-column-gap, var(--cluster-md-column-gap, var(--cluster-sm-column-gap, var(--cluster-column-gap, var(--cluster-gap, 0))))));
+    }
+}
+
+@media (min-width: 1400px) {
+    .lattice-cluster {
+        flex-wrap: var(--cluster-xxl-wrap, var(--cluster-xl-wrap, var(--cluster-lg-wrap, var(--cluster-md-wrap, var(--cluster-sm-wrap, var(--cluster-wrap, wrap))))));
+        flex-direction: var(--cluster-xxl-flex-direction, var(--cluster-xl-flex-direction, var(--cluster-lg-flex-direction, var(--cluster-md-flex-direction, var(--cluster-sm-flex-direction, var(--cluster-flex-direction, row))))));
+
+        align-items: var(--cluster-xxl-align-items, var(--cluster-xl-align-items, var(--cluster-lg-align-items, var(--cluster-md-align-items, var(--cluster-sm-align-items, var(--cluster-align-items, center))))));
+        justify-content: var(--cluster-xxl-justify-content, var(--cluster-xl-justify-content, var(--cluster-lg-justify-content, var(--cluster-md-justify-content, var(--cluster-sm-justify-content, var(--cluster-justify-content, flex-start))))));
+        align-content: var(--cluster-xxl-align-content, var(--cluster-xl-align-content, var(--cluster-lg-align-content, var(--cluster-md-align-content, var(--cluster-sm-align-content, var(--cluster-align-content, flex-start))))));
+
+        gap: var(--cluster-xxl-gap, var(--cluster-xl-gap, var(--cluster-lg-gap, var(--cluster-md-gap, var(--cluster-sm-gap, var(--cluster-gap, 0))))));
+        row-gap: var(--cluster-xxl-row-gap, var(--cluster-xl-row-gap, var(--cluster-lg-row-gap, var(--cluster-md-row-gap, var(--cluster-sm-row-gap, var(--cluster-row-gap, var(--cluster-gap, 0)))))));
+        column-gap: var(--cluster-xxl-column-gap, var(--cluster-xl-column-gap, var(--cluster-lg-column-gap, var(--cluster-md-column-gap, var(--cluster-sm-column-gap, var(--cluster-column-gap, var(--cluster-gap, 0)))))));
+    }
+}

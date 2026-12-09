@@ -1,0 +1,94 @@
+﻿.lattice-aspect-ratio {
+    position: relative;
+    display: block;
+
+    width: var(--aspect-width, 100%);
+    max-width: var(--aspect-max-width, none);
+
+    aspect-ratio: var(--aspect-ratio, 1 / 1);
+
+    overflow: var(--aspect-overflow, hidden);
+
+    background: var(--aspect-background, transparent);
+    border-radius: var(--aspect-radius, 0);
+
+    box-sizing: border-box;
+}
+
+/* Media elements fill the available aspect-ratio region */
+
+.lattice-aspect-ratio > img,
+.lattice-aspect-ratio > video,
+.lattice-aspect-ratio > iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lattice-aspect-ratio > img,
+.lattice-aspect-ratio > video {
+    object-fit: var(--aspect-object-fit, cover);
+}
+
+.lattice-aspect-ratio > picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lattice-aspect-ratio > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--aspect-object-fit, cover);
+}
+
+/* Small */
+
+@media (min-width: 576px) {
+    .lattice-aspect-ratio {
+        aspect-ratio: var(--aspect-sm-ratio, var(--aspect-ratio, 1 / 1));
+        width: var(--aspect-sm-width, var(--aspect-width, 100%));
+        max-width: var(--aspect-sm-max-width, var(--aspect-max-width, none));
+    }
+}
+
+/* Medium */
+
+@media (min-width: 768px) {
+    .lattice-aspect-ratio {
+        aspect-ratio: var(--aspect-md-ratio, var(--aspect-sm-ratio, var(--aspect-ratio, 1 / 1)));
+        width: var(--aspect-md-width, var(--aspect-sm-width, var(--aspect-width, 100%)));
+        max-width: var(--aspect-md-max-width, var(--aspect-sm-max-width, var(--aspect-max-width, none)));
+    }
+}
+
+/* Large */
+
+@media (min-width: 992px) {
+    .lattice-aspect-ratio {
+        aspect-ratio: var(--aspect-lg-ratio, var(--aspect-md-ratio, var(--aspect-sm-ratio, var(--aspect-ratio, 1 / 1))));
+        width: var(--aspect-lg-width, var(--aspect-md-width, var(--aspect-sm-width, var(--aspect-width, 100%))));
+        max-width: var(--aspect-lg-max-width, var(--aspect-md-max-width, var(--aspect-sm-max-width, var(--aspect-max-width, none))));
+    }
+}
+
+/* Extra large */
+
+@media (min-width: 1200px) {
+    .lattice-aspect-ratio {
+        aspect-ratio: var(--aspect-xl-ratio, var(--aspect-lg-ratio, var(--aspect-md-ratio, var(--aspect-sm-ratio, var(--aspect-ratio, 1 / 1)))));
+        width: var(--aspect-xl-width, var(--aspect-lg-width, var(--aspect-md-width, var(--aspect-sm-width, var(--aspect-width, 100%)))));
+        max-width: var(--aspect-xl-max-width, var(--aspect-lg-max-width, var(--aspect-md-max-width, var(--aspect-sm-max-width, var(--aspect-max-width, none)))));
+    }
+}
+
+/* Extra extra large */
+
+@media (min-width: 1400px) {
+    .lattice-aspect-ratio {
+        aspect-ratio: var(--aspect-xxl-ratio, var(--aspect-xl-ratio, var(--aspect-lg-ratio, var(--aspect-md-ratio, var(--aspect-sm-ratio, var(--aspect-ratio, 1 / 1))))));
+        width: var(--aspect-xxl-width, var(--aspect-xl-width, var(--aspect-lg-width, var(--aspect-md-width, var(--aspect-sm-width, var(--aspect-width, 100%))))));
+        max-width: var(--aspect-xxl-max-width, var(--aspect-xl-max-width, var(--aspect-lg-max-width, var(--aspect-md-max-width, var(--aspect-sm-max-width, var(--aspect-max-width, none))))));
+    }
+}

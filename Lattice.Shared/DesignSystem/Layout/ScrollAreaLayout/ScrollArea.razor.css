@@ -1,0 +1,150 @@
+﻿.lattice-scroll-area {
+    display: block;
+    position: relative;
+
+    overflow-x: var(--scroll-area-overflow-x, hidden);
+    overflow-y: var(--scroll-area-overflow-y, auto);
+
+    width: var(--scroll-area-width, 100%);
+    height: var(--scroll-area-height, auto);
+
+    min-width: var(--scroll-area-min-width, 0);
+    max-width: var(--scroll-area-max-width, none);
+
+    min-height: var(--scroll-area-min-height, 0);
+    max-height: var(--scroll-area-max-height, none);
+
+    overscroll-behavior: var(--scroll-area-overscroll, contain);
+    scroll-behavior: var(--scroll-area-scroll-behavior, auto);
+
+    scrollbar-width: thin;
+    scrollbar-color:
+            var(--scroll-area-scrollbar-thumb, rgba(100, 116, 139, 0.5))
+            var(--scroll-area-scrollbar-track, transparent);
+
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Chromium, Edge and Safari */
+
+.lattice-scroll-area::-webkit-scrollbar {
+    width: var(--scroll-area-scrollbar-size, 8px);
+    height: var(--scroll-area-scrollbar-size, 8px);
+}
+
+.lattice-scroll-area::-webkit-scrollbar-track {
+    background: var(--scroll-area-scrollbar-track, transparent);
+}
+
+.lattice-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--scroll-area-scrollbar-thumb, rgba(100, 116, 139, 0.5));
+    border-radius: var(--scroll-area-scrollbar-radius, 999px);
+}
+
+.lattice-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: var(
+            --scroll-area-scrollbar-thumb-hover,
+            var(--scroll-area-scrollbar-thumb, rgba(100, 116, 139, 0.7))
+    );
+}
+
+/* Hide scrollbar without disabling scrolling */
+
+.lattice-scroll-area-hide-scrollbar {
+    scrollbar-width: none;
+}
+
+.lattice-scroll-area-hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Small */
+
+@media (min-width: 576px) {
+    .lattice-scroll-area {
+        overflow-x: var(--scroll-area-sm-overflow-x, var(--scroll-area-overflow-x, hidden));
+        overflow-y: var(--scroll-area-sm-overflow-y, var(--scroll-area-overflow-y, auto));
+
+        width: var(--scroll-area-sm-width, var(--scroll-area-width, 100%));
+        height: var(--scroll-area-sm-height, var(--scroll-area-height, auto));
+
+        min-width: var(--scroll-area-sm-min-width, var(--scroll-area-min-width, 0));
+        max-width: var(--scroll-area-sm-max-width, var(--scroll-area-max-width, none));
+
+        min-height: var(--scroll-area-sm-min-height, var(--scroll-area-min-height, 0));
+        max-height: var(--scroll-area-sm-max-height, var(--scroll-area-max-height, none));
+    }
+}
+
+/* Medium */
+
+@media (min-width: 768px) {
+    .lattice-scroll-area {
+        overflow-x: var(--scroll-area-md-overflow-x, var(--scroll-area-sm-overflow-x, var(--scroll-area-overflow-x, hidden)));
+        overflow-y: var(--scroll-area-md-overflow-y, var(--scroll-area-sm-overflow-y, var(--scroll-area-overflow-y, auto)));
+
+        width: var(--scroll-area-md-width, var(--scroll-area-sm-width, var(--scroll-area-width, 100%)));
+        height: var(--scroll-area-md-height, var(--scroll-area-sm-height, var(--scroll-area-height, auto)));
+
+        min-width: var(--scroll-area-md-min-width, var(--scroll-area-sm-min-width, var(--scroll-area-min-width, 0)));
+        max-width: var(--scroll-area-md-max-width, var(--scroll-area-sm-max-width, var(--scroll-area-max-width, none)));
+
+        min-height: var(--scroll-area-md-min-height, var(--scroll-area-sm-min-height, var(--scroll-area-min-height, 0)));
+        max-height: var(--scroll-area-md-max-height, var(--scroll-area-sm-max-height, var(--scroll-area-max-height, none)));
+    }
+}
+
+/* Large */
+
+@media (min-width: 992px) {
+    .lattice-scroll-area {
+        overflow-x: var(--scroll-area-lg-overflow-x, var(--scroll-area-md-overflow-x, var(--scroll-area-sm-overflow-x, var(--scroll-area-overflow-x, hidden))));
+        overflow-y: var(--scroll-area-lg-overflow-y, var(--scroll-area-md-overflow-y, var(--scroll-area-sm-overflow-y, var(--scroll-area-overflow-y, auto))));
+
+        width: var(--scroll-area-lg-width, var(--scroll-area-md-width, var(--scroll-area-sm-width, var(--scroll-area-width, 100%))));
+        height: var(--scroll-area-lg-height, var(--scroll-area-md-height, var(--scroll-area-sm-height, var(--scroll-area-height, auto))));
+
+        min-width: var(--scroll-area-lg-min-width, var(--scroll-area-md-min-width, var(--scroll-area-sm-min-width, var(--scroll-area-min-width, 0))));
+        max-width: var(--scroll-area-lg-max-width, var(--scroll-area-md-max-width, var(--scroll-area-sm-max-width, var(--scroll-area-max-width, none))));
+
+        min-height: var(--scroll-area-lg-min-height, var(--scroll-area-md-min-height, var(--scroll-area-sm-min-height, var(--scroll-area-min-height, 0))));
+        max-height: var(--scroll-area-lg-max-height, var(--scroll-area-md-max-height, var(--scroll-area-sm-max-height, var(--scroll-area-max-height, none))));
+    }
+}
+
+/* Extra large */
+
+@media (min-width: 1200px) {
+    .lattice-scroll-area {
+        overflow-x: var(--scroll-area-xl-overflow-x, var(--scroll-area-lg-overflow-x, var(--scroll-area-md-overflow-x, var(--scroll-area-sm-overflow-x, var(--scroll-area-overflow-x, hidden)))));
+        overflow-y: var(--scroll-area-xl-overflow-y, var(--scroll-area-lg-overflow-y, var(--scroll-area-md-overflow-y, var(--scroll-area-sm-overflow-y, var(--scroll-area-overflow-y, auto)))));
+
+        width: var(--scroll-area-xl-width, var(--scroll-area-lg-width, var(--scroll-area-md-width, var(--scroll-area-sm-width, var(--scroll-area-width, 100%)))));
+        height: var(--scroll-area-xl-height, var(--scroll-area-lg-height, var(--scroll-area-md-height, var(--scroll-area-sm-height, var(--scroll-area-height, auto)))));
+
+        min-width: var(--scroll-area-xl-min-width, var(--scroll-area-lg-min-width, var(--scroll-area-md-min-width, var(--scroll-area-sm-min-width, var(--scroll-area-min-width, 0)))));
+        max-width: var(--scroll-area-xl-max-width, var(--scroll-area-lg-max-width, var(--scroll-area-md-max-width, var(--scroll-area-sm-max-width, var(--scroll-area-max-width, none)))));
+
+        min-height: var(--scroll-area-xl-min-height, var(--scroll-area-lg-min-height, var(--scroll-area-md-min-height, var(--scroll-area-sm-min-height, var(--scroll-area-min-height, 0)))));
+        max-height: var(--scroll-area-xl-max-height, var(--scroll-area-lg-max-height, var(--scroll-area-md-max-height, var(--scroll-area-sm-max-height, var(--scroll-area-max-height, none)))));
+    }
+}
+
+/* Extra extra large */
+
+@media (min-width: 1400px) {
+    .lattice-scroll-area {
+        overflow-x: var(--scroll-area-xxl-overflow-x, var(--scroll-area-xl-overflow-x, var(--scroll-area-lg-overflow-x, var(--scroll-area-md-overflow-x, var(--scroll-area-sm-overflow-x, var(--scroll-area-overflow-x, hidden))))));
+        overflow-y: var(--scroll-area-xxl-overflow-y, var(--scroll-area-xl-overflow-y, var(--scroll-area-lg-overflow-y, var(--scroll-area-md-overflow-y, var(--scroll-area-sm-overflow-y, var(--scroll-area-overflow-y, auto))))));
+
+        width: var(--scroll-area-xxl-width, var(--scroll-area-xl-width, var(--scroll-area-lg-width, var(--scroll-area-md-width, var(--scroll-area-sm-width, var(--scroll-area-width, 100%))))));
+        height: var(--scroll-area-xxl-height, var(--scroll-area-xl-height, var(--scroll-area-lg-height, var(--scroll-area-md-height, var(--scroll-area-sm-height, var(--scroll-area-height, auto))))));
+
+        min-width: var(--scroll-area-xxl-min-width, var(--scroll-area-xl-min-width, var(--scroll-area-lg-min-width, var(--scroll-area-md-min-width, var(--scroll-area-sm-min-width, var(--scroll-area-min-width, 0))))));
+        max-width: var(--scroll-area-xxl-max-width, var(--scroll-area-xl-max-width, var(--scroll-area-lg-max-width, var(--scroll-area-md-max-width, var(--scroll-area-sm-max-width, var(--scroll-area-max-width, none))))));
+
+        min-height: var(--scroll-area-xxl-min-height, var(--scroll-area-xl-min-height, var(--scroll-area-lg-min-height, var(--scroll-area-md-min-height, var(--scroll-area-sm-min-height, var(--scroll-area-min-height, 0))))));
+        max-height: var(--scroll-area-xxl-max-height, var(--scroll-area-xl-max-height, var(--scroll-area-lg-max-height, var(--scroll-area-md-max-height, var(--scroll-area-sm-max-height, var(--scroll-area-max-height, none))))));
+    }
+}

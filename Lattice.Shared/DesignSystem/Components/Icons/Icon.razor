@@ -1,5 +1,10 @@
 ﻿@using Lattice.DesignSystem.DesignSystem.Icons
-
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+@attribute [Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Icon",
+    Description = "Renders an icon with configurable size and appearance.",
+    Category = "Data Display",
+    Icon = "shapes")]
 @inject IconRegistry IconRegistry
 
 @if (!string.IsNullOrEmpty(_content))
@@ -25,50 +30,51 @@
 }
 
 @code {
-    [Parameter, EditorRequired]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the registered icon name to render."), EditorRequired]
     public string Name { get; set; } = string.Empty;
 
     // Dimensions
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the default width and height of the icon.")]
     public string Size { get; set; } = "24";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Overrides the icon width.")]
     public string? Width { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Overrides the icon height.")]
     public string? Height { get; set; }
 
     // Appearance
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the SVG stroke color.")]
     public string Stroke { get; set; } = "currentColor";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the SVG fill color.")]
     public string Fill { get; set; } = "none";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the SVG stroke width.")]
     public string StrokeWidth { get; set; } = "2";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the SVG stroke line cap style.")]
     public string StrokeLinecap { get; set; } = "round";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the SVG stroke line join style.")]
     public string StrokeLinejoin { get; set; } = "round";
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Adds CSS classes to the SVG icon.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets inline CSS styles on the SVG icon.")]
     public string? Style { get; set; }
 
     // Accessibility
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Hides the icon from assistive technology when decorative.")]
     public bool Decorative { get; set; } = true;
 
-    [Parameter]
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the accessible label for a non-decorative icon.")]
     public string? AriaLabel { get; set; }
 
     // Advanced SVG attributes
     [Parameter(CaptureUnmatchedValues = true)]
+    [Lattice.SDUI.Registry.LatticeParameter("Passes unmatched attributes to the SVG element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes
         { get; set; }
 

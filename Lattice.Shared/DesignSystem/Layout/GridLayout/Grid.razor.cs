@@ -4,55 +4,61 @@ namespace Lattice.Shared.DesignSystem.Layout.GridLayout;
 
 using Microsoft.AspNetCore.Components;
 
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Grid",
+    Description = "Arranges content in a responsive grid.",
+    Category = "Layout",
+    Icon = "grid-2x2")]
 public partial class Grid
 {
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Renders the items arranged in the grid.")] public RenderFragment? ChildContent { get; set; }
 
     // Grid definition
-    [Parameter] public int Columns { get; set; } = 1;
-    [Parameter] public string? TemplateColumns { get; set; }
-    [Parameter] public string? Rows { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the number of grid columns.")] public int Columns { get; set; } = 1;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the CSS grid template for columns.")] public string? TemplateColumns { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the CSS grid template for rows.")] public string? Rows { get; set; }
 
-    [Parameter] public string? AutoRows { get; set; }
-    [Parameter] public string? AutoColumns { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the size of automatically created rows.")] public string? AutoRows { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the size of automatically created columns.")] public string? AutoColumns { get; set; }
 
-    [Parameter] public GridAutoFlow AutoFlow { get; set; } = GridAutoFlow.Row;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets how auto-placed grid items flow.")] public GridAutoFlow AutoFlow { get; set; } = GridAutoFlow.Row;
 
     // Spacing
-    [Parameter] public string? Gap { get; set; }
-    [Parameter] public string? RowGap { get; set; }
-    [Parameter] public string? ColumnGap { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the gap between grid rows and columns.")] public string? Gap { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the gap between grid rows.")] public string? RowGap { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the gap between grid columns.")] public string? ColumnGap { get; set; }
 
     // Alignment
-    [Parameter] public LayoutAlignment AlignItems { get; set; } = LayoutAlignment.Stretch;
-    [Parameter] public LayoutAlignment JustifyItems { get; set; } = LayoutAlignment.Stretch;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets item alignment along the grid's block axis.")] public LayoutAlignment AlignItems { get; set; } = LayoutAlignment.Stretch;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets item alignment along the grid's inline axis.")] public LayoutAlignment JustifyItems { get; set; } = LayoutAlignment.Stretch;
 
-    [Parameter] public LayoutContentAlignment AlignContent { get; set; } = LayoutContentAlignment.Stretch;
-    [Parameter] public LayoutContentAlignment JustifyContent { get; set; } = LayoutContentAlignment.Stretch;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets how grid tracks are aligned along the block axis.")] public LayoutContentAlignment AlignContent { get; set; } = LayoutContentAlignment.Stretch;
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets how grid tracks are aligned along the inline axis.")] public LayoutContentAlignment JustifyContent { get; set; } = LayoutContentAlignment.Stretch;
 
     // Dimensions
-    [Parameter] public string? Width { get; set; } = "100%";
-    [Parameter] public string? Height { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the grid width.")] public string? Width { get; set; } = "100%";
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the grid height.")] public string? Height { get; set; }
 
-    [Parameter] public string? MinWidth { get; set; }
-    [Parameter] public string? MaxWidth { get; set; }
-    [Parameter] public string? MinHeight { get; set; }
-    [Parameter] public string? MaxHeight { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum grid width.")] public string? MinWidth { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the maximum grid width.")] public string? MaxWidth { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the minimum grid height.")] public string? MinHeight { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets the maximum grid height.")] public string? MaxHeight { get; set; }
 
     // Responsive
-    [Parameter] public GridResponsiveOptions? Small { get; set; }
-    [Parameter] public GridResponsiveOptions? Medium { get; set; }
-    [Parameter] public GridResponsiveOptions? Large { get; set; }
-    [Parameter] public GridResponsiveOptions? ExtraLarge { get; set; }
-    [Parameter] public GridResponsiveOptions? ExtraExtraLarge { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive grid options for small screens.")] public GridResponsiveOptions? Small { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive grid options for medium screens.")] public GridResponsiveOptions? Medium { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive grid options for large screens.")] public GridResponsiveOptions? Large { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive grid options for extra-large screens.")] public GridResponsiveOptions? ExtraLarge { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets responsive grid options for extra-extra-large screens.")] public GridResponsiveOptions? ExtraExtraLarge { get; set; }
 
     // Presentation
-    [Parameter] public bool Inline { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Displays the grid as an inline layout.")] public bool Inline { get; set; }
 
-    [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Adds CSS classes to the grid.")] public string? Class { get; set; }
+    [Parameter, Lattice.SDUI.Registry.LatticeParameter("Sets inline CSS styles on the grid.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [Lattice.SDUI.Registry.LatticeParameter("Passes unmatched attributes to the grid root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>

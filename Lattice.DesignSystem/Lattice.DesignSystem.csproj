@@ -17,7 +17,9 @@
     <ItemGroup>
       <Folder Include="DesignSystem\" />
     </ItemGroup>
-
+    <ItemGroup>
+        <ProjectReference Include="..\Lattice.SDUI\Lattice.SDUI.csproj" />
+    </ItemGroup>
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Fonts\ledger.json" />
     <_ContentIncludedByDefault Remove="Fonts\saas.json" />

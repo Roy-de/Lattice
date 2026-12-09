@@ -1,0 +1,55 @@
+﻿@namespace Lattice.Shared.DesignSystem.Layout.AppShellLayout
+
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="@RootClass"
+     style="@ComputedStyle"
+     @attributes="AdditionalAttributes">
+
+    @if (Header is not null)
+    {
+        <header class="lattice-app-shell-header">
+            @Header
+        </header>
+    }
+
+    <div class="lattice-app-shell-body">
+
+        @if (Sidebar is not null)
+        {
+            @if (MobileSidebarOverlay && SidebarOpen)
+            {
+                <button type="button"
+                        class="lattice-app-shell-backdrop"
+                        aria-label="Close navigation"
+                        @onclick="CloseSidebarAsync">
+                </button>
+            }
+
+            <aside class="lattice-app-shell-sidebar"
+                   aria-label="@SidebarLabel">
+
+                <div class="lattice-app-shell-sidebar-content">
+                    @Sidebar
+                </div>
+
+            </aside>
+        }
+
+        <main class="lattice-app-shell-content"
+              tabindex="-1">
+
+            @ChildContent
+
+        </main>
+
+    </div>
+
+    @if (Footer is not null)
+    {
+        <footer class="lattice-app-shell-footer">
+            @Footer
+        </footer>
+    }
+
+</div>

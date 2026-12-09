@@ -1,5 +1,6 @@
 ﻿
     using System.Globalization;
+    using Lattice.SDUI.Registry;
     using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models;
     using Microsoft.AspNetCore.Components;
     using Microsoft.AspNetCore.Components.Forms;
@@ -9,59 +10,64 @@
 
     namespace Lattice.Shared.DesignSystem.Components.Select;
 
-    public partial class Selection<TValue> : InputBase<TValue>
+    [Lattice.SDUI.Registry.LatticeComponent(
+        Name = "Selection",
+        Description = "Selects an option from a list with form binding support.",
+        Category = "Forms",
+        Icon = "list-checks")]
+    public partial class Selection<TValue> : LatticeInputBase<TValue>
     {
         private readonly SelectState<TValue> _state = new();
 
-        [Parameter]
+        [Parameter, LatticeParameter("Provides the options available for selection.")]
         public IReadOnlyList<SelectOption<TValue>> Options { get; set; } = [];
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection label.")]
         public string? Label { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the placeholder shown when no option is selected.")]
         public string Placeholder { get; set; } = "Select an option";
 
-        [Parameter]
+        [Parameter, LatticeParameter("Displays helper text below the selection control.")]
         public string? HelperText { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection control's visual appearance.")]
         public SelectAppearance Appearance { get; set; } = SelectAppearance.Outline;
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection control's visual variant.")]
         public SelectVariant Variant { get; set; } = SelectVariant.Default;
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets how the selection control is presented within its context.")]
         public SelectPresentation Presentation { get; set; } = SelectPresentation.Standalone;
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection control's size.")]
         public SelectSize Size { get; set; } = SelectSize.Medium;
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection control's shape.")]
         public SelectShape Shape { get; set; } = SelectShape.Rounded;
 
-        [Parameter]
+        [Parameter, LatticeParameter("Prevents the selection control from being changed.")]
         public bool Disabled { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Marks the selection control as required.")]
         public bool Required { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Displays a control for clearing the current selection.")]
         public bool Clearable { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Adds CSS classes to the selection control.")]
         public string? Class { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets inline CSS styles on the selection control.")]
         public string? Style { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Sets the selection control's id.")]
         public string? Id { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Renders each option using a custom template.")]
         public RenderFragment<SelectOption<TValue>>? OptionTemplate { get; set; }
 
-        [Parameter]
+        [Parameter, LatticeParameter("Renders the selected value using a custom template.")]
         public RenderFragment<SelectOption<TValue>>? SelectedValueTemplate { get; set; }
         
         private readonly string _generatedId = $"select-{Guid.NewGuid():N}";

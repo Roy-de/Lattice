@@ -1,11 +1,11 @@
 ﻿@typeparam TValue
-@inherits Microsoft.AspNetCore.Components.Forms.InputBase<TValue>
-
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption
 @using Lattice.Shared.DesignSystem.Components.Menu.MenuOption.Models
 
 @namespace Lattice.Shared.DesignSystem.Components.Combobox
+
+@inherits Lattice.SDUI.Registry.LatticeInputBase<TValue>
 
 <div class="@RootClass" style="@Style" data-combobox>
 

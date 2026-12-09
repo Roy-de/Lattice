@@ -9,6 +9,7 @@
 @using Lattice.Shared.DesignSystem.Layout.CenterLayout.Models
 @using Lattice.Shared.DesignSystem.Layout.ContainerLayout
 @using Lattice.Shared.DesignSystem.Layout.ContainerLayout.Models
+@using Lattice.Shared.DesignSystem.Layout.OverlayLayout
 @using Lattice.Shared.DesignSystem.Layout.StackLayout
 @using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
 
@@ -21,11 +22,27 @@
            PaddingX="16px"
            PaddingY="24px">
 
-    <Lattice.Shared.DesignSystem.Layout.CenterLayout.Center 
-            HorizontalAlignment="CenterHorizontalAlignment.Center"
-            VerticalAlignment="CenterVerticalAlignment.Center"
-            Width="100%"
-            MinHeight="100sh">
+    <Lattice.Shared.DesignSystem.Layout.CenterLayout.Center
+        HorizontalAlignment="CenterHorizontalAlignment.Center"
+        VerticalAlignment="CenterVerticalAlignment.Center"
+        Width="100%"
+        MinHeight="100sh">
+        <Overlay>
+            <OverlayItem Layer="1"
+                         HorizontalAlignment="LayoutAlignment.Center"
+                         VerticalAlignment="LayoutAlignment.Center">
+
+                <Stack Direction="LayoutDirection.Vertical"
+                       AlignItems="LayoutAlignment.Center"
+                       Gap="16px">
+
+                    <Text Value="Welcome back"/>
+
+
+                </Stack>
+
+            </OverlayItem>
+        </Overlay>
 
         <Stack Direction="LayoutDirection.Vertical"
                AlignItems="LayoutAlignment.Stretch"
@@ -89,47 +106,52 @@
                     @* Email *@
 
                     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-                           @bind-Value="Credentials.Email"
-                           Label="Email address"
-                           Placeholder="Enter your email"
-                           Type="InputType.Email"
-                           Size="InputSize.Medium"
-                           LeadingIcon="mail"
-                           Required="true"
-                           Disabled="@IsSubmitting"
-                           Class="login-input" />
+                                                                        @bind-Value="Credentials.Email"
+                                                                        Label="Email address"
+                                                                        Placeholder="Enter your email"
+                                                                        Type="InputType.Email"
+                                                                        Size="InputSize.Medium"
+                                                                        LeadingIcon="mail"
+                                                                        Required="true"
+                                                                        Disabled="@IsSubmitting"
+                                                                        Class="login-input"/>
 
                     @* Password *@
 
                     <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-                           @bind-Value="Credentials.Password"
-                           Label="Password"
-                           Placeholder="Enter your password"
-                           Type="InputType.Password"
-                           Size="InputSize.Medium"
-                           LeadingIcon="lock"
-                           Required="true"
-                           Disabled="@IsSubmitting"
-                           Class="login-input" />
+                                                                        @bind-Value="Credentials.Password"
+                                                                        Label="Password"
+                                                                        Placeholder="Enter your password"
+                                                                        Type="InputType.Password"
+                                                                        Size="InputSize.Medium"
+                                                                        LeadingIcon="lock"
+                                                                        Required="true"
+                                                                        Disabled="@IsSubmitting"
+                                                                        Class="login-input"/>
 
                     @* Remember / forgot password *@
 
                     <Stack Direction="LayoutDirection.Horizontal"
                            AlignItems="LayoutAlignment.Center"
-                           JustifyContent="LayoutJustification.SpaceEvenly"
+                           JustifyContent="LayoutJustification.SpaceBetween"
                            Wrap="LayoutWrap.NoWrap"
+                           Sizing="LayoutSizing.Fill"
                            Gap="8px"
                            Class="login-options">
 
                         <Stack Direction="LayoutDirection.Horizontal"
                                AlignItems="LayoutAlignment.Center"
+                               AlignContent="LayoutContentAlignment.Start"
+                               AlignSelf="LayoutSelfAlignment.Center"
                                JustifyContent="LayoutJustification.Start"
                                Wrap="LayoutWrap.NoWrap"
-                               Gap="2px"
+                               Sizing="LayoutSizing.Hug"
+                               Gap="8px"
+                               Inline="true"
                                Class="remember-me-checkbox">
-                            <Checkbox 
-                                   @bind-Checked="RememberMe"
-                                   disabled="@IsSubmitting" />
+                            <Checkbox
+                                @bind-Checked="RememberMe"
+                                disabled="@IsSubmitting"/>
 
                             <Text Variant="TextVariant.Body3">Remember me</Text>
                         </Stack>
@@ -155,10 +177,10 @@
                     }
 
                     @* Submit *@
-                    <Container  Size="ContainerSize.Small"
-                                Centered="true"
-                                PaddingX="0px"
-                                PaddingY="20px">
+                    <Container Size="ContainerSize.Small"
+                               Centered="true"
+                               PaddingX="0px"
+                               PaddingY="20px">
 
                         <Buttons Label="Sign in"
                                  Type="submit"
@@ -170,8 +192,8 @@
                                  Loading="@IsSubmitting"
                                  LoadingText="Signing in..."
                                  Disabled="@IsSubmitting"
-                                 PreventDoubleClick="true" />
-                        </Container>
+                                 PreventDoubleClick="true"/>
+                    </Container>
 
                 </Stack>
 

@@ -6,6 +6,14 @@
 
 @namespace Lattice.Shared.DesignSystem.Components.Colors
 
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+@attribute [Lattice.SDUI.Registry.LatticeComponent(
+    Name = "PrimitivePalette",
+    Description = "Displays the tones in a primitive color family.",
+    Category = "Data Display",
+    Icon = "swatch-book")]
+
 <Stack Direction="LayoutDirection.Vertical" Gap="12px">
 
     <Stack Direction="LayoutDirection.Horizontal"
@@ -47,6 +55,6 @@
 </Stack>
 
 @code {
-[Parameter, EditorRequired]
+[Parameter, Lattice.SDUI.Registry.LatticeParameter("Provides the primitive color family whose tones are displayed."), EditorRequired]
 public ColorExplorerPrimitiveFamily Family { get; set; } = default!;
 }

@@ -1,0 +1,14 @@
+﻿@namespace Lattice.Shared.DesignSystem.Layout.ScrollAreaLayout
+
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="@RootClass"
+     style="@ComputedStyle"
+     tabindex="@TabIndex"
+     role="region"
+     aria-label="@AriaLabel"
+     @attributes="AdditionalAttributes">
+
+    @ChildContent
+
+</div>

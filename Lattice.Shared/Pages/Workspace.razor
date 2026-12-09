@@ -1,0 +1,51 @@
+﻿@page "/workspace"
+@using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Text
+@using Lattice.Shared.DesignSystem.Layout.AppShellLayout
+@using Lattice.Shared.DesignSystem.Layout.StackLayout
+@using Lattice.Shared.DesignSystem.Layout.StackLayout.Models
+
+<AppShell @bind-SidebarOpen="_sidebarOpen"
+          SidebarWidth="260px"
+          HeaderHeight="68px">
+
+    <Header>
+        <Stack Direction="LayoutDirection.Horizontal"
+               AlignItems="LayoutAlignment.Center"
+               Justification="LayoutJustification.SpaceBetween"
+               Width="100%"
+               Class="app-header">
+
+            <Buttons Appearance="ButtonAppearance.Ghost"
+                    OnClick="ToggleSidebar">
+                <Icon Name="menu" />
+            </Buttons>
+
+            <Text Variant="TextVariant.H4">
+                Lattice
+            </Text>
+
+            @* Global actions and account controls *@
+
+        </Stack>
+    </Header>
+
+    <Sidebar>
+        @* Your ContextMenu-based application navigation *@
+    </Sidebar>
+
+    <ChildContent>
+        @* Active page content *@
+    </ChildContent>
+
+</AppShell>
+
+@code {
+    private bool _sidebarOpen;
+
+    private void ToggleSidebar()
+    {
+        _sidebarOpen = !_sidebarOpen;
+    }
+}

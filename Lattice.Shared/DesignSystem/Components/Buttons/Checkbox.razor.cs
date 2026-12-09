@@ -1,9 +1,15 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-public partial class Checkbox : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Checkbox",
+    Description = "Captures a boolean choice with optional label and validation.",
+    Category = "Forms",
+    Icon = "square-check")]
+public partial class Checkbox : LatticeComponentBase, IAsyncDisposable
 {
     
     [Inject]
@@ -15,71 +21,72 @@ public partial class Checkbox : ComponentBase, IAsyncDisposable
     
     // Appearance
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox's visual variant.")]
     public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox's size.")]
     public ButtonSize Size { get; set; } = ButtonSize.Medium;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox's shape.")]
     public CheckboxShape Shape { get; set; } = CheckboxShape.Rounded;
 
     // Content
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox label.")]
     public string? Label { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom checkbox label content.")]
     public RenderFragment? ChildContent { get; set; }
 
     // State
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether the checkbox is checked.")]
     public bool Checked { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the checked state changes.")]
     public EventCallback<bool> CheckedChanged { get; set; }
 
     // Behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the checkbox from being changed.")]
     public bool Disabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Marks the checkbox as required.")]
     public bool Required { get; set; }
 
     // HTML form attributes
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox input's id.")]
     public string? Id { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox input's form field name.")]
     public string? Name { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the checkbox input's submitted value.")]
     public string? Value { get; set; }
 
     // Accessibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets an accessible label for the checkbox.")]
     public string? AccessibleLabel { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("References elements that describe the checkbox.")]
     public string? AriaDescribedBy { get; set; }
 
     // Customization
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the checkbox.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the checkbox.")]
     public string? Style { get; set; }
     
-    [Parameter]
+    [Parameter, LatticeParameter("Displays the checkbox in an indeterminate state when unchecked.")]
     public bool Indeterminate { get; set; }
     private bool IsIndeterminate => Indeterminate && !Checked;
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the checkbox input.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
     
     private string IconName => IsIndeterminate ? "minus" : "check";

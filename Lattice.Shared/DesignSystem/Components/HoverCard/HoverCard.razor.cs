@@ -1,11 +1,17 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using Lattice.Shared.DesignSystem.Components.HoverCard.Models;
 
 namespace Lattice.Shared.DesignSystem.Components.HoverCard;
 
-public partial class HoverCard :ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "HoverCard",
+    Description = "Reveals contextual content when its trigger is hovered or focused.",
+    Category = "Overlays",
+    Icon = "panel-top")]
+public partial class HoverCard :LatticeComponentBase, IAsyncDisposable
 {
     private ElementReference _rootElement;
     private ElementReference _triggerElement;
@@ -26,64 +32,65 @@ public partial class HoverCard :ComponentBase, IAsyncDisposable
 
     // Content
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the content that triggers the hover card.")]
     public RenderFragment? TriggerContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the hover card's panel content.")]
     public RenderFragment? ChildContent { get; set; }
 
     // Visibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether the hover card is open in controlled mode.")]
     public bool? Open { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the open state changes.")]
     public EventCallback<bool> OpenChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the initial open state in uncontrolled mode.")]
     public bool DefaultOpen { get; set; }
 
     // Behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the hover card from opening.")]
     public bool Disabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Closes the hover card when a click occurs outside it.")]
     public bool CloseOnOutsideClick { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Closes the hover card when the Escape key is pressed.")]
     public bool CloseOnEscape { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the delay in milliseconds before opening.")]
     public int OpenDelay { get; set; } = 300;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the delay in milliseconds before closing.")]
     public int CloseDelay { get; set; } = 150;
 
     // Positioning
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the preferred position of the hover card.")]
     public HoverCardPosition Position { get; set; }
         = HoverCardPosition.Auto;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the alignment of the hover card relative to its trigger.")]
     public HoverCardAlignment Alignment { get; set; }
         = HoverCardAlignment.Start;
 
     // Accessibility
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accessible label for the hover card.")]
     public string AriaLabel { get; set; } = "Additional information";
 
     // Styling
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the hover card root element.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the hover card root element.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the hover card root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private bool IsOpen => !Disabled && (Open ?? _internalOpen);

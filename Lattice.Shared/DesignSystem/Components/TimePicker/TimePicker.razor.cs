@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Components.Clock.Model;
 using Lattice.Shared.DesignSystem.Components.TimePicker.Model;
@@ -6,7 +7,12 @@ using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.TimePicker;
 
-public partial class TimePicker: IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "TimePicker",
+    Description = "Allows users to select a time.",
+    Category = "Forms",
+    Icon = "clock")]
+public partial class TimePicker: LatticeComponentBase, IAsyncDisposable
 {
     private TimeOnly? _selectedTime;
     private TimeRange? _selectedRange;
@@ -22,43 +28,44 @@ public partial class TimePicker: IAsyncDisposable
     // Parameters
     // ---------------------------------------------------------
 
-    [Parameter]
+    [Parameter, LatticeParameter("Selects single-time or time-range mode.")]
     public TimePickerMode Mode { get; set; } = TimePickerMode.Single;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether time is displayed in twelve-hour or twenty-four-hour format.")]
     public TimeFormat Format { get; set; } = TimeFormat.TwentyFourHour;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time in single-time mode.")]
     public TimeOnly? SelectedTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time changes.")]
     public EventCallback<TimeOnly?> SelectedTimeChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the selected time range.")]
     public TimeRange? SelectedRange { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the selected time range changes.")]
     public EventCallback<TimeRange?> SelectedRangeChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the minute increments available for selection.")]
     public int MinuteInterval { get; set; } = 5;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the earliest selectable time.")]
     public TimeOnly? MinTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the latest selectable time.")]
     public TimeOnly? MaxTime { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents time selection and interaction.")]
     public bool IsDisabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the time picker.")]
     public string Class { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the time picker.")]
     public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the time picker root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
     
     [Inject]

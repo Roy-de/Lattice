@@ -114,6 +114,7 @@
     
     <ItemGroup>
         <ProjectReference Include="..\Lattice.DesignSystem\Lattice.DesignSystem.csproj" />
+        <ProjectReference Include="..\Lattice.SDUI\Lattice.SDUI.csproj" />
     </ItemGroup>
     
     <ItemGroup>

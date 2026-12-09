@@ -1,4 +1,7 @@
-﻿<div class="@RootClass" style="@RootStyle" @attributes="AdditionalAttributes">
+﻿
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="@RootClass" style="@RootStyle" @attributes="AdditionalAttributes">
 
     @if (!string.IsNullOrWhiteSpace(Label))
     {

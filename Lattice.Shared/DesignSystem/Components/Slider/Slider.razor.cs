@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Slider.Model;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -6,7 +7,12 @@ using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Slider;
 
-public partial class Slider : ComponentBase, IAsyncDisposable
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "Slider",
+    Description = "Selects a numeric value within a defined range.",
+    Category = "Forms",
+    Icon = "sliders-horizontal")]
+public partial class Slider : LatticeComponentBase, IAsyncDisposable
 {
     private ElementReference _trackElement;
     private ElementReference _fillElement;
@@ -27,60 +33,61 @@ public partial class Slider : ComponentBase, IAsyncDisposable
 
     // Value
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the slider's current numeric value.")]
     public double Value { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Notifies when the slider value changes.")]
     public EventCallback<double> ValueChanged { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the minimum selectable value.")]
     public double Min { get; set; } = 0;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the maximum selectable value.")]
     public double Max { get; set; } = 100;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the increment between selectable values.")]
     public double Step { get; set; } = 1;
 
     // Appearance
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the slider label.")]
     public string? Label { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the slider.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets inline CSS styles on the slider.")]
     public string? Style { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether the current value is displayed.")]
     public bool ShowValue { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether the slider thumb grip is displayed.")]
     public bool ShowGrip { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the numeric format used to display the value.")]
     public string ValueFormat { get; set; } = "0";
 
     // Behavior
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the slider value from being changed.")]
     public bool Disabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Allows the slider value to be viewed but not changed.")]
     public bool ReadOnly { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Makes the slider fill its available width.")]
     public bool FullWidth { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets whether the slider is horizontal or vertical.")]
     public SliderOrientation Orientation { get; set; }
         = SliderOrientation.Horizontal;
     
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether markers are shown at step values.")]
     public bool ShowStepMarkers { get; set; } = true;
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the slider root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     // Computed state

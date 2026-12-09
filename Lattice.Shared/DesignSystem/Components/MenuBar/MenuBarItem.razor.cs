@@ -1,8 +1,14 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.MenuBar;
 
-public partial class MenuBarItem: ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "MenuBarItem",
+    Description = "Represents an item in a menu bar.",
+    Category = "Navigation",
+    Icon = "square-menu")]
+public partial class MenuBarItem: LatticeComponentBase
 {
     private readonly string _generatedId =
         $"menu-bar-item-{Guid.NewGuid():N}";
@@ -12,28 +18,28 @@ public partial class MenuBarItem: ComponentBase
     [CascadingParameter]
     public MenuBar? Owner { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the menu bar item's id.")]
     public string? Id { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the menu bar item's label.")]
     public string Label { get; set; } = string.Empty;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders custom content in the menu bar item trigger.")]
     public RenderFragment? TriggerContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Renders the menu bar item's menu content.")]
     public RenderFragment? ChildContent { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Prevents the menu bar item from being opened.")]
     public bool Disabled { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Determines whether a chevron is displayed on the trigger.")]
     public bool ShowChevron { get; set; } = true;
 
-    [Parameter]
+    [Parameter, LatticeParameter("Adds CSS classes to the menu bar item trigger.")]
     public string? Class { get; set; }
 
-    [Parameter]
+    [Parameter, LatticeParameter("Sets the accessible label for the item's menu.")]
     public string? MenuAriaLabel { get; set; }
 
     private bool IsOpen =>

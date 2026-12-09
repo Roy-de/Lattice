@@ -3,6 +3,8 @@
 @using Lattice.Shared.DesignSystem.Components.Icons
 @using Lattice.Shared.DesignSystem.Components.Menu.ContextMenu
 
+@inherits Lattice.SDUI.Registry.LatticeComponentBase
+
 <ContextMenu Open="@IsOpen"
              OpenChanged="HandleOpenChanged"
              Disabled="@Disabled"

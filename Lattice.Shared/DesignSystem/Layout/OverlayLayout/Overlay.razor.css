@@ -1,0 +1,12 @@
+﻿.lattice-overlay {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    isolation: isolate;
+
+    width: 100%;
+
+    min-width: 0;
+}

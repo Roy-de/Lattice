@@ -1,42 +1,49 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Lattice.SDUI.Registry;
+using Microsoft.AspNetCore.Components;
 using Lattice.Shared.DesignSystem.Layout.StackLayout.Models;
 
 namespace Lattice.Shared.DesignSystem.Layout.StackLayout;
 
-public partial class StackItem : ComponentBase
+[Lattice.SDUI.Registry.LatticeComponent(
+    Name = "StackItem",
+    Description = "Represents an item in a stack layout.",
+    Category = "Layout",
+    Icon = "rows-2")]
+public partial class StackItem : LatticeComponentBase
 {
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter("Renders the content inside the stack item.")] public RenderFragment? ChildContent { get; set; }
 
-    [Parameter] public string? Flex { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item's flex shorthand.")] public string? Flex { get; set; }
 
-    [Parameter] public double? FlexGrow { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item's flex-grow factor.")] public double? FlexGrow { get; set; }
 
-    [Parameter] public double? FlexShrink { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item's flex-shrink factor.")] public double? FlexShrink { get; set; }
 
-    [Parameter] public string? FlexBasis { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item's flex-basis.")] public string? FlexBasis { get; set; }
 
-    [Parameter] public LayoutSelfAlignment AlignSelf { get; set; }
+    [Parameter, LatticeParameter("Sets the item's alignment within the stack.")] public LayoutSelfAlignment AlignSelf { get; set; }
         = LayoutSelfAlignment.Auto;
 
-    [Parameter] public int? Order { get; set; }
+    [Parameter, LatticeParameter("Sets the item's order within the stack.")] public int? Order { get; set; }
 
-    [Parameter] public string? Width { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item width.")] public string? Width { get; set; }
 
-    [Parameter] public string? Height { get; set; }
+    [Parameter, LatticeParameter("Sets the stack item height.")] public string? Height { get; set; }
 
-    [Parameter] public string? MinWidth { get; set; }
+    [Parameter, LatticeParameter("Sets the minimum stack item width.")] public string? MinWidth { get; set; }
 
-    [Parameter] public string? MaxWidth { get; set; }
+    [Parameter, LatticeParameter("Sets the maximum stack item width.")] public string? MaxWidth { get; set; }
 
-    [Parameter] public string? MinHeight { get; set; }
+    [Parameter, LatticeParameter("Sets the minimum stack item height.")] public string? MinHeight { get; set; }
 
-    [Parameter] public string? MaxHeight { get; set; }
+    [Parameter, LatticeParameter("Sets the maximum stack item height.")] public string? MaxHeight { get; set; }
 
-    [Parameter] public string? Class { get; set; }
+    [Parameter, LatticeParameter("Adds CSS classes to the stack item.")] public string? Class { get; set; }
 
-    [Parameter] public string? Style { get; set; }
+    [Parameter, LatticeParameter("Sets inline CSS styles on the stack item.")] public string? Style { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
+    [LatticeParameter("Passes unmatched attributes to the stack item root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string RootClass =>
