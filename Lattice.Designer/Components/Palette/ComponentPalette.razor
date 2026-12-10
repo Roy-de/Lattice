@@ -1,0 +1,78 @@
+﻿@using Lattice.SDUI.Service
+@using Lattice.Shared.DesignSystem.Components.Icons
+@namespace Lattice.Designer.Components.Palette
+
+@inject ComponentRegistry Registry
+
+<div class="component-palette">
+
+    <div class="component-palette__search">
+        <input
+            type="search"
+            placeholder="Search components..."
+            aria-label="Search components"
+            @bind="_searchText"
+            @bind:event="oninput" />
+    </div>
+
+    @if (FilteredGroups.Count() == 0)
+    {
+    <div class="component-palette__empty">
+        No components found.
+    </div>
+    }
+    else
+    {
+    @foreach (var group in FilteredGroups)
+    {
+    <section class="component-palette__group" @key="group.Key">
+
+        <div class="component-palette__group-title">
+            @group.Key
+            <span>@group.Count()</span>
+        </div>
+
+        <div class="component-palette__items">
+            @foreach (var component in group)
+            {
+            <button
+                type="button"
+                class="component-palette__item"
+                title="@component.Description"
+                @key="component.Name"
+                @onclick="() => SelectComponent(component)">
+
+                            <span class="component-palette__item-icon">
+                                @if (!string.IsNullOrWhiteSpace(component.Icon))
+                                {
+                                    <Icon Name="@component.Icon"></Icon>
+                                }
+                                else
+                                {
+                                <span>@GetInitials(component.Name)</span>
+                                }
+                            </span>
+
+                <span class="component-palette__item-details">
+                                <span class="component-palette__item-name">
+                                    @component.Name
+                                </span>
+
+                    @if (!string.IsNullOrWhiteSpace(component.Description))
+                    {
+                    <span class="component-palette__item-description">
+                                        @component.Description
+                                    </span>
+                    }
+                            </span>
+
+                <span class="component-palette__item-add">+</span>
+            </button>
+            }
+        </div>
+
+    </section>
+    }
+    }
+
+</div>

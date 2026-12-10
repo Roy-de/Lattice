@@ -1,0 +1,39 @@
+﻿@namespace Lattice.Designer.Components.Hierarchy
+
+<div class="component-hierarchy">
+
+    @if (DesignerState.CurrentScreen is { } screen)
+    {
+        <div class="component-hierarchy__screen">
+            <div class="component-hierarchy__screen-icon">
+                <span>S</span>
+            </div>
+
+            <div class="component-hierarchy__screen-details">
+                <span class="component-hierarchy__screen-name">
+                    @screen.Name
+                </span>
+
+                <span class="component-hierarchy__screen-type">
+                    Screen
+                </span>
+            </div>
+        </div>
+
+        <div class="component-hierarchy__tree">
+            <ComponentHierarchyItem
+                Node="screen.Root"
+                SelectedComponentId="DesignerState.SelectedComponentId"
+                OnSelected="SelectComponent"
+                Depth="0" />
+        </div>
+    }
+    else
+    {
+        <div class="component-hierarchy__empty">
+            <span>No screen created</span>
+            <span>Create a screen to view its component tree.</span>
+        </div>
+    }
+
+</div>

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Lattice.Shared.DesignSystem.Components.Text;
 
-[Lattice.SDUI.Registry.LatticeComponent(
+[LatticeComponent(
     Name = "Text",
     Description = "Renders text with design-system typography options.",
     Category = "Typography",
@@ -24,7 +24,7 @@ public partial class Text : LatticeComponentBase
 
     // Content
 
-    [Parameter, LatticeParameter("Sets the text value to render.")]
+    [Parameter, LatticeParameter("Sets the text content to render.")]
     public string? Value { get; set; }
 
     [Parameter, LatticeParameter("Renders the text content.")]

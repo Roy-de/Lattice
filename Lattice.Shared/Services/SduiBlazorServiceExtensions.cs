@@ -1,4 +1,5 @@
-﻿using Lattice.Shared.Rendering;
+﻿using Lattice.SDUI.Definitions.Actions;
+using Lattice.Shared.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Lattice.Shared.Services;
@@ -10,6 +11,8 @@ public static class SduiBlazorServiceExtensions
     {
         services.AddSingleton<ComponentTypeResolver>();
         services.AddSingleton<ComponentParameterConverter>();
+        services.AddSingleton<ComponentSlotRenderer>();
+        services.AddSingleton<SduiActionDispatcher>();
 
         return services;
     }

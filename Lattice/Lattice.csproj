@@ -99,6 +99,7 @@
         <ProjectReference Include="..\Lattice.Shared\Lattice.Shared.csproj" />
         <ProjectReference Include="..\Lattice.DesignSystem\Lattice.DesignSystem.csproj" />
         <ProjectReference Include="..\Lattice.SDUI\Lattice.SDUI.csproj" />
+        <ProjectReference Include="..\Lattice.Designer\Lattice.Designer.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -10,8 +10,11 @@ namespace Lattice.Shared.DesignSystem.Components.Paragraph;
     Icon = "pilcrow")]
 public partial class Paragraph : LatticeComponentBase
 {
-    [Parameter, LatticeParameter("Renders the paragraph's required content."), EditorRequired]
-    public RenderFragment ChildContent { get; set; } = default!;
+    [Parameter, LatticeParameter("Sets the paragraph text content.")]
+    public string? Value { get; set; }
+
+    [Parameter, LatticeParameter("Renders custom Blazor content inside the paragraph.")]
+    public RenderFragment? ChildContent { get; set; }
 
     [Parameter, LatticeParameter("Sets the paragraph's text size.")]
     public ParagraphSize Size { get; set; } = ParagraphSize.Medium;

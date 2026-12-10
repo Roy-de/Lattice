@@ -1,0 +1,30 @@
+﻿@using Microsoft.AspNetCore.Components.Routing
+@using Lattice.Shared.Layout
+@using Lattice.Designer
+@using Lattice.Shared
+<Bootstrapper>
+    <Router AppAssembly="@typeof(App).Assembly"
+            AdditionalAssemblies="@AdditionalAssemblies" >
+
+        <Found Context="routeData">
+            <RouteView RouteData="@routeData"DefaultLayout="@typeof(MainLayout)" />
+            <FocusOnNavigate RouteData="@routeData"Selector="h1" />
+        </Found>
+
+        <NotFound>
+            <LayoutView Layout="@typeof(MainLayout)">
+                <h1>Page not found</h1>
+            </LayoutView>
+        </NotFound>
+
+    </Router>
+</Bootstrapper>
+
+@code {
+    private static readonly System.Reflection.Assembly[]
+        AdditionalAssemblies =
+        [
+            typeof(Shared.Pages.Home).Assembly,
+            typeof(DesignerAssemblyMarker).Assembly
+        ];
+}

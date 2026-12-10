@@ -1,0 +1,203 @@
+﻿.property-inspector {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    color: var(--content-primary);
+}
+
+.property-inspector__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 240px;
+    padding: 24px;
+    text-align: center;
+}
+
+.property-inspector__empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    color: var(--content-secondary);
+    font-size: 22px;
+}
+
+.property-inspector__empty-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.property-inspector__empty-description {
+    max-width: 220px;
+    color: var(--content-tertiary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.property-inspector__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--surface-primary);
+}
+
+.property-inspector__component-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid var(--surface-primary);
+    border-radius: 9px;
+    background: var(--surface-secondary);
+    color: var(--content-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.property-inspector__component-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.property-inspector__component-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.property-inspector__component-description {
+    color: var(--content-tertiary);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.property-inspector__section {
+    padding: 16px;
+    border-bottom: 1px solid var(--surface-primary);
+}
+
+.property-inspector__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    color: var(--content-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.property-inspector__section-count {
+    color: var(--content-tertiary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.property-inspector__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.property-inspector__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.property-inspector__label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--content-secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.property-inspector__required {
+    color: var(--content-accent);
+}
+
+.property-inspector__input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--surface-primary);
+    border-radius: 6px;
+    outline: none;
+    background: var(--surface-primary);
+    color: var(--content-primary);
+    font: inherit;
+    font-size: 12px;
+    transition: border-color 120ms ease;
+}
+
+.property-inspector__input:focus {
+    border-color: var(--content-accent);
+}
+
+.property-inspector__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--content-secondary);
+    font-size: 12px;
+}
+
+.property-inspector__checkbox input {
+    accent-color: var(--content-accent);
+}
+
+.property-inspector__hint {
+    color: var(--content-tertiary);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.property-inspector__unsupported {
+    padding: 9px 10px;
+    border: 1px dashed var(--surface-primary);
+    border-radius: 6px;
+    color: var(--content-tertiary);
+    font-size: 11px;
+}
+
+.property-inspector__no-properties {
+    color: var(--content-tertiary);
+    font-size: 12px;
+}
+
+.property-inspector__metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.property-inspector__metadata-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--content-tertiary);
+    font-size: 11px;
+}
+
+.property-inspector__metadata-row span:last-child {
+    overflow: hidden;
+    color: var(--content-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

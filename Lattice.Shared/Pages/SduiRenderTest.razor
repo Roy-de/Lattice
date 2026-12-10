@@ -16,7 +16,7 @@
 
     @if (_node is not null)
     {
-        <SduiComponent Node="_node" />
+        <SduiComponent Node="_node"/>
     }
 </div>
 
@@ -28,9 +28,8 @@
         var stack = Registry.Get("Stack");
         var button = Registry.Get("Button");
 
-        var contentParameter = stack.Parameters.FirstOrDefault(
-            p => p.Kind == ComponentParameterKind.Content &&
-                 p.ParameterType == typeof(RenderFragment));
+        var contentParameter = stack.Parameters.FirstOrDefault(p => p.Kind == ComponentParameterKind.Content &&
+                                                                    p.ParameterType == typeof(RenderFragment));
 
         if (contentParameter is null)
         {
@@ -56,6 +55,20 @@
                     ["Appearance"] = JsonValue.Create(appearance),
                     ["Size"] = JsonValue.Create("Medium"),
                     ["Shape"] = JsonValue.Create("Pill")
+                },
+
+                Events = new()
+                {
+                    ["OnClick"] = new ComponentEventDefinition
+                    {
+                        Action = "ShowMessage",
+
+                        Parameters = new JsonObject
+                        {
+                            ["message"] = JsonValue.Create(
+                                "Changes saved successfully.")
+                        }
+                    }
                 }
             };
         }
@@ -105,4 +118,5 @@
             }
         };
     }
+
 }

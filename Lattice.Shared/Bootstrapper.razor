@@ -55,8 +55,7 @@
     {
         try
         {
-            Logger.LogInformation(
-                "Starting Lattice resource initialization");
+            Logger.LogInformation("Starting Lattice resource initialization");
 
             await ColorInitializer.InitializeAsync();
 
@@ -66,37 +65,7 @@
 
             _resourcesInitialized = true;
 
-            Logger.LogInformation(
-                "Lattice resource initialization completed");
-
-            /*var scanner = new ComponentScanner();
-
-            var registry = new ComponentRegistry();
-
-            registry.RegisterAssembly(scanner, typeof(LatticeComponentsAssemblyMarker).Assembly);
-
-            var assembly = typeof(LatticeComponentsAssemblyMarker).Assembly;
-
-            Console.WriteLine($"Assembly: {assembly.FullName}");*/
-
-            /*
-            foreach (var component in registry.GetAll())
-            {
-                Console.WriteLine($"--------------------------{component.Name}-----------------------------");
-                Console.WriteLine($"{component.Name} ({component.Kind})");
-
-                Console.WriteLine(component.Description);
-
-                foreach (var parameter in component.Parameters)
-                {
-                    Console.WriteLine($"  {parameter.Name}: {parameter.ParameterType.Name}");
-
-                    Console.WriteLine($"  Kind: {parameter.Kind}");
-
-                    Console.WriteLine($"  Description: {parameter.Description}");
-                }
-            }
-            */
+            Logger.LogInformation("Lattice resource initialization completed");
 
         }
         

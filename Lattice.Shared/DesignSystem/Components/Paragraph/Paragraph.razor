@@ -5,5 +5,12 @@
 <p class="@RootClass"
    style="@RootStyle"
    @attributes="AdditionalAttributes">
-    @ChildContent
+    @if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else
+    {
+        @Value
+    }
 </p>

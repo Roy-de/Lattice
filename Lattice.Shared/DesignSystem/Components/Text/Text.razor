@@ -90,10 +90,14 @@
             }
         }
 
-        if (ChildContent is not null)
-            builder.AddContent(sequence++, ChildContent);
-        else
+        if (Value is not null)
+        {
             builder.AddContent(sequence++, Value);
+        }
+        else if (ChildContent is not null)
+        {
+            builder.AddContent(sequence++, ChildContent);
+        }
 
         builder.CloseElement();
     };

@@ -1,0 +1,160 @@
+﻿@namespace Lattice.Designer.Components.Inspector
+
+@using Lattice.SDUI.Registry.Models
+@using Lattice.SDUI.Definitions.Components
+
+<div class="property-inspector">
+    @if (_selectedNode is null || _selectedDescriptor is null)
+    {
+    <div class="property-inspector__empty">
+        <div class="property-inspector__empty-icon">◇</div>
+        <span class="property-inspector__empty-title">
+                No component selected
+            </span>
+        <span class="property-inspector__empty-description">
+                Select a component on the canvas or in the hierarchy
+                to inspect its properties.
+            </span>
+    </div>
+    }
+    else
+    {
+    <div class="property-inspector__header">
+        <div class="property-inspector__component-icon">
+            @GetInitials(_selectedNode.Component)
+        </div>
+
+        <div class="property-inspector__component-details">
+                <span class="property-inspector__component-name">
+                    @_selectedNode.Component
+                </span>
+            <span class="property-inspector__component-description">
+                    @_selectedDescriptor.Description
+                </span>
+        </div>
+    </div>
+
+    <div class="property-inspector__section">
+        <div class="property-inspector__section-header">
+            <span>Properties</span>
+            <span class="property-inspector__section-count">
+                    @EditableParameters.Count()
+                </span>
+        </div>
+
+        @if (!EditableParameters.Any())
+        {
+        <div class="property-inspector__no-properties">
+            This component has no editable properties.
+        </div>
+        }
+        else
+        {
+        <div class="property-inspector__fields">
+            @foreach (var parameter in EditableParameters)
+            {
+            <div class="property-inspector__field"
+                 @key="parameter.Name">
+
+                <label class="property-inspector__label">
+                    @parameter.Name
+
+                    @if (parameter.IsRequired)
+                    {
+                    <span class="property-inspector__required">*</span>
+                    }
+                </label>
+
+                @if (IsBoolean(parameter))
+                {
+                <label class="property-inspector__checkbox">
+                    <input type="checkbox"
+                           checked="@GetBooleanValue(parameter)"
+                           @onchange="args => UpdateProperty(
+                                               parameter,
+                                               args.Value?.ToString())" />
+
+                    <span>
+                                        @GetBooleanValue(parameter)
+                                    </span>
+                </label>
+                }
+                else if (parameter.IsEnum)
+                {
+                <select class="property-inspector__input"
+                        value="@GetPropertyText(parameter)"
+                        @onchange="args => UpdateProperty(
+                                            parameter,
+                                            args.Value?.ToString())">
+
+                    @if (!parameter.IsRequired)
+                    {
+                    <option value="">Default</option>
+                    }
+
+                    @foreach (var option in parameter.Options)
+                    {
+                    <option value="@option">
+                        @option
+                    </option>
+                    }
+                </select>
+                }
+                else if (IsNumeric(parameter))
+                {
+                <input class="property-inspector__input"
+                       type="number"
+                       value="@GetPropertyText(parameter)"
+                       @onchange="args => UpdateProperty(
+                                           parameter,
+                                           args.Value?.ToString())" />
+                }
+                else if (IsString(parameter))
+                {
+                <input class="property-inspector__input"
+                       type="text"
+                       value="@GetPropertyText(parameter)"
+                       @onchange="args => UpdateProperty(
+                                           parameter,
+                                           args.Value?.ToString())" />
+                }
+                else
+                {
+                <div class="property-inspector__unsupported">
+                    @parameter.ParameterType.Name
+                </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(parameter.Description))
+                {
+                <span class="property-inspector__hint">
+                                    @parameter.Description
+                                </span>
+                }
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="property-inspector__section">
+        <div class="property-inspector__section-header">
+            <span>Component information</span>
+        </div>
+
+        <div class="property-inspector__metadata">
+            <div class="property-inspector__metadata-row">
+                <span>Component ID</span>
+                <span title="@_selectedNode.Id">
+                        @ShortenId(_selectedNode.Id)
+                    </span>
+            </div>
+
+            <div class="property-inspector__metadata-row">
+                <span>Category</span>
+                <span>@_selectedDescriptor.Category</span>
+            </div>
+        </div>
+    </div>
+    }
+</div>

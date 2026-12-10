@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Text.Json.Nodes;
+using Lattice.Designer.Services;
 using Lattice.SDUI.Definitions;
+using Lattice.SDUI.Definitions.Actions;
 using Lattice.SDUI.Definitions.Components;
 using Lattice.SDUI.Service;
 using Lattice.SDUI.Validation;
@@ -33,7 +35,8 @@ public static class MauiProgram
         
         builder.Services.AddLatticeSDUI();
         builder.Services.AddLatticeSduiBlazor();
-        
+        builder.Services.AddLatticeDesigner();
+        builder.Services.AddSingleton<ISduiActionHandler, ShowMessageActionHandler>();
 
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();
@@ -72,6 +75,15 @@ public static class MauiProgram
             
             var registry = app.Services.GetRequiredService<ComponentRegistry>();
             var validator = app.Services.GetRequiredService<ScreenDefinitionValidator>();
+            
+            var stack = registry.Get("Stack");
+
+            foreach (var parameter in stack.Parameters)
+            {
+                Debug.WriteLine(
+                    $"[SDUI SLOT] Stack.{parameter.Name}: " +
+                    $"{parameter.ParameterType.Name} ({parameter.Kind})");
+            }
 
             Debug.WriteLine($"[SDUI] Registered components: {registry.GetAll().Count()}");
             Debug.WriteLine($"[SDUI] Validator resolved: {validator.GetType().FullName}");

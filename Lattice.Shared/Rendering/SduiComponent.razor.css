@@ -1,0 +1,8 @@
+﻿.sdui-designer-node {
+    display: contents;
+}
+
+.sdui-designer-node--selected > * {
+    outline: 2px solid var(--content-accent);
+    outline-offset: 3px;
+}

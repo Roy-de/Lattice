@@ -1,0 +1,74 @@
+﻿@namespace Lattice.Designer.Components.Hierarchy
+
+@using Lattice.SDUI.Definitions.Components
+
+<div class="component-hierarchy-item">
+
+    <div class="component-hierarchy-item__row"
+         style="@($"--tree-depth: {Depth}")">
+
+        @if (HasChildren)
+        {
+            <button
+                type="button"
+                class="component-hierarchy-item__toggle"
+                aria-label="@(_isExpanded ? "Collapse" : "Expand")"
+                @onclick="ToggleExpanded">
+                <span class="@(_isExpanded ? "expanded" : "")">›</span>
+            </button>
+        }
+        else
+        {
+            <span class="component-hierarchy-item__toggle-placeholder"></span>
+        }
+
+        <button
+            type="button"
+            class="@GetRowClass()"
+            @onclick="() => OnSelected.InvokeAsync(Node.Id)"
+            title="@($"{Node.Component} — {Node.Id}")">
+
+            <span class="component-hierarchy-item__icon">
+                @GetInitials(Node.Component)
+            </span>
+
+            <span class="component-hierarchy-item__name">
+                @Node.Component
+            </span>
+
+        </button>
+
+    </div>
+
+    @if (HasChildren && _isExpanded)
+    {
+        <div class="component-hierarchy-item__children">
+
+            @foreach (var slot in Node.Slots.Where(
+                slot => slot.Value.Children.Count > 0))
+            {
+                <div class="component-hierarchy-item__slot"
+                     @key="slot.Key">
+
+                    <div class="component-hierarchy-item__slot-name"
+                         style="@($"--tree-depth: {Depth + 1}")">
+                        @slot.Key
+                    </div>
+
+                    @foreach (var child in slot.Value.Children)
+                    {
+                        <ComponentHierarchyItem
+                            @key="child.Id"
+                            Node="child"
+                            SelectedComponentId="SelectedComponentId"
+                            OnSelected="OnSelected"
+                            Depth="@(Depth + 2)" />
+                    }
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

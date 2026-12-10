@@ -7,12 +7,12 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Lattice.Shared.DesignSystem.Components.Input;
 
-[Lattice.SDUI.Registry.LatticeComponent(
-    Name = "Input",
+[LatticeComponent(
+    Name = "InputC",
     Description = "Captures a single-line value with configurable appearance and validation.",
     Category = "Forms",
     Icon = "text-cursor-input")]
-public partial class Input<TValue>: LatticeInputBase<TValue>
+public partial class InputC<TValue>: LatticeInputBase<TValue>
 {
     protected InputState State { get; } = new();
 

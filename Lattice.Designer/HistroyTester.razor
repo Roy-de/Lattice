@@ -1,0 +1,93 @@
+﻿@page "/history-tester"
+
+@using System.Text.Json.Nodes
+@using Lattice.Designer.Documents.Interfaces
+@using Lattice.Designer.History.Interfaces
+@using Lattice.Designer.Operations
+@using Lattice.Designer.State.Interface
+@using Lattice.SDUI.Definitions
+@using Lattice.SDUI.Definitions.Components
+@using Lattice.SDUI.Service
+
+@inject IDesignerState DesignerState
+@inject IDesignerHistory History
+@inject ComponentRegistry Registry
+@inject IDesignerDocumentService DocumentService
+@implements IDisposable
+
+<button @onclick="AddButton">Add Button</button>
+
+<button @onclick="History.Undo" disabled="@(!History.CanUndo)">
+    Undo
+</button>
+
+<button @onclick="History.Redo" disabled="@(!History.CanRedo)">
+    Redo
+</button>
+
+<button @onclick="ExportScreen">
+    Export Screen
+</button>
+
+<p>Screen: @DesignerState.CurrentScreen?.Name</p>
+<p>Selected: @DesignerState.SelectedComponentId</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        var screen = new ScreenDefinition
+        {
+            Id = Guid.NewGuid().ToString("N"),
+            Name = "Untitled Screen",
+            Root = new ComponentNode
+            {
+                Id = "root",
+                Component = "Stack"
+            }
+        };
+
+        DocumentService.Open(screen);
+    }
+    
+    private void OnStateChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void OnHistoryChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        DesignerState.StateChanged -= OnStateChanged;
+        History.HistoryChanged -= OnHistoryChanged;
+    }
+
+    private void AddButton()
+    {
+        var operation = new AddComponentOperation(
+            DesignerState,
+            Registry,
+            "root",
+            "ChildContent",
+            new ComponentNode
+            {
+                Id = Guid.NewGuid().ToString("N"),
+                Component = "Button",
+                Properties = new()
+                {
+                    ["Label"] = JsonValue.Create("New Button")
+                }
+            });
+        History.Execute(operation);
+    }
+    
+   
+
+    public async Task ExportScreen()
+    {
+        Console.WriteLine(DocumentService.ExportJson());
+    }
+}

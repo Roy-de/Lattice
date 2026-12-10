@@ -1,0 +1,89 @@
+﻿@using Lattice.Designer.Components.Canvas
+@using Lattice.Designer.Components.Hierarchy
+@using Lattice.Designer.Components.Inspector
+@using Lattice.Designer.Components.Palette
+@namespace Lattice.Designer.Components.Workspace
+
+<div class="designer-workspace">
+
+    <header class="designer-workspace__toolbar">
+        <div class="designer-workspace__brand">
+            <span class="designer-workspace__brand-name">
+                Lattice
+            </span>
+
+            <span class="designer-workspace__brand-divider"></span>
+            <button
+                class="designer-workspace__action"
+                @onclick="CreateNewScreen">
+                New Screen
+            </button>
+            <span class="designer-workspace__document-name">
+                @DocumentService.CurrentDesignerDocument?.Screen.Name
+            </span>
+        </div>
+
+        <div class="designer-workspace__actions">
+            <button
+                class="designer-workspace__action"
+                disabled="@(!History.CanUndo)"
+                @onclick="History.Undo">
+                Undo
+            </button>
+
+            <button
+                class="designer-workspace__action"
+                disabled="@(!History.CanRedo)"
+                @onclick="History.Redo">
+                Redo
+            </button>
+
+            <button
+                class="designer-workspace__action designer-workspace__action--primary"
+                @onclick="Export">
+                Export
+            </button>
+        </div>
+    </header>
+
+    <div class="designer-workspace__body">
+
+        <aside class="designer-workspace__sidebar">
+            <div class="designer-workspace__panel">
+                <div class="designer-workspace__panel-header">
+                    Components
+                </div>
+
+                <div class="designer-workspace__panel-content">
+                    <ComponentPalette OnComponentSelected="AddComponent"/>
+                </div>
+            </div>
+
+            <div class="designer-workspace__panel designer-workspace__panel--hierarchy">
+                <div class="designer-workspace__panel-header">
+                    Hierarchy
+                </div>
+
+                <div class="designer-workspace__panel-content">
+                    <ComponentHierarchy />
+                </div>
+            </div>
+        </aside>
+
+        <main class="designer-workspace__canvas">
+            <DesignerCanvas />
+        </main>
+
+        <aside class="designer-workspace__inspector">
+            <div class="designer-workspace__panel-header">
+                Properties
+            </div>
+
+            <div class="designer-workspace__panel-content">
+                <PropertyInspector />
+            </div>
+        </aside>
+
+    </div>
+
+</div>

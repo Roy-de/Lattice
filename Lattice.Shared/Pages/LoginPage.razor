@@ -4,6 +4,7 @@
 
 @using Lattice.Shared.DesignSystem.Components.Input.Model
 @using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Input
 @using Lattice.Shared.DesignSystem.Components.Paragraph
 @using Lattice.Shared.DesignSystem.Components.Text
 @using Lattice.Shared.DesignSystem.Layout.CenterLayout.Models
@@ -105,29 +106,29 @@
 
                     @* Email *@
 
-                    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-                                                                        @bind-Value="Credentials.Email"
-                                                                        Label="Email address"
-                                                                        Placeholder="Enter your email"
-                                                                        Type="InputType.Email"
-                                                                        Size="InputSize.Medium"
-                                                                        LeadingIcon="mail"
-                                                                        Required="true"
-                                                                        Disabled="@IsSubmitting"
-                                                                        Class="login-input"/>
+                    <InputC TValue="string"
+                            @bind-Value="Credentials.Email"
+                            Label="Email address"
+                            Placeholder="Enter your email"
+                            Type="InputType.Email"
+                            Size="InputSize.Medium"
+                            LeadingIcon="mail"
+                            Required="true"
+                            Disabled="@IsSubmitting"
+                            Class="login-input"/>
 
                     @* Password *@
 
-                    <Lattice.Shared.DesignSystem.Components.Input.Input TValue="string"
-                                                                        @bind-Value="Credentials.Password"
-                                                                        Label="Password"
-                                                                        Placeholder="Enter your password"
-                                                                        Type="InputType.Password"
-                                                                        Size="InputSize.Medium"
-                                                                        LeadingIcon="lock"
-                                                                        Required="true"
-                                                                        Disabled="@IsSubmitting"
-                                                                        Class="login-input"/>
+                    <InputC TValue="string"
+                            @bind-Value="Credentials.Password"
+                            Label="Password"
+                            Placeholder="Enter your password"
+                            Type="InputType.Password"
+                            Size="InputSize.Medium"
+                            LeadingIcon="lock"
+                            Required="true"
+                            Disabled="@IsSubmitting"
+                            Class="login-input"/>
 
                     @* Remember / forgot password *@
 

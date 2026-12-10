@@ -1,0 +1,120 @@
+﻿.designer-workspace {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--surface-primary);
+    color: var(--content-primary);
+}
+
+.designer-workspace__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--surface-primary);
+}
+
+.designer-workspace__brand,
+.designer-workspace__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.designer-workspace__brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.designer-workspace__brand-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border-primary);
+}
+
+.designer-workspace__document-name {
+    color: var(--content-secondary);
+    font-size: 13px;
+}
+
+.designer-workspace__action {
+    padding: 7px 12px;
+    border: 1px solid var(--border-primary);
+    border-radius: 6px;
+    background: var(--surface-secondary);
+    color: var(--content-primary);
+    cursor: pointer;
+}
+
+.designer-workspace__action:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.designer-workspace__action--primary {
+    background: var(--surface-accent);
+    color: var(--content-on-accent);
+    border-color: transparent;
+}
+
+.designer-workspace__body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.designer-workspace__sidebar,
+.designer-workspace__inspector {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--surface-primary);
+}
+
+.designer-workspace__sidebar {
+    border-right: 1px solid var(--border-primary);
+}
+
+.designer-workspace__inspector {
+    border-left: 1px solid var(--border-primary);
+}
+
+.designer-workspace__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+}
+
+.designer-workspace__panel--hierarchy {
+    border-top: 1px solid var(--border-primary);
+}
+
+.designer-workspace__panel-header {
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.designer-workspace__panel-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+}
+
+.designer-workspace__canvas {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    background: var(--surface-secondary);
+}

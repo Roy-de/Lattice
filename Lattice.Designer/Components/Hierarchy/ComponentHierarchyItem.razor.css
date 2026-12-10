@@ -1,0 +1,103 @@
+﻿.component-hierarchy-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.component-hierarchy-item__row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding-left: calc(var(--tree-depth) * 12px);
+}
+
+.component-hierarchy-item__toggle {
+    display: grid;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 26px;
+    place-items: center;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--content-secondary);
+    cursor: pointer;
+}
+
+.component-hierarchy-item__toggle:hover {
+    background: var(--surface-secondary);
+}
+
+.component-hierarchy-item__toggle span {
+    display: block;
+    font-size: 19px;
+    line-height: 1;
+    transition: transform 120ms ease;
+}
+
+.component-hierarchy-item__toggle span.expanded {
+    transform: rotate(90deg);
+}
+
+.component-hierarchy-item__toggle-placeholder {
+    flex: 0 0 20px;
+}
+
+.component-hierarchy-item__select {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--content-primary);
+    text-align: left;
+    cursor: pointer;
+}
+
+.component-hierarchy-item__select:hover {
+    background: var(--surface-secondary);
+}
+
+.component-hierarchy-item__select--active {
+    border-color: var(--content-accent);
+    background: var(--surface-secondary);
+}
+
+.component-hierarchy-item__icon {
+    display: grid;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 5px;
+    background: var(--surface-secondary);
+    color: var(--content-secondary);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.component-hierarchy-item__name {
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.component-hierarchy-item__slot {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.component-hierarchy-item__slot-name {
+    padding: 5px 8px 5px calc(20px + var(--tree-depth) * 12px);
+    color: var(--content-tertiary);
+    font-size: 10px;
+    font-weight: 600;
+}

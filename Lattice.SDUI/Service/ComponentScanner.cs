@@ -101,19 +101,18 @@ public sealed class ComponentScanner
         };
     }
 
-    private static IReadOnlyList<ComponentParameterDescriptor>
-        DiscoverParameters(Type componentType)
+    private static IReadOnlyList<ComponentParameterDescriptor> DiscoverParameters(Type componentType)
     {
         return componentType
             .GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Where(property =>
                 property.IsDefined(typeof(ParameterAttribute), inherit: true))
-            .Select(CreateParameterDescriptor)
+            .Select(property => CreateParameterDescriptor(componentType, property))
             .ToList();
     }
 
     private static ComponentParameterDescriptor
-        CreateParameterDescriptor(PropertyInfo property)
+        CreateParameterDescriptor(Type componentType, PropertyInfo property)
     {
         var parameter = property.GetCustomAttribute<ParameterAttribute>(
             inherit: true);
@@ -127,7 +126,7 @@ public sealed class ComponentScanner
 
         var effectiveType = underlyingType ?? type;
 
-        var kind = GetParameterKind(property, parameter!);
+        var kind = GetParameterKind(componentType, property, parameter!);
 
         var defaultValue = property
             .GetCustomAttribute<DefaultValueAttribute>()
@@ -155,6 +154,7 @@ public sealed class ComponentScanner
     }
 
     private static ComponentParameterKind GetParameterKind(
+        Type componentType,
         PropertyInfo property,
         ParameterAttribute parameter)
     {
@@ -173,10 +173,15 @@ public sealed class ComponentScanner
         if (typeof(EventCallback).IsAssignableFrom(type) ||
             type.IsGenericType &&
             type.GetGenericTypeDefinition() == typeof(EventCallback<>))
+        {
             return ComponentParameterKind.Event;
+        }
 
-        if (property.Name is "Value" or "ValueChanged" or "ValueExpression")
+        if (IsInputComponent(componentType) &&
+            property.Name is "Value" or "ValueChanged" or "ValueExpression")
+        {
             return ComponentParameterKind.Binding;
+        }
 
         return ComponentParameterKind.Property;
     }

@@ -2,7 +2,23 @@
 
 @if (_componentType is not null)
 {
-    <DynamicComponent
-        Type="_componentType"
-        Parameters="_parameters" />
+    @if (RenderContext?.IsDesignMode == true)
+    {
+        <div class="@GetDesignerNodeClass()"
+             data-component-id="@Node.Id"
+             @onclick="SelectNode"
+             @onclick:stopPropagation="true">
+
+            <DynamicComponent
+                Type="_componentType"
+                Parameters="_parameters" />
+
+        </div>
+    }
+    else
+    {
+        <DynamicComponent
+            Type="_componentType"
+            Parameters="_parameters" />
+    }
 }

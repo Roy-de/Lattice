@@ -201,6 +201,15 @@ public sealed class ScreenDefinitionValidator
 
                 continue;
             }
+            
+            if (slot.TextContent is not null &&
+                parameter.ParameterType != typeof(Microsoft.AspNetCore.Components.RenderFragment))
+            {
+                result.Add(
+                    "InvalidTextContent",
+                    slotPath,
+                    $"Parameter '{slotName}' does not support plain text content.");
+            }
 
             if (parameter.Role != ComponentParameterRole.Content)
             {

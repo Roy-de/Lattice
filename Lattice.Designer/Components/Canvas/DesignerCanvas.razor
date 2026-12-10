@@ -1,0 +1,29 @@
+﻿@namespace Lattice.Designer.Components.Canvas
+
+@using Lattice.Shared.Rendering
+
+
+<div class="designer-canvas">
+    @if (DesignerState.CurrentScreen is { } screen)
+    {
+        <CascadingValue Value="RenderContext">
+            <div class="designer-canvas__viewport">
+                <div class="designer-canvas__surface">
+                    <SduiComponent Node="screen.Root"/>
+                </div>
+            </div>
+        </CascadingValue>
+    }
+    else
+    {
+        <div class="designer-canvas__empty">
+            <div class="designer-canvas__empty-content">
+                <span class="designer-canvas__empty-icon">＋</span>
+                <span class="designer-canvas__empty-title">No screen to display</span>
+                <span class="designer-canvas__empty-description">
+                    Create a screen to begin designing.
+                </span>
+            </div>
+        </div>
+    }
+</div>

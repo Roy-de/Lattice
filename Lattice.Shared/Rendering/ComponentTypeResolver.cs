@@ -49,16 +49,27 @@ public sealed class ComponentTypeResolver
     private static Type InferValueType(ComponentNode node)
     {
         var valueProperty = node.Properties.FirstOrDefault(
-            x => x.Key.Equals("Value", StringComparison.OrdinalIgnoreCase));
+            x => x.Key.Equals(
+                "Value",
+                StringComparison.OrdinalIgnoreCase));
 
-        if (valueProperty.Value is null)
-        {
-            throw new InvalidOperationException(
-                $"Cannot infer the generic value type for component '{node.Component}'. " +
-                "Supply a non-null Value property.");
-        }
+        // Prefer the actual initial value when available.
+        if (valueProperty.Value is not null)
+            return InferType(valueProperty.Value);
 
-        return InferType(valueProperty.Value);
+        // Otherwise resolve from the component's declared input type.
+        var inputTypeProperty = node.Properties.FirstOrDefault(
+            x => x.Key.Equals(
+                "Type",
+                StringComparison.OrdinalIgnoreCase));
+
+        var inputType = inputTypeProperty.Value?.ToString();
+
+        return inputType?.Equals(
+            "Number",
+            StringComparison.OrdinalIgnoreCase) == true
+            ? typeof(decimal)
+            : typeof(string);
     }
 
     private static Type InferType(JsonNode value)

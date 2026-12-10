@@ -1,0 +1,256 @@
+﻿using System.Globalization;
+using System.Text.Json;
+using Lattice.Designer.History.Interfaces;
+using Lattice.Designer.Operations;
+using Lattice.Designer.Services;
+using Lattice.Designer.State.Interface;
+using Lattice.SDUI.Component;
+using Lattice.SDUI.Definitions.Components;
+using Lattice.SDUI.Registry.Models;
+using Lattice.SDUI.Service;
+using Microsoft.AspNetCore.Components;
+
+namespace Lattice.Designer.Components.Inspector;
+
+public partial class PropertyInspector : IDisposable
+{
+    [Inject]
+    public IDesignerState DesignerState { get; set; } = null!;
+
+    [Inject]
+    public IDesignerHistory History { get; set; } = null!;
+    
+    [Inject]
+    public ComponentTreeService ComponentTree { get; set; } = null!;
+
+    [Inject]
+    public ComponentRegistry Registry { get; set; } = null!;
+
+    private ComponentNode? _selectedNode;
+    private ComponentDescriptor? _selectedDescriptor;
+
+    private IEnumerable<ComponentParameterDescriptor> EditableParameters =>
+        _selectedDescriptor?.Parameters.Where(
+            parameter => parameter.Kind == ComponentParameterKind.Property)
+        ?? Enumerable.Empty<ComponentParameterDescriptor>();
+
+    protected override void OnInitialized()
+    {
+        DesignerState.StateChanged += HandleStateChanged;
+        RefreshSelection();
+    }
+
+    private void HandleStateChanged()
+    {
+        _ = InvokeAsync(() =>
+        {
+            RefreshSelection();
+            StateHasChanged();
+        });
+    }
+
+    private void RefreshSelection()
+    {
+        _selectedNode = null;
+        _selectedDescriptor = null;
+
+        var screen = DesignerState.CurrentScreen;
+        var selectedId = DesignerState.SelectedComponentId;
+
+        if (screen is null || string.IsNullOrWhiteSpace(selectedId))
+            return;
+
+        _selectedNode = ComponentTree.FindNode(screen.Root, selectedId);
+
+        if (_selectedNode is null)
+            return;
+
+        Registry.TryGet(_selectedNode.Component, out var descriptor);
+        _selectedDescriptor = descriptor;
+        
+        if (_selectedDescriptor is not null)
+        {
+            Console.WriteLine(
+                $"[INSPECTOR] Component: {_selectedDescriptor.Name}");
+
+            foreach (var parameter in _selectedDescriptor.Parameters)
+            {
+                Console.WriteLine(
+                    $"[INSPECTOR] Parameter: {parameter.Name}, " +
+                    $"Type: {parameter.ParameterType.Name}, " +
+                    $"Kind: {parameter.Kind}");
+            }
+        }
+    }
+
+    private void UpdateProperty(
+        ComponentParameterDescriptor parameter,
+        string? rawValue)
+    {
+        Console.WriteLine(
+            $"[INSPECTOR UPDATE] Component: {_selectedNode?.Component}, " +
+            $"Parameter: {parameter.Name}, " +
+            $"Value: {rawValue}");
+        if (_selectedNode is null)
+            return;
+
+        var targetType =
+            Nullable.GetUnderlyingType(parameter.ParameterType)
+            ?? parameter.ParameterType;
+
+        object? convertedValue;
+
+        try
+        {
+            convertedValue = ConvertValue(
+                rawValue,
+                parameter.ParameterType,
+                targetType);
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(
+                $"[INSPECTOR] Could not convert {parameter.Name}: " +
+                exception.Message);
+
+            return;
+        }
+
+        var jsonValue = convertedValue is null
+            ? null
+            : JsonSerializer.SerializeToNode(
+                convertedValue,
+                targetType);
+
+        var operation = new UpdateComponentPropertyOperation(
+            DesignerState,
+            _selectedNode.Id,
+            parameter.Name,
+            jsonValue);
+        Console.WriteLine(
+            $"[INSPECTOR UPDATE] Writing property: " +
+            $"{parameter.Name} = {jsonValue}");
+        History.Execute(operation);
+    }
+
+    private static object? ConvertValue(
+        string? rawValue,
+        Type declaredType,
+        Type targetType)
+    {
+        if (string.IsNullOrEmpty(rawValue))
+        {
+            if (Nullable.GetUnderlyingType(declaredType) is not null)
+                return null;
+
+            if (declaredType == typeof(string))
+                return string.Empty;
+
+            return null;
+        }
+
+        if (targetType == typeof(string))
+            return rawValue;
+
+        if (targetType == typeof(bool))
+            return bool.Parse(rawValue);
+
+        if (targetType.IsEnum)
+            return Enum.Parse(targetType, rawValue, ignoreCase: true);
+
+        if (IsNumericType(targetType))
+        {
+            return Convert.ChangeType(
+                rawValue,
+                targetType,
+                CultureInfo.InvariantCulture);
+        }
+
+        throw new NotSupportedException(
+            $"Property type '{targetType.Name}' is not supported yet.");
+    }
+
+    private string GetPropertyText(ComponentParameterDescriptor parameter)
+    {
+        if (_selectedNode is null)
+            return string.Empty;
+
+        if (_selectedNode.Properties.TryGetValue(
+                parameter.Name,
+                out var value))
+        {
+            return value?.ToString() ?? string.Empty;
+        }
+
+        return parameter.DefaultValue?.ToString() ?? string.Empty;
+    }
+
+    private bool GetBooleanValue(ComponentParameterDescriptor parameter)
+    {
+        var value = GetPropertyText(parameter);
+
+        return bool.TryParse(value, out var result) && result;
+    }
+
+    private static bool IsBoolean(ComponentParameterDescriptor parameter)
+    {
+        var type = Nullable.GetUnderlyingType(parameter.ParameterType)
+                   ?? parameter.ParameterType;
+
+        return type == typeof(bool);
+    }
+
+    private static bool IsNumeric(ComponentParameterDescriptor parameter)
+    {
+        var type = Nullable.GetUnderlyingType(parameter.ParameterType)
+                   ?? parameter.ParameterType;
+
+        return IsNumericType(type);
+    }
+
+    private static bool IsString(ComponentParameterDescriptor parameter)
+    {
+        var type = Nullable.GetUnderlyingType(parameter.ParameterType)
+                   ?? parameter.ParameterType;
+
+        return type == typeof(string);
+    }
+
+    private static bool IsNumericType(Type type)
+    {
+        return Type.GetTypeCode(type) switch
+        {
+            TypeCode.Byte => true,
+            TypeCode.SByte => true,
+            TypeCode.Int16 => true,
+            TypeCode.UInt16 => true,
+            TypeCode.Int32 => true,
+            TypeCode.UInt32 => true,
+            TypeCode.Int64 => true,
+            TypeCode.UInt64 => true,
+            TypeCode.Single => true,
+            TypeCode.Double => true,
+            TypeCode.Decimal => true,
+            _ => false
+        };
+    }
+
+    private static string GetInitials(string name)
+    {
+        return name.Length <= 2
+            ? name.ToUpperInvariant()
+            : name[..2].ToUpperInvariant();
+    }
+
+    private static string ShortenId(string id)
+    {
+        return id.Length > 12
+            ? $"{id[..8]}..."
+            : id;
+    }
+
+    public void Dispose()
+    {
+        DesignerState.StateChanged -= HandleStateChanged;
+    }
+}

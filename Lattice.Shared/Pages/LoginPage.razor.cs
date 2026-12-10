@@ -55,7 +55,7 @@ public partial class LoginPage : ComponentBase
                 return;
             }
 
-            Navigation.NavigateTo("/home");
+            Navigation.NavigateTo("/designer");
         }
         finally
         {
