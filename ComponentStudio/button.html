@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice Button Playground</title>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --surface-primary: #ffffff;
+    --surface-secondary: #f5f5f5;
+    --surface-tertiary: #ebebeb;
+
+    --content-primary: #202124;
+    --content-secondary: #62666d;
+
+    --border-subtle: #e5e5e5;
+    --border-strong: #d0d0d0;
+
+    --primary: #315f96;
+    --secondary: #789d4b;
+    --tertiary: #1e4a7a;
+    --accent: #e85d04;
+
+    --success: #378451;
+    --danger: #c74747;
+
+    --motion-fast: 140ms;
+    --motion-normal: 240ms;
+    --motion-slow: 360ms;
+
+    --ease-standard: cubic-bezier(.2, 0, 0, 1);
+    --ease-emphasized: cubic-bezier(.16, 1, .3, 1);
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+}
+
+/* =========================================================
+   ANIMATABLE CUSTOM PROPERTIES
+   ========================================================= */
+
+@property --variant-background {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #315f96;
+}
+
+@property --variant-foreground {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ffffff;
+}
+
+@property --gradient-start {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #315f96;
+}
+
+@property --gradient-end {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1e4a7a;
+}
+
+/* =========================================================
+   RESET AND PLAYGROUND
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #f4f5f7;
+    color: var(--content-primary);
+}
+
+.playground {
+    width: min(960px, 100%);
+    margin: auto;
+}
+
+.playground__header {
+    margin-bottom: 28px;
+}
+
+.playground__header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    letter-spacing: -.7px;
+}
+
+.playground__header p {
+    margin: 0;
+    color: var(--content-secondary);
+    font-size: 14px;
+}
+
+.preview {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    padding: 50px 30px;
+    margin-bottom: 20px;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #ffffff 0,
+            #fafafa 65%,
+            #f3f3f3 100%
+        );
+}
+
+.preview__stage {
+    display: grid;
+    place-items: center;
+    min-width: 150px;
+    min-height: 90px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 22px;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background: white;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.control label {
+    font-size: 12px;
+    font-weight: 650;
+    color: #666;
+}
+
+.control select,
+.control input[type="text"],
+.control input[type="color"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: white;
+
+    color: #202124;
+    font: inherit;
+}
+
+.control input[type="color"] {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.control input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+}
+
+.control__value {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--content-secondary);
+    font-size: 12px;
+}
+
+.control--wide {
+    grid-column: 1 / -1;
+}
+
+.control__hint {
+    color: #858585;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.control__check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.control__check input {
+    accent-color: var(--primary);
+}
+
+.control__section {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.control__section strong {
+    font-size: 13px;
+}
+
+.control__section span {
+    color: var(--content-secondary);
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .control--wide,
+    .control__section {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   BUTTON BASE
+   ========================================================= */
+
+.lattice-button {
+    --button-background: #315f96;
+    --button-foreground: #ffffff;
+    --button-border: transparent;
+
+    --button-shadow: #24476f;
+    --button-shadow-color: rgb(31 54 81 / 18%);
+
+    --button-custom-radius: 10px;
+    --button-radius: 10px;
+
+    --button-depth: 2px;
+    --button-shadow-blur: 7px;
+
+    --gradient-angle: 135deg;
+    --gradient-start: #315f96;
+    --gradient-end: #1e4a7a;
+
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 11px 19px;
+
+    border: 1px solid var(--button-border);
+    border-radius: var(--button-radius);
+
+    background-color: var(--button-background);
+    background-image: none;
+    color: var(--button-foreground);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.2;
+    letter-spacing: -.1px;
+
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transform: translateY(0) scale(1);
+
+    box-shadow: none;
+
+    transition:
+        background-color 260ms var(--ease-standard),
+        background-image 260ms var(--ease-standard),
+        color 260ms var(--ease-standard),
+        border-color 260ms var(--ease-standard),
+        border-radius 320ms var(--ease-emphasized),
+        filter 260ms var(--ease-standard),
+        transform 180ms var(--ease-emphasized),
+        opacity 180ms ease;
+}
+
+/* =========================================================
+   SIZES
+   ========================================================= */
+
+.lattice-button--small {
+    min-height: 34px;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.lattice-button--medium {
+    min-height: 42px;
+    padding: 11px 19px;
+    font-size: 14px;
+}
+
+.lattice-button--large {
+    min-height: 50px;
+    padding: 14px 24px;
+    font-size: 15px;
+}
+
+/* =========================================================
+   COLOR VARIANTS
+   ========================================================= */
+
+.lattice-button[data-variant="primary"] {
+    --variant-background: #315f96;
+    --variant-foreground: #ffffff;
+    --variant-border: #315f96;
+    --variant-shadow: #24476f;
+}
+
+.lattice-button[data-variant="secondary"] {
+    --variant-background: #789d4b;
+    --variant-foreground: #ffffff;
+    --variant-border: #789d4b;
+    --variant-shadow: #557a30;
+}
+
+.lattice-button[data-variant="tertiary"] {
+    --variant-background: #1e4a7a;
+    --variant-foreground: #ffffff;
+    --variant-border: #1e4a7a;
+    --variant-shadow: #123353;
+}
+
+.lattice-button[data-variant="accent"] {
+    --variant-background: #e85d04;
+    --variant-foreground: #ffffff;
+    --variant-border: #e85d04;
+    --variant-shadow: #ad4100;
+}
+
+.lattice-button[data-variant="neutral"] {
+    --variant-background: #34383e;
+    --variant-foreground: #ffffff;
+    --variant-border: #34383e;
+    --variant-shadow: #202328;
+}
+
+.lattice-button[data-variant="white"] {
+    --variant-background: #ffffff;
+    --variant-foreground: #25282d;
+    --variant-border: #dedfe2;
+    --variant-shadow: #aeb2b9;
+}
+
+.lattice-button[data-variant="success"] {
+    --variant-background: #378451;
+    --variant-foreground: #ffffff;
+    --variant-border: #378451;
+    --variant-shadow: #205d36;
+}
+
+.lattice-button[data-variant="danger"] {
+    --variant-background: #c74747;
+    --variant-foreground: #ffffff;
+    --variant-border: #c74747;
+    --variant-shadow: #8e2929;
+}
+
+/* =========================================================
+   APPEARANCES
+   ========================================================= */
+
+
+/* Solid */
+
+.lattice-button[data-appearance="solid"] {
+    --button-background: var(--variant-background);
+    --button-foreground: var(--variant-foreground);
+    --button-border: transparent;
+    --button-shadow: var(--variant-shadow);
+}
+
+/* Outline */
+
+.lattice-button[data-appearance="outline"] {
+    --button-background: transparent;
+    --button-foreground: var(--variant-background);
+    --button-border: var(--variant-border);
+    --button-shadow: var(--variant-shadow);
+}
+
+/* A restrained surface tint on hover.
+   The border remains visible. */
+
+.lattice-button[data-appearance="outline"]:hover:not(:disabled) {
+    --button-background: color-mix(
+        in srgb,
+        var(--variant-background) 6%,
+        transparent
+    );
+}
+
+/* Ghost */
+
+.lattice-button[data-appearance="ghost"] {
+    --button-background: transparent;
+    --button-foreground: var(--variant-background);
+    --button-border: transparent;
+    --button-shadow: var(--variant-shadow);
+}
+
+/* Ghost has no border.
+   Its hover state is distinguished by a slightly stronger
+   tinted surface. */
+
+.lattice-button[data-appearance="ghost"]:hover:not(:disabled) {
+    --button-background: color-mix(
+        in srgb,
+        var(--variant-background) 10%,
+        transparent
+    );
+}
+
+/* =========================================================
+   GRADIENT FILL
+   ========================================================= */
+
+/*
+   Gradients only apply to Solid appearance.
+   Outline and Ghost always remain transparent.
+*/
+
+.lattice-button[data-fill="solid"] {
+    background-image: none;
+}
+
+.lattice-button[data-fill="gradient"][data-appearance="solid"] {
+    background-image: linear-gradient(
+        var(--gradient-angle) in oklch,
+        var(--gradient-start),
+        var(--gradient-end)
+    );
+}
+
+/* =========================================================
+   ELEVATION
+   ========================================================= */
+
+/* Flat: no elevation. */
+
+.lattice-button[data-elevation="flat"] {
+    filter: none;
+}
+
+/*
+   Raised Solid:
+   1. Soft ambient shadow.
+   2. Variant-colored depth edge.
+
+   The second shadow creates the original physical depth.
+*/
+
+.lattice-button[data-elevation="raised"][data-appearance="solid"] {
+    filter:
+        drop-shadow(
+            0 1px 2px var(--button-shadow-color)
+        )
+        drop-shadow(
+            0 var(--button-depth) 0 var(--button-shadow)
+        );
+}
+
+/*
+   Raised Outline and Ghost:
+   Ambient shadow only.
+
+   No colored extrusion. This avoids the double-layer
+   appearance caused by combining a transparent surface
+   with a solid depth edge.
+*/
+
+.lattice-button[data-elevation="raised"][data-appearance="outline"],
+.lattice-button[data-elevation="raised"][data-appearance="ghost"] {
+    filter:
+        drop-shadow(
+            0 1px 2px var(--button-shadow-color)
+        )
+        drop-shadow(
+            0 4px var(--button-shadow-blur)
+            rgb(31 54 81 / 6%)
+        );
+}
+
+/* =========================================================
+   PRESS FEEDBACK
+   ========================================================= */
+
+.lattice-button:active:not(:disabled) {
+    transform: scale(.975);
+}
+
+/*
+   Solid buttons compress their depth when pressed.
+*/
+
+.lattice-button[data-elevation="raised"][data-appearance="solid"]:active:not(:disabled) {
+    transform: translateY(1px) scale(.985);
+    border-color: transparent;
+
+    filter:
+        /* drop-shadow(
+            0 1px 1px var(--button-shadow-color)
+        ) */
+        drop-shadow(
+            0 calc(var(--button-depth) - 2px) transparent
+        );
+}
+
+/*
+   Outline and Ghost retain their single ambient layer.
+*/
+
+.lattice-button[data-elevation="raised"][data-appearance="outline"]:active:not(:disabled),
+.lattice-button[data-elevation="raised"][data-appearance="ghost"]:active:not(:disabled) {
+    transform: scale(.975);
+
+    filter:
+        drop-shadow(
+            0 1px 1px var(--button-shadow-color)
+        );
+}
+
+/* =========================================================
+   SHAPE GEOMETRY
+   ========================================================= */
+
+.lattice-button[data-shape="rounded"] {
+    --button-radius: var(--button-custom-radius);
+}
+
+.lattice-button[data-shape="pill"] {
+    --button-radius: 999px;
+}
+
+.lattice-button[data-shape="square"] {
+    --button-radius: 0px;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.lattice-button:focus-visible {
+    outline: 3px solid color-mix(
+        in srgb,
+        var(--variant-background) 40%,
+        transparent
+    );
+
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
+
+.lattice-button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.lattice-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    width: 16px;
+    height: 16px;
+
+    transition:
+        transform 240ms var(--ease-emphasized);
+}
+
+.lattice-button__icon[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   RIPPLE
+   ========================================================= */
+
+.lattice-button {
+    overflow: hidden;
+}
+
+.lattice-button__ripple {
+    position: absolute;
+    z-index: 0;
+
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+
+    background: currentColor;
+    opacity: .16;
+
+    pointer-events: none;
+
+    transform: scale(0);
+    animation: button-ripple 520ms ease-out forwards;
+}
+
+.lattice-button__label,
+.lattice-button__icon {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes button-ripple {
+    to {
+        transform: scale(24);
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .lattice-button,
+    .lattice-button__icon {
+        transition: none !important;
+    }
+
+    .lattice-button__ripple {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="playground__header">
+        <h1>Lattice Button</h1>
+        <p>
+            Configure color, appearance, elevation,
+            gradients, geometry and corner roundness.
+        </p>
+    </header>
+
+    <section class="preview">
+        <div class="preview__stage">
+
+            <button
+                id="previewButton"
+                class="lattice-button lattice-button--medium"
+                type="button"
+                data-variant="primary"
+                data-appearance="solid"
+                data-elevation="flat"
+                data-shape="rounded"
+                data-fill="solid">
+
+                <span class="lattice-button__label">
+                    Continue
+                </span>
+
+                <span class="lattice-button__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         width="16"
+                         height="16"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="controls">
+
+        <!-- APPEARANCE -->
+
+        <div class="control__section">
+            <strong>Appearance</strong>
+            <span>Configure the button's visual treatment.</span>
+        </div>
+
+        <div class="control">
+            <label for="variant">Variant</label>
+            <select id="variant">
+                <option value="primary">Primary</option>
+                <option value="secondary">Secondary</option>
+                <option value="tertiary">Tertiary</option>
+                <option value="accent">Accent</option>
+                <option value="neutral">Neutral</option>
+                <option value="white">White</option>
+                <option value="success">Success</option>
+                <option value="danger">Danger</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="appearance">Appearance</label>
+            <select id="appearance">
+                <option value="solid">Solid</option>
+                <option value="outline">Outline</option>
+                <option value="ghost">Ghost</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="elevation">Elevation</label>
+            <select id="elevation">
+                <option value="flat">Flat</option>
+                <option value="raised">Level 1</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="size">Size</label>
+            <select id="size">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+            </select>
+        </div>
+
+        <!-- GRADIENT -->
+
+        <div class="control__section">
+            <strong>Fill and gradient</strong>
+            <span>Configure a solid fill or a two-color gradient.</span>
+        </div>
+
+        <div class="control">
+            <label for="fill">Fill style</label>
+            <select id="fill">
+                <option value="solid">Solid color</option>
+                <option value="gradient">Gradient</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="gradientAngle">Gradient direction</label>
+            <select id="gradientAngle">
+                <option value="0deg">Bottom to top</option>
+                <option value="45deg">Diagonal</option>
+                <option value="90deg">Left to right</option>
+                <option value="135deg" selected>Diagonal reverse</option>
+                <option value="180deg">Top to bottom</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="gradientStart">Gradient start</label>
+            <input
+                id="gradientStart"
+                type="color"
+                value="#315f96">
+        </div>
+
+        <div class="control">
+            <label for="gradientEnd">Gradient end</label>
+            <input
+                id="gradientEnd"
+                type="color"
+                value="#1e4a7a">
+        </div>
+
+        <div class="control__hint control--wide">
+            Gradients apply only to Solid appearance. Outline and Ghost remain transparent.
+        </div>
+
+        <!-- GEOMETRY -->
+
+        <div class="control__section">
+            <strong>Geometry</strong>
+            <span>Choose a shape and adjust its corner roundness.</span>
+        </div>
+
+        <div class="control">
+            <label for="shape">Button shape</label>
+            <select id="shape">
+                <option value="rounded">Rounded rectangle</option>
+                <option value="pill">Pill</option>
+                <option value="square">Square corner</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="radius">Corner roundness</label>
+
+            <div class="control__value">
+                <span>0px</span>
+                <strong id="radiusValue">10px</strong>
+                <span>30px</span>
+            </div>
+
+            <input
+                id="radius"
+                type="range"
+                min="0"
+                max="30"
+                value="10"
+                step="1">
+
+            <span class="control__hint">
+                Applies to rounded rectangle shapes.
+            </span>
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="control__section">
+            <strong>Content</strong>
+            <span>Configure the button's label and state.</span>
+        </div>
+
+        <div class="control">
+            <label for="label">Label</label>
+            <input id="label" type="text" value="Continue">
+        </div>
+
+        <div class="control">
+            <label for="icon">Icon</label>
+            <select id="icon">
+                <option value="arrow">Arrow right</option>
+                <option value="plus">Plus</option>
+                <option value="check">Check</option>
+                <option value="none">No icon</option>
+            </select>
+        </div>
+
+        <div class="control control--wide">
+            <label class="control__check">
+                <input type="checkbox" id="disabled">
+                Disabled
+            </label>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+/* =========================================================
+   PLAYGROUND REFERENCES
+   ========================================================= */
+
+const button = document.querySelector("#previewButton");
+
+const controls = {
+    variant: document.querySelector("#variant"),
+    appearance: document.querySelector("#appearance"),
+    elevation: document.querySelector("#elevation"),
+    size: document.querySelector("#size"),
+
+    fill: document.querySelector("#fill"),
+    gradientAngle: document.querySelector("#gradientAngle"),
+    gradientStart: document.querySelector("#gradientStart"),
+    gradientEnd: document.querySelector("#gradientEnd"),
+
+    shape: document.querySelector("#shape"),
+    radius: document.querySelector("#radius"),
+
+    label: document.querySelector("#label"),
+    icon: document.querySelector("#icon"),
+    disabled: document.querySelector("#disabled")
+};
+
+const radiusValue = document.querySelector("#radiusValue");
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+
+const icons = {
+    arrow: `
+        <svg viewBox="0 0 24 24"
+             width="16"
+             height="16"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+    `,
+
+    plus: `
+        <svg viewBox="0 0 24 24"
+             width="16"
+             height="16"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+    `,
+
+    check: `
+        <svg viewBox="0 0 24 24"
+             width="16"
+             height="16"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="m5 12 4 4L19 6"/>
+        </svg>
+    `
+};
+
+/* =========================================================
+   UPDATE BUTTON
+   ========================================================= */
+
+function updateButton() {
+    button.dataset.variant = controls.variant.value;
+    button.dataset.appearance = controls.appearance.value;
+    button.dataset.elevation = controls.elevation.value;
+    button.dataset.shape = controls.shape.value;
+    button.dataset.fill = controls.fill.value;
+
+    button.disabled = controls.disabled.checked;
+
+    /*
+       Use a separate custom-radius property.
+       Shape selectors remain in control of --button-radius.
+    */
+
+    button.style.setProperty(
+        "--button-custom-radius",
+        `${controls.radius.value}px`
+    );
+
+    radiusValue.textContent = `${controls.radius.value}px`;
+
+    /* Gradient */
+
+    button.style.setProperty(
+        "--gradient-start",
+        controls.gradientStart.value
+    );
+
+    button.style.setProperty(
+        "--gradient-end",
+        controls.gradientEnd.value
+    );
+
+    button.style.setProperty(
+        "--gradient-angle",
+        controls.gradientAngle.value
+    );
+
+    /* Size */
+
+    button.classList.remove(
+        "lattice-button--small",
+        "lattice-button--medium",
+        "lattice-button--large"
+    );
+
+    button.classList.add(
+        `lattice-button--${controls.size.value}`
+    );
+
+    /* Label */
+
+    button.querySelector(".lattice-button__label").textContent =
+        controls.label.value || "Button";
+
+    /* Icon */
+
+    const iconContainer = button.querySelector(
+        ".lattice-button__icon"
+    );
+
+    if (controls.icon.value === "none") {
+        iconContainer.hidden = true;
+        iconContainer.innerHTML = "";
+    } else {
+        iconContainer.hidden = false;
+        iconContainer.innerHTML = icons[controls.icon.value];
+    }
+}
+
+/* =========================================================
+   CONTROL EVENTS
+   ========================================================= */
+
+Object.values(controls).forEach(control => {
+    control.addEventListener("input", updateButton);
+    control.addEventListener("change", updateButton);
+});
+
+/* =========================================================
+   RIPPLE INTERACTION
+   ========================================================= */
+
+button.addEventListener("pointerdown", event => {
+    if (
+        button.disabled ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    const rect = button.getBoundingClientRect();
+
+    const ripple = document.createElement("span");
+
+    ripple.className = "lattice-button__ripple";
+
+    ripple.style.left =
+        `${event.clientX - rect.left - 6}px`;
+
+    ripple.style.top =
+        `${event.clientY - rect.top - 6}px`;
+
+    button.appendChild(ripple);
+
+    ripple.addEventListener("animationend", () => {
+        ripple.remove();
+    }, { once: true });
+});
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+updateButton();
+</script>
+
+</body>
+</html>

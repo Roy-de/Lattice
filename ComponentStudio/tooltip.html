@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice Tooltip Playground</title>
+
+<style>
+:root {
+    color-scheme: light;
+
+    --surface-primary: #ffffff;
+    --surface-secondary: #f5f5f5;
+
+    --text-primary: #20242b;
+    --text-secondary: #69717d;
+
+    --border-subtle: #e5e7eb;
+
+    --tooltip-background: #20242b;
+    --tooltip-text: #ffffff;
+    --tooltip-border: rgb(255 255 255 / 10%);
+
+    --tooltip-shadow:
+        0 8px 18px rgb(0 0 0 / 12%),
+        0 2px 5px rgb(0 0 0 / 8%);
+
+    --tooltip-radius: 11px;
+    --tooltip-arrow-size: 12px;
+
+    --tooltip-enter-duration: 380ms;
+    --tooltip-text-enter-duration: 240ms;
+    --tooltip-text-exit-duration: 120ms;
+    --tooltip-exit-duration: 260ms;
+
+    --tooltip-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --tooltip-exit-easing: cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.playground {
+    max-width: 900px;
+    margin: auto;
+    padding: 64px 24px;
+}
+
+.playground__header {
+    margin-bottom: 48px;
+}
+
+.playground__header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+}
+
+.playground__header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.demo-stage {
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    overflow: visible;
+}
+
+.demo-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 0 18px;
+
+    border: 1px solid #dedfe3;
+    border-radius: 9px;
+
+    background: white;
+    color: var(--text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.demo-trigger:hover {
+    background: #f8f8f9;
+    border-color: #c9cbd0;
+}
+
+.demo-trigger:active {
+    transform: scale(.97);
+}
+
+.demo-trigger:focus-visible {
+    outline: 2px solid #6c8df5;
+    outline-offset: 3px;
+}
+
+.demo-trigger svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   TOOLTIP SHELL
+========================================= */
+
+.tooltip {
+    position: fixed;
+    z-index: 1000;
+
+    width: max-content;
+    max-width: 240px;
+
+    pointer-events: auto;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(5px) scale(.94);
+    transform-origin: var(--tooltip-origin, center bottom);
+
+    transition:
+        opacity 220ms ease,
+        transform var(--tooltip-enter-duration)
+            var(--tooltip-enter-easing),
+        visibility 0s linear var(--tooltip-exit-duration);
+}
+
+/* Shell enters */
+
+.tooltip[data-phase="entering"],
+.tooltip[data-phase="visible"],
+.tooltip[data-phase="text-exiting"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+
+    transition:
+        opacity 220ms ease,
+        transform var(--tooltip-enter-duration)
+            var(--tooltip-enter-easing),
+        visibility 0s;
+}
+
+/* Shell exits after text */
+
+.tooltip[data-phase="exiting"] {
+    opacity: 0;
+    visibility: visible;
+
+    transform: translateY(4px) scale(.92);
+
+    transition:
+        opacity var(--tooltip-exit-duration) ease,
+        transform var(--tooltip-exit-duration)
+            var(--tooltip-exit-easing),
+        visibility 0s;
+}
+
+/* =========================================
+   TOOLTIP SURFACE
+========================================= */
+
+.tooltip__surface {
+    position: relative;
+    z-index: 1;
+
+    padding: 9px 12px;
+
+    background: var(--tooltip-background);
+    color: var(--tooltip-text);
+
+    border: 1px solid var(--tooltip-border);
+    border-radius: var(--tooltip-radius);
+
+    box-shadow: var(--tooltip-shadow);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: .01em;
+
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   TEXT REVEAL
+========================================= */
+
+.tooltip__content {
+    display: inline-block;
+
+    opacity: 0;
+    transform: translateY(4px);
+
+    clip-path: inset(0 0 100% 0);
+
+    transition:
+        opacity var(--tooltip-text-enter-duration) ease,
+        transform var(--tooltip-text-enter-duration)
+            var(--tooltip-enter-easing),
+        clip-path var(--tooltip-text-enter-duration)
+            var(--tooltip-enter-easing);
+}
+
+/* Reveal */
+
+.tooltip[data-text-visible="true"] .tooltip__content {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+}
+
+/* Text exit */
+
+.tooltip[data-phase="text-exiting"] .tooltip__content {
+    opacity: 0;
+    transform: translateY(-3px);
+    clip-path: inset(0 0 100% 0);
+
+    transition:
+        opacity var(--tooltip-text-exit-duration) ease,
+        transform var(--tooltip-text-exit-duration) ease,
+        clip-path var(--tooltip-text-exit-duration) ease;
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.controls label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.controls select {
+    min-height: 38px;
+    padding: 0 12px;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--text-primary);
+
+    font-size: 13px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .tooltip,
+    .tooltip__content {
+        transition: none !important;
+    }
+
+    .tooltip[data-phase="entering"],
+    .tooltip[data-phase="visible"],
+    .tooltip[data-phase="text-exiting"] {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .tooltip[data-text-visible="true"] .tooltip__content {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+    }
+
+    .demo-trigger {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="playground__header">
+        <h1>Tooltip</h1>
+        <p>Spring motion, rounded surfaces and sequential content transitions.</p>
+    </header>
+
+    <section class="demo-stage">
+
+        <button
+            class="demo-trigger"
+            id="demoTrigger"
+            type="button"
+            aria-describedby="demoTooltip">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 8h.01"/>
+            </svg>
+
+            Hover or focus me
+        </button>
+
+    </section>
+
+    <div class="controls">
+        <label for="placement">Placement</label>
+
+        <select id="placement">
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+        </select>
+    </div>
+
+</main>
+
+<div
+    class="tooltip"
+    id="demoTooltip"
+    role="tooltip"
+    data-placement="top"
+    data-phase="hidden"
+    data-text-visible="false"
+    aria-hidden="true">
+
+    <div class="tooltip__arrow"></div>
+
+    <div class="tooltip__surface">
+        <span class="tooltip__content">
+            This is a Lattice tooltip.
+        </span>
+    </div>
+
+</div>
+
+<script>
+const trigger = document.getElementById("demoTrigger");
+const tooltip = document.getElementById("demoTooltip");
+const placementSelect = document.getElementById("placement");
+
+/* =========================================
+   STATE
+========================================= */
+
+let isOpen = false;
+let pointerInside = false;
+let focusWithin = false;
+let dismissedByEscape = false;
+
+let showTimer = null;
+let closeTimer = null;
+let textExitTimer = null;
+let shellExitTimer = null;
+let enterTimer = null;
+
+/* =========================================
+   CONFIGURATION
+========================================= */
+
+const GAP = 10;
+const VIEWPORT_PADDING = 12;
+
+const SHOW_TEXT_DELAY = 100;
+const HIDE_DELAY = 180;
+
+const TEXT_EXIT_DURATION = 120;
+const SHELL_EXIT_DURATION = 260;
+const SHELL_ENTER_DURATION = 380;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+function duration(value) {
+    return reducedMotion.matches ? 0 : value;
+}
+
+/* =========================================
+   TIMERS
+========================================= */
+
+function clearTimers() {
+    clearTimeout(showTimer);
+    clearTimeout(closeTimer);
+    clearTimeout(textExitTimer);
+    clearTimeout(shellExitTimer);
+    clearTimeout(enterTimer);
+}
+
+/* =========================================
+   POSITIONING
+========================================= */
+
+function getPosition(placement, triggerRect, tooltipRect) {
+    const centerX =
+        triggerRect.left + triggerRect.width / 2;
+
+    const centerY =
+        triggerRect.top + triggerRect.height / 2;
+
+    switch (placement) {
+        case "top":
+            return {
+                x: centerX - tooltipRect.width / 2,
+                y: triggerRect.top - tooltipRect.height - GAP
+            };
+
+        case "bottom":
+            return {
+                x: centerX - tooltipRect.width / 2,
+                y: triggerRect.bottom + GAP
+            };
+
+        case "left":
+            return {
+                x: triggerRect.left - tooltipRect.width - GAP,
+                y: centerY - tooltipRect.height / 2
+            };
+
+        case "right":
+            return {
+                x: triggerRect.right + GAP,
+                y: centerY - tooltipRect.height / 2
+            };
+    }
+}
+
+function getAvailablePlacement(requested, triggerRect, tooltipRect) {
+    const spaces = {
+        top: triggerRect.top,
+        bottom: window.innerHeight - triggerRect.bottom,
+        left: triggerRect.left,
+        right: window.innerWidth - triggerRect.right
+    };
+
+    const required = {
+        top: tooltipRect.height + GAP,
+        bottom: tooltipRect.height + GAP,
+        left: tooltipRect.width + GAP,
+        right: tooltipRect.width + GAP
+    };
+
+    if (spaces[requested] >= required[requested]) {
+        return requested;
+    }
+
+    const alternatives = ["top", "bottom", "right", "left"];
+
+    return alternatives.find(
+        side => spaces[side] >= required[side]
+    ) || requested;
+}
+
+function positionTooltip() {
+    if (!isOpen) return;
+
+    const triggerRect = trigger.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+
+    const requested = placementSelect.value;
+
+    const placement = getAvailablePlacement(
+        requested,
+        triggerRect,
+        tooltipRect
+    );
+
+    tooltip.dataset.placement = placement;
+
+    const position = getPosition(
+        placement,
+        triggerRect,
+        tooltipRect
+    );
+
+    const x = Math.max(
+        VIEWPORT_PADDING,
+        Math.min(
+            position.x,
+            window.innerWidth - tooltipRect.width - VIEWPORT_PADDING
+        )
+    );
+
+    const y = Math.max(
+        VIEWPORT_PADDING,
+        Math.min(
+            position.y,
+            window.innerHeight - tooltipRect.height - VIEWPORT_PADDING
+        )
+    );
+
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+
+    const origins = {
+        top: "center bottom",
+        bottom: "center top",
+        left: "right center",
+        right: "left center"
+    };
+
+    tooltip.style.setProperty(
+        "--tooltip-origin",
+        origins[placement]
+    );
+}
+
+/* =========================================
+   OPEN
+========================================= */
+
+function showTooltip() {
+    clearTimers();
+
+    if (dismissedByEscape || isOpen) return;
+
+    isOpen = true;
+
+    tooltip.dataset.phase = "entering";
+    tooltip.dataset.textVisible = "false";
+
+    tooltip.setAttribute("aria-hidden", "false");
+
+    positionTooltip();
+
+    // Reveal text after the shell has started entering.
+    showTimer = setTimeout(() => {
+        if (!isOpen) return;
+
+        tooltip.dataset.textVisible = "true";
+
+    }, duration(SHOW_TEXT_DELAY));
+
+    // Mark the shell as fully entered.
+    enterTimer = setTimeout(() => {
+        if (!isOpen) return;
+
+        tooltip.dataset.phase = "visible";
+
+    }, duration(SHELL_ENTER_DURATION));
+}
+
+/* =========================================
+   CLOSE
+========================================= */
+
+function beginDismiss() {
+    clearTimeout(showTimer);
+    clearTimeout(enterTimer);
+    clearTimeout(closeTimer);
+
+    if (!isOpen) return;
+
+    isOpen = false;
+
+    // Stage 1: Text exits.
+    tooltip.dataset.phase = "text-exiting";
+    tooltip.dataset.textVisible = "false";
+
+    textExitTimer = setTimeout(() => {
+
+        // Stage 2: Tooltip shell exits.
+        tooltip.dataset.phase = "exiting";
+
+        shellExitTimer = setTimeout(() => {
+
+            // Stage 3: Remove visibility.
+            tooltip.dataset.phase = "hidden";
+            tooltip.setAttribute("aria-hidden", "true");
+
+        }, duration(SHELL_EXIT_DURATION));
+
+    }, duration(TEXT_EXIT_DURATION));
+}
+
+function scheduleHide() {
+    clearTimeout(closeTimer);
+
+    if (pointerInside || focusWithin || !isOpen) return;
+
+    closeTimer = setTimeout(() => {
+
+        if (pointerInside || focusWithin) return;
+
+        beginDismiss();
+
+    }, duration(HIDE_DELAY));
+}
+
+/* =========================================
+   POINTER INTERACTION
+========================================= */
+
+trigger.addEventListener("mouseenter", () => {
+    pointerInside = true;
+    dismissedByEscape = false;
+
+    showTooltip();
+});
+
+trigger.addEventListener("mouseleave", () => {
+    pointerInside = false;
+    scheduleHide();
+});
+
+/* =========================================
+   TOOLTIP POINTER INTERACTION
+========================================= */
+
+tooltip.addEventListener("mouseenter", () => {
+    pointerInside = true;
+
+    // Cancel a pending dismissal.
+    clearTimeout(closeTimer);
+
+    // If the exit animation has already started,
+    // reverse it and restore the tooltip.
+    if (!dismissedByEscape) {
+        showTooltip();
+    }
+});
+
+tooltip.addEventListener("mouseleave", () => {
+    pointerInside = false;
+    scheduleHide();
+});
+
+tooltip.addEventListener("focusin", () => {
+    focusWithin = true;
+    clearTimeout(closeTimer);
+});
+
+tooltip.addEventListener("focusout", event => {
+    const nextTarget = event.relatedTarget;
+
+    if (
+        tooltip.contains(nextTarget) ||
+        trigger.contains(nextTarget)
+    ) {
+        return;
+    }
+
+    focusWithin = false;
+    scheduleHide();
+});
+
+/* =========================================
+   KEYBOARD INTERACTION
+========================================= */
+
+trigger.addEventListener("focus", () => {
+    focusWithin = true;
+    dismissedByEscape = false;
+
+    showTooltip();
+});
+
+trigger.addEventListener("blur", () => {
+    focusWithin = false;
+    scheduleHide();
+});
+
+trigger.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        dismissedByEscape = true;
+        beginDismiss();
+    }
+});
+
+/* =========================================
+   PLACEMENT
+========================================= */
+
+placementSelect.addEventListener("change", () => {
+    if (isOpen) {
+        positionTooltip();
+    }
+});
+
+window.addEventListener("resize", positionTooltip);
+window.addEventListener("scroll", positionTooltip, true);
+
+/* =========================================
+   REDUCED MOTION CHANGES
+========================================= */
+
+reducedMotion.addEventListener?.("change", () => {
+    if (!isOpen) return;
+
+    if (reducedMotion.matches) {
+        clearTimers();
+
+        tooltip.dataset.phase = "visible";
+        tooltip.dataset.textVisible = "true";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice Badge Playground</title>
+
+<style>
+:root {
+    --surface-primary: #ffffff;
+    --surface-secondary: #f6f7f9;
+    --text-primary: #202733;
+    --text-secondary: #697586;
+    --border-subtle: #e4e8ee;
+    --primary: #8b6b3f;
+    --success: #16865b;
+    --warning: #b7791f;
+    --error: #d64545;
+    --info: #2878c7;
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: var(--text-primary);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.playground {
+    max-width: 1180px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 0 0 7px;
+    letter-spacing: -0.6px;
+}
+
+.header p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 14px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.preview {
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    background-color: #fff;
+    background-image: radial-gradient(#e7eaf0 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.preview-content {
+    text-align: center;
+}
+
+.preview-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8993a2;
+    margin-bottom: 22px;
+}
+
+.controls {
+    padding: 18px;
+}
+
+.control {
+    margin-bottom: 17px;
+}
+
+.control label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.control input,
+.control select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    background: white;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+}
+
+.control input:focus,
+.control select:focus {
+    border-color: #8b6b3f;
+    box-shadow: 0 0 0 3px #8b6b3f18;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.toggle input {
+    accent-color: #8b6b3f;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8993a2;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin: 22px 0 12px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.badge--small {
+    min-height: 22px;
+    padding: 4px 7px;
+    font-size: 10px;
+}
+
+.badge--medium {
+    min-height: 27px;
+    padding: 6px 9px 8px;
+    font-size: 12px;
+}
+
+.badge--large {
+    min-height: 33px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.badge--rounded { border-radius: 7px; }
+.badge--pill { border-radius: 999px; }
+.badge--square { border-radius: 3px; }
+
+.badge--solid {
+    background: var(--badge-color);
+    color: white;
+}
+
+.badge--soft {
+    background: var(--badge-soft);
+    color: var(--badge-color);
+}
+
+.badge--outline {
+    background: transparent;
+    color: var(--badge-color);
+    border-color: var(--badge-color);
+}
+
+.badge--subtle {
+    background: var(--badge-subtle);
+    color: var(--badge-color);
+}
+
+.badge--ghost {
+    background: transparent;
+    color: var(--badge-color);
+}
+
+.badge--uppercase {
+    text-transform: uppercase;
+    letter-spacing: .45px;
+}
+
+.badge--disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge__icon {
+    font-size: 1em;
+}
+
+.badge__remove {
+    border: 0;
+    padding: 0;
+    margin-left: 2px;
+    background: transparent;
+    color: inherit;
+    font-size: 15px;
+    line-height: .8;
+    cursor: pointer;
+}
+
+.badge__count {
+    font-size: .85em;
+    opacity: .8;
+}
+
+.comparisons {
+    padding: 20px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.comparison-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.comparison-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    width: 65px;
+}
+
+.code-panel {
+    margin-top: 20px;
+    padding: 18px;
+    background: #171c25;
+    color: #dbe3ef;
+    border-radius: 10px;
+    overflow: auto;
+    font: 12px/1.7 Consolas, monospace;
+    white-space: pre-wrap;
+}
+
+@media(max-width: 760px) {
+    .workspace { grid-template-columns: 1fr; }
+    .playground { margin: 24px auto; }
+}
+</style>
+</head>
+
+<body>
+<main class="playground">
+
+    <header class="header">
+        <h1>Badge</h1>
+        <p>Configure, inspect and preview the Lattice Badge component.</p>
+    </header>
+
+    <div class="workspace">
+
+        <section class="panel">
+            <div class="panel-heading">Live preview</div>
+
+            <div class="preview">
+                <div class="preview-content">
+                    <div class="preview-label">Selected configuration</div>
+                    <div id="badge-preview"></div>
+                </div>
+            </div>
+
+            <div class="comparisons">
+                <strong style="font-size:13px">Variant comparison</strong>
+                <div class="comparison-row" id="variant-comparison"></div>
+
+                <div class="section-title">Semantic tones</div>
+                <div class="comparison-row" id="tone-comparison"></div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="panel-heading">Properties</div>
+
+            <div class="controls">
+                <div class="control">
+                    <label for="label">Label</label>
+                    <input id="label" value="In progress">
+                </div>
+
+                <div class="control-row">
+                    <div class="control">
+                        <label for="variant">Variant</label>
+                        <select id="variant">
+                            <option value="solid">Solid</option>
+                            <option value="soft">Soft</option>
+                            <option value="outline" selected>Outline</option>
+                            <option value="subtle">Subtle</option>
+                            <option value="ghost">Ghost</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="tone">Tone</label>
+                        <select id="tone">
+                            <option>primary</option>
+                            <option>secondary</option>
+                            <option>tertiary</option>
+                            <option>accent</option>
+                            <option>success</option>
+                            <option>warning</option>
+                            <option>error</option>
+                            <option>info</option>
+                            <option selected>neutral</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="control">
+                        <label for="size">Size</label>
+                        <select id="size">
+                            <option>small</option>
+                            <option selected>medium</option>
+                            <option>large</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="shape">Shape</label>
+                        <select id="shape">
+                            <option>rounded</option>
+                            <option selected>pill</option>
+                            <option>square</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">Indicator</div>
+
+                <div class="control">
+                    <label for="indicator">Indicator type</label>
+                    <select id="indicator">
+                        <option value="none">None</option>
+                        <option value="dot">Dot</option>
+                        <option value="icon">Icon</option>
+                    </select>
+                </div>
+
+                <div class="control-row">
+                    <div class="control">
+                        <label for="icon">Icon</label>
+                        <select id="icon">
+                            <option value="✓">Check</option>
+                            <option value="◷">Clock</option>
+                            <option value="!">Alert</option>
+                            <option value="i">Info</option>
+                            <option value="★">Star</option>
+                            <option value="→">Arrow</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="position">Icon position</label>
+                        <select id="position">
+                            <option value="leading">Leading</option>
+                            <option value="trailing">Trailing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">Additional properties</div>
+
+                <div class="control">
+                    <label for="count">Count</label>
+                    <input id="count" type="number" min="0" placeholder="No count">
+                </div>
+
+                <label class="toggle">
+                    <input id="removable" type="checkbox">
+                    Removable
+                </label>
+
+                <label class="toggle">
+                    <input id="disabled" type="checkbox">
+                    Disabled
+                </label>
+
+                <label class="toggle">
+                    <input id="uppercase" type="checkbox">
+                    Uppercase
+                </label>
+            </div>
+        </aside>
+    </div>
+
+    <section class="code-panel" id="generated-code"></section>
+
+</main>
+
+<script>
+const tones = {
+    primary:   ["#8b6b3f", "#f3eadc", "#faf6f0"],
+    secondary: ["#648c43", "#eaf3e2", "#f4f8ef"],
+    tertiary:  ["#28649a", "#e5eff8", "#f3f7fb"],
+    accent:    ["#df641c", "#fff0e5", "#fff8f3"],
+    success:   ["#16865b", "#e3f4ec", "#f2faf6"],
+    warning:   ["#b7791f", "#fbf0d9", "#fdf8ed"],
+    error:     ["#d64545", "#fbe8e8", "#fdf4f4"],
+    info:      ["#2878c7", "#e6f1fc", "#f3f8fd"],
+    neutral:   ["#667085", "#eef0f3", "#f7f8fa"]
+};
+
+const ids = [
+    "label", "variant", "tone", "size", "shape",
+    "indicator", "icon", "position", "count",
+    "removable", "disabled", "uppercase"
+];
+
+const get = id => document.getElementById(id);
+
+function readConfig() {
+    const config = {};
+    ids.forEach(id => {
+        const el = get(id);
+        config[id] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    return config;
+}
+
+function createBadge(config) {
+    const [color, soft, subtle] = tones[config.tone];
+
+    const badge = document.createElement("span");
+    badge.className = [
+        "badge",
+        `badge--${config.variant}`,
+        `badge--${config.size}`,
+        `badge--${config.shape}`,
+        config.uppercase === true || config.uppercase === "true"
+            ? "badge--uppercase" : "",
+        config.disabled === true || config.disabled === "true"
+            ? "badge--disabled" : ""
+    ].filter(Boolean).join(" ");
+
+    badge.style.setProperty("--badge-color", color);
+    badge.style.setProperty("--badge-soft", soft);
+    badge.style.setProperty("--badge-subtle", subtle);
+
+    const indicator = config.indicator;
+    const icon = config.icon;
+
+    const leading = indicator !== "none" &&
+        config.position === "leading";
+
+    const trailing = indicator !== "none" &&
+        config.position === "trailing";
+
+    function makeIndicator() {
+        if (indicator === "dot") {
+            const dot = document.createElement("span");
+            dot.className = "badge__dot";
+            return dot;
+        }
+
+        if (indicator === "icon") {
+            const iconElement = document.createElement("span");
+            iconElement.className = "badge__icon";
+            iconElement.textContent = icon;
+            return iconElement;
+        }
+
+        return null;
+    }
+
+    if (leading) badge.append(makeIndicator());
+
+    const text = document.createElement("span");
+    text.textContent = config.label || "Badge";
+    badge.append(text);
+
+    if (trailing) badge.append(makeIndicator());
+
+    if (config.count !== "" && Number(config.count) > 0) {
+        const count = document.createElement("span");
+        count.className = "badge__count";
+        count.textContent = Number(config.count) > 99
+            ? "99+" : config.count;
+        badge.append(count);
+    }
+
+    if (config.removable === true || config.removable === "true") {
+        const remove = document.createElement("button");
+        remove.className = "badge__remove";
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Remove badge");
+        remove.textContent = "×";
+
+        remove.addEventListener("click", () => {
+            badge.remove();
+        });
+
+        badge.append(remove);
+    }
+
+    return badge;
+}
+
+function render() {
+    const config = readConfig();
+
+    const preview = get("badge-preview");
+    preview.replaceChildren(createBadge(config));
+
+    const variants = get("variant-comparison");
+    variants.replaceChildren();
+
+    ["solid", "soft", "outline", "subtle", "ghost"].forEach(variant => {
+        const badge = createBadge({...config, variant});
+        variants.append(badge);
+    });
+
+    const toneComparison = get("tone-comparison");
+    toneComparison.replaceChildren();
+
+    Object.keys(tones).forEach(tone => {
+        const badge = createBadge({...config, tone, variant: "soft"});
+        toneComparison.append(badge);
+    });
+
+    const html = `<span class="badge badge--${config.variant} badge--${config.size} badge--${config.shape}">
+    ${config.label || "Badge"}
+</span>`;
+
+    get("generated-code").textContent =
+        "Generated markup preview\n\n" + html;
+}
+
+ids.forEach(id => {
+    get(id).addEventListener("input", render);
+    get(id).addEventListener("change", render);
+});
+
+render();
+</script>
+</body>
+</html>

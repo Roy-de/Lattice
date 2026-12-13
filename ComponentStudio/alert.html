@@ -1,0 +1,1427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice Alert Playground</title>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --surface-primary: #ffffff;
+    --surface-secondary: #f3f4f6;
+
+    --text-primary: #242424;
+    --text-secondary: #686868;
+    --text-tertiary: #929292;
+
+    --error-surface: #fce8e8;
+    --error-surface-strong: #f8dada;
+    --error-foreground: #ad4949;
+    --error-border: #e9bcbc;
+
+    --success-surface: #e8f4ec;
+    --success-foreground: #38845a;
+    --success-border: #c0dfcc;
+
+    --warning-surface: #fbf1df;
+    --warning-foreground: #a8782e;
+    --warning-border: #e9d4a9;
+
+    --info-surface: #e9f1fa;
+    --info-foreground: #4777a5;
+    --info-border: #c7d9ec;
+
+    --border-subtle: #e9e9e9;
+
+    --radius-sm: 9px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --ease-spring: cubic-bezier(.16, 1, .3, 1);
+    --ease-standard: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* =========================================================
+   RESET / PLAYGROUND
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+
+    background: #f6f6f6;
+
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    color: var(--text-primary);
+}
+
+button {
+    font-family: inherit;
+}
+
+.playground {
+    width: min(760px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.playground__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.playground__heading h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+}
+
+.playground__heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.alert {
+    --alert-surface: var(--error-surface);
+    --alert-foreground: var(--error-foreground);
+    --alert-border: var(--error-border);
+    --alert-surface-strong: var(--error-surface-strong);
+
+    --alert-enter-duration: 560ms;
+    --alert-footer-delay: 340ms;
+    --alert-footer-duration: 280ms;
+    --alert-exit-duration: 380ms;
+
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-lg);
+    background: var(--alert-surface);
+
+    transform-origin: center;
+}
+
+.alert[data-type="success"] {
+    --alert-surface: var(--success-surface);
+    --alert-foreground: var(--success-foreground);
+    --alert-border: var(--success-border);
+    --alert-surface-strong: #d9ecdf;
+}
+
+.alert[data-type="warning"] {
+    --alert-surface: var(--warning-surface);
+    --alert-foreground: var(--warning-foreground);
+    --alert-border: var(--warning-border);
+    --alert-surface-strong: #f3e5c9;
+}
+
+.alert[data-type="info"] {
+    --alert-surface: var(--info-surface);
+    --alert-foreground: var(--info-foreground);
+    --alert-border: var(--info-border);
+    --alert-surface-strong: #dce9f6;
+}
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.alert__card {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 19px 17px;
+
+    border-radius: 13px;
+    background: var(--surface-primary);
+
+    box-shadow:
+        0 2px 5px rgb(30 30 30 / 3%),
+        0 5px 14px rgb(30 30 30 / 5%),
+        0 1px 2px rgb(30 30 30 / 3%);
+}
+
+/* =========================================================
+   STATUS ICON
+   ========================================================= */
+
+.alert__icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: var(--alert-surface);
+    color: var(--alert-foreground);
+}
+
+.alert__icon svg {
+    width: 23px;
+    height: 23px;
+
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.alert__message {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert__title {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -.25px;
+}
+
+.alert__description {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MAIN ACTIONS
+   ========================================================= */
+
+.alert__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 0 0 auto;
+}
+
+.alert__button {
+    min-height: 36px;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 180ms var(--ease-spring);
+}
+
+.alert__button:active {
+    transform: scale(.96);
+}
+
+.alert__button--primary {
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+.alert__button--primary:hover {
+    background: #e9eaed;
+}
+
+.alert__button--secondary {
+    background: transparent;
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+.alert__button--secondary:hover {
+    background: #fafafa;
+    border-color: #d6d6d6;
+}
+
+/* =========================================================
+   DISMISS
+   ========================================================= */
+
+.alert__dismiss {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 240ms var(--ease-spring);
+}
+
+.alert__dismiss:hover {
+    background: #fafafa;
+    border-color: #d5d5d5;
+    color: var(--text-primary);
+}
+
+.alert__dismiss:active {
+    transform: scale(.88);
+}
+
+.alert__dismiss svg {
+    width: 15px;
+    height: 15px;
+
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.alert__footer {
+    position: relative;
+    z-index: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 7px 12px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Footer positioning */
+
+.alert[data-footer-position="top"] {
+    flex-direction: column-reverse;
+}
+
+.alert[data-footer-position="bottom"] {
+    flex-direction: column;
+}
+
+.alert[data-footer-position="none"] .alert__footer {
+    display: none;
+}
+
+/* Footer content */
+
+.alert__footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+}
+
+.alert__countdown {
+    color: var(--alert-foreground);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.alert__footer-link {
+    color: var(--alert-foreground);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: opacity 140ms ease;
+}
+
+.alert__footer-link:hover {
+    text-decoration: underline;
+}
+
+.alert__footer-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.alert__footer-button {
+    min-height: 27px;
+    padding: 0 10px;
+
+    border: 1px solid var(--alert-border);
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--alert-foreground);
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        transform 180ms var(--ease-spring);
+}
+
+.alert__footer-button:hover {
+    background: var(--alert-surface-strong);
+}
+
+.alert__footer-button:active {
+    transform: scale(.96);
+}
+
+/* =========================================================
+   ENTRANCE ANIMATION
+   ========================================================= */
+
+.alert[data-state="entering"] {
+    animation:
+        alert-spring-enter
+        var(--alert-enter-duration)
+        var(--ease-spring)
+        both;
+}
+
+.alert[data-state="entering"] .alert__card {
+    animation:
+        alert-card-enter
+        var(--alert-enter-duration)
+        var(--ease-spring)
+        both;
+}
+
+/* Footer appears after the card settles */
+
+.alert[data-state="entering"] .alert__footer {
+    opacity: 0;
+    transform: translateY(7px);
+
+    animation:
+        alert-footer-enter
+        var(--alert-footer-duration)
+        cubic-bezier(0, 0, .2, 1)
+        var(--alert-footer-delay)
+        both;
+}
+
+/* Top footer enters from the opposite direction */
+
+.alert[data-footer-position="top"][data-state="entering"]
+.alert__footer {
+    transform: translateY(-7px);
+}
+
+/* =========================================================
+   EXIT ANIMATION
+   ========================================================= */
+
+.alert[data-state="closing"] {
+    pointer-events: none;
+
+    animation:
+        alert-spring-exit
+        var(--alert-exit-duration)
+        cubic-bezier(.4, 0, 1, 1)
+        forwards;
+}
+
+/* Footer leaves first */
+
+.alert[data-state="closing"] .alert__footer {
+    animation:
+        alert-footer-exit
+        150ms
+        cubic-bezier(.4, 0, 1, 1)
+        both;
+}
+
+/* Card follows */
+
+.alert[data-state="closing"] .alert__card {
+    animation:
+        alert-card-exit
+        300ms
+        cubic-bezier(.4, 0, 1, 1)
+        70ms
+        both;
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+
+@keyframes alert-spring-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(.94);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.008);
+    }
+
+    82% {
+        transform: translateY(1px) scale(.998);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes alert-card-enter {
+    0% {
+        box-shadow:
+            0 0 0 rgb(30 30 30 / 0%);
+    }
+
+    100% {
+        box-shadow:
+            0 2px 5px rgb(30 30 30 / 3%),
+            0 5px 14px rgb(30 30 30 / 5%),
+            0 1px 2px rgb(30 30 30 / 3%);
+    }
+}
+
+@keyframes alert-footer-enter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes alert-footer-exit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes alert-card-exit {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-7px) scale(.97);
+    }
+}
+
+@keyframes alert-spring-exit {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   PLAYGROUND CONTROLS
+   ========================================================= */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    padding: 18px;
+
+    border: 1px solid #e9e9e9;
+    border-radius: 14px;
+
+    background: white;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.control label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.control select,
+.control input {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--text-primary);
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.control--wide {
+    grid-column: 1 / -1;
+}
+
+.playground__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.playground__button {
+    min-height: 36px;
+    padding: 0 13px;
+
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        transform 180ms var(--ease-spring);
+}
+
+.playground__button:hover {
+    background: #f7f7f7;
+}
+
+.playground__button:active {
+    transform: scale(.96);
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.alert button:focus-visible,
+.alert a:focus-visible,
+.playground button:focus-visible,
+.controls select:focus-visible,
+.controls input:focus-visible {
+    outline: 2px solid var(--alert-foreground, #ad4949);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 620px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .alert__card {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .alert__message {
+        flex: 1 1 calc(100% - 60px);
+    }
+
+    .alert__actions {
+        width: 100%;
+        padding-left: 55px;
+    }
+
+    .alert__actions .alert__button {
+        flex: 1;
+    }
+
+    .alert__dismiss {
+        margin-left: auto;
+        flex: 0 0 34px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .control--wide {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .alert,
+    .alert__card,
+    .alert__footer {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="playground__heading">
+        <h1>Alert playground</h1>
+        <p>
+            Explore alert types, footer positions, countdown behavior
+            and contextual actions.
+        </p>
+    </header>
+
+    <!-- =====================================================
+         ALERT
+         ===================================================== -->
+
+    <section class="alert"
+             id="alert"
+             data-type="error"
+             data-footer-position="bottom"
+             data-state="entering"
+             role="alert"
+             aria-live="assertive">
+
+        <!-- FOOTER -->
+
+        <div class="alert__footer" id="alertFooter">
+
+            <div class="alert__footer-content" id="footerContent">
+                <span>This message will automatically close in</span>
+                <span class="alert__countdown" id="countdown">12 sec</span>
+            </div>
+
+        </div>
+
+        <!-- MAIN CARD -->
+
+        <div class="alert__card">
+
+            <div class="alert__icon" id="alertIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16.5h.01"></path>
+                </svg>
+            </div>
+
+            <div class="alert__message">
+                <h3 class="alert__title" id="alertTitle">
+                    Uh oh! Something went wrong
+                </h3>
+
+                <p class="alert__description" id="alertDescription">
+                    We apologize for the inconvenience you experienced.
+                </p>
+            </div>
+
+            <div class="alert__actions" id="alertActions">
+
+                <button class="alert__button alert__button--primary"
+                        id="retryButton"
+                        type="button">
+                    Retry
+                </button>
+
+                <button class="alert__button alert__button--secondary"
+                        id="learnButton"
+                        type="button">
+                    Learn more
+                </button>
+
+                <button class="alert__dismiss"
+                        id="dismissButton"
+                        type="button"
+                        aria-label="Dismiss alert">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m18 6-12 12"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         PLAYGROUND CONTROLS
+         ===================================================== -->
+
+    <section class="controls">
+
+        <div class="control">
+            <label for="typeControl">Alert type</label>
+            <select id="typeControl">
+                <option value="error">Error</option>
+                <option value="success">Success</option>
+                <option value="warning">Warning</option>
+                <option value="info">Information</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="positionControl">Footer position</label>
+            <select id="positionControl">
+                <option value="bottom">Bottom</option>
+                <option value="top">Top</option>
+                <option value="none">Hidden</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="footerModeControl">Footer content</label>
+            <select id="footerModeControl">
+                <option value="countdown">Countdown</option>
+                <option value="text">Informational text</option>
+                <option value="link">Text with link</option>
+                <option value="actions">Text with action buttons</option>
+                <option value="combined">Countdown, link and actions</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="countdownControl">Countdown duration</label>
+            <input id="countdownControl"
+                   type="number"
+                   min="0"
+                   max="300"
+                   value="12">
+        </div>
+
+        <div class="control control--wide">
+            <label>Alert controls</label>
+
+            <div class="playground__buttons">
+                <button class="playground__button" id="reopenButton">
+                    Reopen alert
+                </button>
+
+                <button class="playground__button" id="pauseButton">
+                    Pause countdown
+                </button>
+
+                <button class="playground__button" id="resetButton">
+                    Reset countdown
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+/* =========================================================
+   ALERT CONFIGURATION
+   ========================================================= */
+
+const alertElement = document.getElementById("alert");
+const alertFooter = document.getElementById("alertFooter");
+const footerContent = document.getElementById("footerContent");
+
+const titleElement = document.getElementById("alertTitle");
+const descriptionElement = document.getElementById("alertDescription");
+const iconElement = document.getElementById("alertIcon");
+
+const retryButton = document.getElementById("retryButton");
+const learnButton = document.getElementById("learnButton");
+const dismissButton = document.getElementById("dismissButton");
+
+const typeControl = document.getElementById("typeControl");
+const positionControl = document.getElementById("positionControl");
+const footerModeControl = document.getElementById("footerModeControl");
+const countdownControl = document.getElementById("countdownControl");
+
+const reopenButton = document.getElementById("reopenButton");
+const pauseButton = document.getElementById("pauseButton");
+const resetButton = document.getElementById("resetButton");
+
+const ICONS = {
+    error: `
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5"></path>
+            <path d="M12 16.5h.01"></path>
+        </svg>
+    `,
+
+    success: `
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m8 12 2.5 2.5L16 9"></path>
+        </svg>
+    `,
+
+    warning: `
+        <svg viewBox="0 0 24 24">
+            <path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+            <path d="M12 9v4"></path>
+            <path d="M12 16.5h.01"></path>
+        </svg>
+    `,
+
+    info: `
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v5"></path>
+            <path d="M12 8h.01"></path>
+        </svg>
+    `
+};
+
+const ALERT_CONTENT = {
+    error: {
+        title: "Uh oh! Something went wrong",
+        description: "We apologize for the inconvenience you experienced."
+    },
+
+    success: {
+        title: "Changes saved successfully",
+        description: "Your information has been updated and saved."
+    },
+
+    warning: {
+        title: "Your session is about to expire",
+        description: "You will be signed out soon if you remain inactive."
+    },
+
+    info: {
+        title: "A new update is available",
+        description: "There are some improvements available for your application."
+    }
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+const state = {
+    duration: 12,
+    remaining: 12,
+    running: false,
+    paused: false,
+    dismissed: false,
+    closing: false,
+    interval: null,
+    lastTick: 0,
+    closeFallback: null,
+    enterFallback: null
+};
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+function stopCountdown() {
+    if (state.interval !== null) {
+        clearInterval(state.interval);
+        state.interval = null;
+    }
+
+    state.running = false;
+}
+
+function renderCountdown() {
+    const countdownElement = document.getElementById("countdown");
+
+    if (!countdownElement) return;
+
+    countdownElement.textContent =
+        `${Math.max(0, Math.ceil(state.remaining))} sec`;
+}
+
+function startCountdown() {
+    stopCountdown();
+
+    if (
+        state.duration <= 0 ||
+        state.dismissed ||
+        state.closing ||
+        state.paused
+    ) {
+        return;
+    }
+
+    state.running = true;
+    state.lastTick = performance.now();
+
+    state.interval = setInterval(() => {
+        if (state.paused || state.dismissed || state.closing) {
+            stopCountdown();
+            return;
+        }
+
+        const now = performance.now();
+        const elapsed = (now - state.lastTick) / 1000;
+
+        state.lastTick = now;
+        state.remaining = Math.max(0, state.remaining - elapsed);
+
+        renderCountdown();
+
+        if (state.remaining <= 0) {
+            dismissAlert();
+        }
+    }, 100);
+}
+
+function resetCountdown() {
+    state.remaining = state.duration;
+    state.paused = false;
+
+    renderCountdown();
+
+    pauseButton.textContent = "Pause countdown";
+
+    if (!state.dismissed && !state.closing) {
+        startCountdown();
+    }
+}
+
+function pauseCountdown() {
+    if (state.dismissed || state.closing || state.duration <= 0) {
+        return;
+    }
+
+    state.paused = !state.paused;
+
+    if (state.paused) {
+        stopCountdown();
+        pauseButton.textContent = "Resume countdown";
+    } else {
+        pauseButton.textContent = "Pause countdown";
+        startCountdown();
+    }
+}
+
+/* =========================================================
+   FOOTER CONTENT
+   ========================================================= */
+
+function createFooterButton(label, action) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "alert__footer-button";
+    button.textContent = label;
+
+    button.addEventListener("click", action);
+
+    return button;
+}
+
+function createFooterLink(label, href) {
+    const link = document.createElement("a");
+
+    link.className = "alert__footer-link";
+    link.textContent = label;
+    link.href = href;
+
+    return link;
+}
+
+function renderFooter() {
+    const mode = footerModeControl.value;
+
+    footerContent.replaceChildren();
+
+    const addText = text => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        footerContent.appendChild(span);
+    };
+
+    const addCountdown = () => {
+        const countdown = document.createElement("span");
+
+        countdown.className = "alert__countdown";
+        countdown.id = "countdown";
+        countdown.textContent =
+            `${Math.max(0, Math.ceil(state.remaining))} sec`;
+
+        footerContent.appendChild(countdown);
+    };
+
+    const addLink = () => {
+        footerContent.appendChild(
+            createFooterLink("Learn more", "#details")
+        );
+    };
+
+    const addActions = () => {
+        const actions = document.createElement("span");
+        actions.className = "alert__footer-actions";
+
+        actions.append(
+            createFooterButton("Undo", () => {
+                console.log("Undo action triggered.");
+            }),
+
+            createFooterButton("View details", () => {
+                console.log("View details action triggered.");
+            })
+        );
+
+        footerContent.appendChild(actions);
+    };
+
+    switch (mode) {
+        case "countdown":
+            addText("This message will automatically close in");
+            addCountdown();
+            break;
+
+        case "text":
+            addText("Your changes have been saved.");
+            break;
+
+        case "link":
+            addText("Read more about this update:");
+            addLink();
+            break;
+
+        case "actions":
+            addText("You can review this change:");
+            addActions();
+            break;
+
+        case "combined":
+            addText("Automatically closes in");
+            addCountdown();
+            addLink();
+            addActions();
+            break;
+    }
+
+    alertFooter.style.display =
+        positionControl.value === "none" ? "none" : "flex";
+}
+
+/* =========================================================
+   ALERT TYPE
+   ========================================================= */
+
+function setAlertType(type) {
+    alertElement.dataset.type = type;
+
+    const content = ALERT_CONTENT[type];
+
+    titleElement.textContent = content.title;
+    descriptionElement.textContent = content.description;
+
+    iconElement.innerHTML = ICONS[type];
+}
+
+/* =========================================================
+   FOOTER POSITION
+   ========================================================= */
+
+function setFooterPosition(position) {
+    alertElement.dataset.footerPosition = position;
+
+    renderFooter();
+}
+
+/* =========================================================
+   ANIMATION LIFECYCLE
+   ========================================================= */
+
+function clearLifecycleTimers() {
+    if (state.closeFallback !== null) {
+        clearTimeout(state.closeFallback);
+        state.closeFallback = null;
+    }
+
+    if (state.enterFallback !== null) {
+        clearTimeout(state.enterFallback);
+        state.enterFallback = null;
+    }
+}
+
+function finishDismissal() {
+    if (!state.closing) return;
+
+    clearLifecycleTimers();
+
+    alertElement.style.display = "none";
+
+    state.dismissed = true;
+    state.closing = false;
+    state.running = false;
+}
+
+function dismissAlert() {
+    if (state.dismissed || state.closing) return;
+
+    state.closing = true;
+
+    stopCountdown();
+
+    alertElement.dataset.state = "closing";
+
+    const onAnimationEnd = event => {
+        if (
+            event.target === alertElement &&
+            event.animationName === "alert-spring-exit"
+        ) {
+            finishDismissal();
+        }
+    };
+
+    alertElement.addEventListener(
+        "animationend",
+        onAnimationEnd,
+        { once: true }
+    );
+
+    state.closeFallback = setTimeout(
+        finishDismissal,
+        450
+    );
+}
+
+function reopenAlert() {
+    stopCountdown();
+    clearLifecycleTimers();
+
+    state.dismissed = false;
+    state.closing = false;
+    state.paused = false;
+
+    alertElement.style.display = "flex";
+
+    alertElement.dataset.state = "open";
+
+    /* Force a new animation cycle. */
+    void alertElement.offsetWidth;
+
+    alertElement.dataset.state = "entering";
+
+    resetCountdown();
+    renderFooter();
+
+    state.enterFallback = setTimeout(() => {
+        if (!state.dismissed && !state.closing) {
+            alertElement.dataset.state = "open";
+        }
+    }, 700);
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+function retryAction() {
+    if (state.dismissed || state.closing) return;
+
+    resetCountdown();
+
+    console.log("Retry action triggered.");
+}
+
+function learnMoreAction() {
+    console.log("Learn more action triggered.");
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+
+typeControl.addEventListener("change", event => {
+    setAlertType(event.target.value);
+});
+
+positionControl.addEventListener("change", event => {
+    setFooterPosition(event.target.value);
+});
+
+footerModeControl.addEventListener("change", () => {
+    renderFooter();
+});
+
+countdownControl.addEventListener("change", event => {
+    const value = Number(event.target.value);
+
+    state.duration = Math.max(0, Math.min(300, value || 0));
+
+    resetCountdown();
+    renderFooter();
+});
+
+dismissButton.addEventListener("click", dismissAlert);
+
+retryButton.addEventListener("click", retryAction);
+
+learnButton.addEventListener("click", learnMoreAction);
+
+reopenButton.addEventListener("click", reopenAlert);
+
+pauseButton.addEventListener("click", pauseCountdown);
+
+resetButton.addEventListener("click", resetCountdown);
+
+/* =========================================================
+   HOVER PAUSE
+   ========================================================= */
+
+alertElement.addEventListener("mouseenter", () => {
+    if (
+        state.running &&
+        !state.paused &&
+        !state.dismissed &&
+        !state.closing
+    ) {
+        stopCountdown();
+        state.paused = true;
+    }
+});
+
+alertElement.addEventListener("mouseleave", () => {
+    if (
+        state.paused &&
+        !state.dismissed &&
+        !state.closing
+    ) {
+        state.paused = false;
+        startCountdown();
+    }
+});
+
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
+
+setAlertType("error");
+setFooterPosition("bottom");
+
+renderCountdown();
+renderFooter();
+
+alertElement.dataset.state = "entering";
+
+state.enterFallback = setTimeout(() => {
+    if (!state.dismissed && !state.closing) {
+        alertElement.dataset.state = "open";
+    }
+}, 700);
+
+/* Start countdown after the entrance sequence. */
+
+setTimeout(() => {
+    if (!state.dismissed && !state.closing) {
+        startCountdown();
+    }
+}, 700);
+
+</script>
+
+</body>
+</html>

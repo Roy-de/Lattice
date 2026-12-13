@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice — Avatar Playground</title>
+
+<style>
+/* =====================================================
+   01. DESIGN TOKENS
+===================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --color-primary: #E8C99B;
+  --color-secondary: #7A9E4E;
+  --color-tertiary: #1E4A7A;
+  --color-accent: #E85D04;
+
+  /* Surfaces */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F5F6F7;
+  --surface-tertiary: #ECEFF2;
+
+  /* Content */
+  --content-primary: #202B36;
+  --content-secondary: #697785;
+  --content-tertiary: #98A2AD;
+
+  /* Borders */
+  --border-subtle: #E5E8EB;
+  --border-strong: #CDD3D9;
+
+  /* Avatar sizes */
+  --avatar-size-xs: 24px;
+  --avatar-size-sm: 32px;
+  --avatar-size-md: 40px;
+  --avatar-size-lg: 48px;
+  --avatar-size-xl: 64px;
+  --avatar-size-2xl: 80px;
+
+  /* Avatar shapes */
+  --avatar-radius-circle: 50%;
+  --avatar-radius-rounded: 12px;
+  --avatar-radius-square: 4px;
+
+  /* Completion ring */
+  --avatar-ring-color: var(--color-secondary);
+  --avatar-ring-track: var(--border-subtle);
+  --avatar-ring-width: 3px;
+  --avatar-ring-gap: 5px;
+
+  /* Status */
+  --status-online: #36A66B;
+  --status-away: #E5B343;
+  --status-busy: #E85D04;
+  --status-offline: #98A2AD;
+
+  /* Composition */
+  --avatar-group-spacing: -10px;
+
+  /* Motion */
+  --motion-duration: 1600ms;
+  --motion-easing: ease-in-out;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(20,30,40,.08);
+}
+
+/* =====================================================
+   02. RESET
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Inter, Arial, sans-serif;
+  background: #F7F8FA;
+  color: var(--content-primary);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================================
+   03. PLAYGROUND LAYOUT
+===================================================== */
+
+.playground {
+  width: min(1240px, 100%);
+  margin: auto;
+  padding: 40px;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--content-tertiary);
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+.header p {
+  color: var(--content-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.preview {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background:
+    radial-gradient(circle, #FFFFFF 0%, #F7F8FA 100%);
+}
+
+.preview-caption {
+  font-size: 12px;
+  color: var(--content-secondary);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.control-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--content-tertiary);
+  margin: 0;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--content-secondary);
+}
+
+.control select,
+.control input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: white;
+  color: var(--content-primary);
+  outline: none;
+}
+
+.control select:focus,
+.control input:focus {
+  border-color: var(--color-tertiary);
+}
+
+.control input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-secondary);
+}
+
+.range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.range-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--content-secondary);
+}
+
+.toggle input {
+  accent-color: var(--color-secondary);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--content-primary);
+  color: white;
+}
+
+.button.secondary {
+  color: var(--content-primary);
+  background: var(--surface-tertiary);
+}
+
+/* =====================================================
+   04. AVATAR COMPONENT
+===================================================== */
+
+.avatar {
+  --avatar-size: var(--avatar-size-md);
+  --avatar-radius: var(--avatar-radius-circle);
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+  border-radius: var(--avatar-radius);
+
+  background: var(--surface-tertiary);
+  color: var(--content-primary);
+
+  font-size: calc(var(--avatar-size) * .34);
+  font-weight: 650;
+  letter-spacing: -.04em;
+
+  user-select: none;
+  vertical-align: middle;
+}
+
+/* Sizes */
+
+.avatar[data-size="xs"] {
+  --avatar-size: var(--avatar-size-xs);
+}
+
+.avatar[data-size="sm"] {
+  --avatar-size: var(--avatar-size-sm);
+}
+
+.avatar[data-size="md"] {
+  --avatar-size: var(--avatar-size-md);
+}
+
+.avatar[data-size="lg"] {
+  --avatar-size: var(--avatar-size-lg);
+}
+
+.avatar[data-size="xl"] {
+  --avatar-size: var(--avatar-size-xl);
+}
+
+.avatar[data-size="2xl"] {
+  --avatar-size: var(--avatar-size-2xl);
+}
+
+/* Shapes */
+
+.avatar[data-shape="circle"] {
+  --avatar-radius: 50%;
+}
+
+.avatar[data-shape="rounded"] {
+  --avatar-radius: var(--avatar-radius-rounded);
+}
+
+.avatar[data-shape="square"] {
+  --avatar-radius: var(--avatar-radius-square);
+}
+
+/* Images */
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Initials */
+
+.avatar[data-variant="primary"] {
+  background: #F4E8D6;
+  color: #79552E;
+}
+
+.avatar[data-variant="secondary"] {
+  background: #E8F0DF;
+  color: #49652E;
+}
+
+.avatar[data-variant="tertiary"] {
+  background: #DFEAF5;
+  color: #244D76;
+}
+
+.avatar[data-variant="accent"] {
+  background: #FBE8DC;
+  color: #A64212;
+}
+
+.avatar[data-variant="neutral"] {
+  background: #E9EDF0;
+  color: #52606D;
+}
+
+/* Border */
+
+.avatar[data-bordered="true"] {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+/* =====================================================
+   05. AVATAR STATUS
+===================================================== */
+
+.avatar-status {
+  position: absolute;
+
+  width: 25%;
+  height: 25%;
+  min-width: 8px;
+  min-height: 8px;
+
+  right: 0;
+  bottom: 0;
+
+  border-radius: 50%;
+  border: 2px solid white;
+
+  background: var(--status-offline);
+  z-index: 2;
+}
+
+.avatar-status[data-status="online"] {
+  background: var(--status-online);
+}
+
+.avatar-status[data-status="busy"] {
+  background: var(--status-busy);
+}
+
+.avatar-status[data-status="away"] {
+  background: var(--status-away);
+}
+
+.avatar-status[data-status="offline"] {
+  background: var(--status-offline);
+}
+
+/* =====================================================
+   06. PROFILE COMPLETION RING
+===================================================== */
+
+.avatar-completion {
+  --avatar-size: var(--avatar-size-md);
+  --ring-width: 3px;
+  --ring-gap: 5px;
+  --ring-color: var(--color-secondary);
+  --ring-track: var(--border-subtle);
+  --ring-progress: 0;
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: calc(
+    var(--avatar-size) + (var(--ring-gap) * 2)
+  );
+
+  height: calc(
+    var(--avatar-size) + (var(--ring-gap) * 2)
+  );
+}
+
+/* Ring sizes */
+
+.avatar-completion[data-size="xs"] {
+  --avatar-size: 24px;
+  --ring-width: 2px;
+  --ring-gap: 3px;
+}
+
+.avatar-completion[data-size="sm"] {
+  --avatar-size: 32px;
+  --ring-width: 2px;
+  --ring-gap: 4px;
+}
+
+.avatar-completion[data-size="md"] {
+  --avatar-size: 40px;
+}
+
+.avatar-completion[data-size="lg"] {
+  --avatar-size: 48px;
+}
+
+.avatar-completion[data-size="xl"] {
+  --avatar-size: 64px;
+}
+
+.avatar-completion[data-size="2xl"] {
+  --avatar-size: 80px;
+  --ring-width: 4px;
+  --ring-gap: 6px;
+}
+
+/* Ring colors */
+
+.avatar-completion[data-tone="primary"] {
+  --ring-color: var(--color-primary);
+}
+
+.avatar-completion[data-tone="success"] {
+  --ring-color: var(--color-secondary);
+}
+
+.avatar-completion[data-tone="tertiary"] {
+  --ring-color: var(--color-tertiary);
+}
+
+.avatar-completion[data-tone="accent"] {
+  --ring-color: var(--color-accent);
+}
+
+/* SVG ring */
+
+.avatar-completion__ring {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.avatar-completion__track,
+.avatar-completion__progress {
+  fill: none;
+  stroke-width: var(--ring-width);
+}
+
+.avatar-completion__track {
+  stroke: var(--ring-track);
+}
+
+/* =====================================================
+   PROFILE COMPLETION ANIMATION
+===================================================== */
+
+.avatar-completion {
+    --ring-circumference: 289.027;
+    --ring-progress: 0;
+
+    --ring-target: calc(
+        var(--ring-circumference) * var(--ring-progress)
+    );
+
+    --ring-final-offset: calc(
+        var(--ring-circumference) - var(--ring-target)
+    );
+}
+
+/* Progress circle */
+
+.avatar-completion__progress {
+    fill: none;
+    stroke: var(--ring-color);
+    stroke-width: var(--ring-width);
+    stroke-linecap: round;
+
+    stroke-dasharray: var(--ring-circumference);
+    stroke-dashoffset: var(--ring-final-offset);
+}
+
+/* Animation is activated exclusively by this class */
+
+.avatar-completion.is-animating
+.avatar-completion__progress {
+    animation:
+        avatar-completion-progress
+        var(--motion-duration)
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+/* Animate from empty to the configured completion */
+
+@keyframes avatar-completion-progress {
+
+    from {
+        stroke-dashoffset: var(--ring-circumference);
+    }
+
+    to {
+        stroke-dashoffset: var(--ring-final-offset);
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-completion.is-animating
+    .avatar-completion__progress {
+        animation: none;
+        stroke-dashoffset: var(--ring-final-offset);
+    }
+}
+/* Avatar inside completion wrapper */
+
+.avatar-completion > .avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+.avatar-completion.is-animating
+.avatar-completion__progress {
+    animation:
+        avatar-completion-progress
+        var(--motion-duration)
+        cubic-bezier(.86,0,.07,1)
+        forwards;
+}
+
+/* =====================================================
+   07. AVATAR GROUP
+===================================================== */
+
+.avatar-group {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.avatar-group .avatar {
+  margin-left: var(--avatar-group-spacing);
+  border: 2px solid white;
+}
+
+.avatar-group .avatar:first-child {
+  margin-left: 0;
+}
+
+.avatar-count {
+  background: var(--surface-tertiary);
+  color: var(--content-secondary);
+  font-size: 12px;
+}
+
+/* =====================================================
+   08. SHOWCASE
+===================================================== */
+
+.showcase {
+  margin-top: 20px;
+}
+
+.showcase h2 {
+  font-size: 15px;
+  margin: 0 0 24px;
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.example > span {
+  font-size: 11px;
+  color: var(--content-secondary);
+}
+
+/* =====================================================
+   09. MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   10. RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+  .playground {
+    padding: 20px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    min-height: 300px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="playground">
+
+  <header class="header">
+    <div class="eyebrow">Lattice Design System / Components</div>
+    <h1>Avatar</h1>
+    <p>Profile identity, presence and completion indicators.</p>
+  </header>
+
+  <section class="workspace">
+
+    <!-- =================================
+         PREVIEW
+    ================================== -->
+
+    <div class="panel preview">
+
+      <div
+        id="avatar-completion"
+        class="avatar-completion"
+        data-size="xl"
+        data-tone="success"
+        data-animated="false"
+        data-progress="63"
+        role="progressbar"
+        aria-label="Profile completion"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="63"
+      >
+
+        <svg
+          class="avatar-completion__ring"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <circle
+            class="avatar-completion__track"
+            cx="50"
+            cy="50"
+            r="46"
+          />
+
+          <circle
+            class="avatar-completion__progress"
+            cx="50"
+            cy="50"
+            r="46"
+          />
+        </svg>
+
+        <div
+          id="main-avatar"
+          class="avatar"
+          data-size="xl"
+          data-shape="circle"
+          data-variant="primary"
+          data-bordered="false"
+        >
+          <span id="avatar-initials">RM</span>
+
+          <span
+            id="avatar-status"
+            class="avatar-status"
+            data-status="online"
+          ></span>
+        </div>
+
+      </div>
+
+      <div class="preview-caption">
+        Live component preview
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="button" id="replay">
+          Replay animation
+        </button>
+
+        <button class="button secondary" id="reset">
+          Reset
+        </button>
+      </div>
+
+    </div>
+
+    <!-- =================================
+         CONTROLS
+    ================================== -->
+
+    <aside class="panel controls">
+
+      <div class="control-section">
+
+        <h3>Appearance</h3>
+
+        <div class="control">
+          <label for="size">Avatar size</label>
+
+          <select id="size">
+            <option value="xs">Extra Small · 24px</option>
+            <option value="sm">Small · 32px</option>
+            <option value="md">Medium · 40px</option>
+            <option value="lg">Large · 48px</option>
+            <option value="xl" selected>Extra Large · 64px</option>
+            <option value="2xl">2X Large · 80px</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="shape">Shape</label>
+
+          <select id="shape">
+            <option value="circle">Circle</option>
+            <option value="rounded">Rounded</option>
+            <option value="square">Square</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="variant">Fallback color</label>
+
+          <select id="variant">
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="tertiary">Tertiary</option>
+            <option value="accent">Accent</option>
+            <option value="neutral">Neutral</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="initials">Initials</label>
+          <input type="text" id="initials" value="RM" maxlength="3"/>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="border"/>
+          Show avatar border
+        </label>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-section">
+
+        <h3>Profile completion</h3>
+
+        <label class="toggle">
+          <input type="checkbox" id="show-completion" checked/>
+          Enable completion ring
+        </label>
+
+        <div class="control">
+
+          <div class="range-header">
+            <label for="progress">Completion percentage</label>
+            <output class="range-value" id="progress-value">63%</output>
+          </div>
+
+          <input
+            type="range"
+            id="progress"
+            min="0"
+            max="100"
+            value="63"
+            step="1"
+          />
+
+        </div>
+
+        <div class="control">
+          <label for="tone">Completion color</label>
+
+          <select id="tone">
+            <option value="success">Success</option>
+            <option value="primary">Primary</option>
+            <option value="tertiary">Tertiary</option>
+            <option value="accent">Accent</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="duration">Animation duration</label>
+
+          <select id="duration">
+            <option value="800">800ms</option>
+            <option value="1200">1200ms</option>
+            <option value="1600" selected>1600ms</option>
+            <option value="2200">2200ms</option>
+            <option value="3000">3000ms</option>
+          </select>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="animate" checked/>
+          Animate completion
+        </label>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-section">
+
+        <h3>Presence</h3>
+
+        <div class="control">
+          <label for="status">Status</label>
+
+          <select id="status">
+            <option value="">None</option>
+            <option value="online" selected>Online</option>
+            <option value="busy">Busy</option>
+            <option value="away">Away</option>
+            <option value="offline">Offline</option>
+          </select>
+        </div>
+
+      </div>
+
+    </aside>
+
+  </section>
+
+  <!-- =================================
+       SIZE SHOWCASE
+  ================================== -->
+
+  <section class="panel showcase">
+
+    <h2>Size system</h2>
+
+    <div class="gallery">
+
+      <div class="example">
+        <div class="avatar-completion" data-size="xs">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="xs" data-variant="primary">JD</div>
+        </div>
+        <span>XS</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar-completion" data-size="sm">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="sm" data-variant="secondary">MK</div>
+        </div>
+        <span>SM</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar-completion" data-size="md">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="md" data-variant="tertiary">AL</div>
+        </div>
+        <span>MD</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar-completion" data-size="lg">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="lg" data-variant="accent">SK</div>
+        </div>
+        <span>LG</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar-completion" data-size="xl">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="xl" data-variant="neutral">RM</div>
+        </div>
+        <span>XL</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar-completion" data-size="2xl">
+          <svg class="avatar-completion__ring" viewBox="0 0 100 100">
+            <circle class="avatar-completion__track" cx="50" cy="50" r="46"/>
+            <circle class="avatar-completion__progress" cx="50" cy="50" r="46"/>
+          </svg>
+          <div class="avatar" data-size="2xl" data-variant="primary">JD</div>
+        </div>
+        <span>2XL</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =================================
+       SHAPE SHOWCASE
+  ================================== -->
+
+  <section class="panel showcase">
+
+    <h2>Shape system</h2>
+
+    <div class="gallery">
+
+      <div class="example">
+        <div class="avatar" data-size="2xl" data-shape="circle" data-variant="primary">JD</div>
+        <span>Circle</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar" data-size="2xl" data-shape="rounded" data-variant="secondary">MK</div>
+        <span>Rounded</span>
+      </div>
+
+      <div class="example">
+        <div class="avatar" data-size="2xl" data-shape="square" data-variant="tertiary">AL</div>
+        <span>Square</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =================================
+       AVATAR GROUP
+  ================================== -->
+
+  <section class="panel showcase">
+
+    <h2>Avatar group</h2>
+
+    <div class="avatar-group">
+
+      <div class="avatar" data-size="lg" data-variant="primary">JD</div>
+      <div class="avatar" data-size="lg" data-variant="secondary">MK</div>
+      <div class="avatar" data-size="lg" data-variant="tertiary">AL</div>
+      <div class="avatar" data-size="lg" data-variant="accent">SK</div>
+      <div class="avatar avatar-count" data-size="lg">+4</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+/* =====================================================
+   11. PLAYGROUND CONTROLLER
+
+   JavaScript manages configuration only.
+   All animation is performed by CSS.
+===================================================== */
+
+const elements = {
+  completion: document.getElementById("avatar-completion"),
+  avatar: document.getElementById("main-avatar"),
+
+  size: document.getElementById("size"),
+  shape: document.getElementById("shape"),
+  variant: document.getElementById("variant"),
+  initials: document.getElementById("initials"),
+  border: document.getElementById("border"),
+
+  showCompletion: document.getElementById("show-completion"),
+  progress: document.getElementById("progress"),
+  progressValue: document.getElementById("progress-value"),
+  tone: document.getElementById("tone"),
+  duration: document.getElementById("duration"),
+  animate: document.getElementById("animate"),
+
+  status: document.getElementById("status"),
+  statusIndicator: document.getElementById("avatar-status"),
+
+  replay: document.getElementById("replay"),
+  reset: document.getElementById("reset")
+};
+
+/* =====================================================
+   13. UPDATE AVATAR APPEARANCE
+===================================================== */
+
+function updateAppearance() {
+  const size = elements.size.value;
+
+  elements.avatar.dataset.size = size;
+  elements.avatar.dataset.shape = elements.shape.value;
+  elements.avatar.dataset.variant = elements.variant.value;
+  elements.avatar.dataset.bordered = elements.border.checked;
+
+  elements.completion.dataset.size = size;
+  elements.completion.dataset.tone = elements.tone.value;
+
+  document.getElementById("avatar-initials").textContent =
+    elements.initials.value.trim().slice(0, 3) || "?";
+
+  elements.completion.style.display =
+    elements.showCompletion.checked
+      ? "inline-grid"
+      : "none";
+
+  // If completion is disabled, render the avatar independently.
+  if (!elements.showCompletion.checked) {
+    elements.avatar.style.display = "inline-flex";
+    elements.avatar.style.width = `var(--avatar-size-${size})`;
+    elements.avatar.style.height = `var(--avatar-size-${size})`;
+  } else {
+    elements.avatar.style.display = "";
+    elements.avatar.style.width = "";
+    elements.avatar.style.height = "";
+  }
+}
+
+/* =====================================================
+   14. UPDATE STATUS
+===================================================== */
+
+function updateStatus() {
+  const status = elements.status.value;
+
+  if (!status) {
+    elements.statusIndicator.style.display = "none";
+    return;
+  }
+
+  elements.statusIndicator.style.display = "block";
+  elements.statusIndicator.dataset.status = status;
+}
+
+/* =====================================================
+   12. PROFILE COMPLETION CONTROLLER
+===================================================== */
+
+function animateCompletion(value) {
+    const completion = elements.completion;
+    const progress = Math.min(100, Math.max(0, Number(value) || 0));
+
+    // Update the target value only.
+    completion.style.setProperty(
+        "--ring-progress",
+        progress / 100
+    );
+
+    // Keep accessibility information synchronized.
+    completion.dataset.progress = progress;
+    completion.setAttribute("aria-valuenow", progress);
+
+    // Update the displayed percentage.
+    elements.progressValue.textContent = `${progress}%`;
+
+    // Configure the CSS animation duration.
+    completion.style.setProperty(
+        "--motion-duration",
+        `${elements.duration.value}ms`
+    );
+
+    // Decide whether CSS should animate or render statically.
+    completion.dataset.animated = String(elements.animate.checked);
+
+    if (elements.animate.checked) {
+        /*
+           Restart the CSS animation.
+
+           This only changes the animation state.
+           CSS calculates and renders every animation frame.
+        */
+        completion.classList.remove("is-animating");
+
+        // Force style recalculation so the animation can restart.
+        void completion.offsetWidth;
+
+        completion.classList.add("is-animating");
+    } else {
+        completion.classList.remove("is-animating");
+    }
+}
+
+/* =====================================================
+   15. EVENTS
+===================================================== */
+
+[
+  elements.size,
+  elements.shape,
+  elements.variant,
+  elements.initials,
+  elements.border,
+  elements.showCompletion,
+  elements.tone
+].forEach(element => {
+  element.addEventListener("input", updateAppearance);
+});
+
+elements.status.addEventListener("change", updateStatus);
+
+elements.progress.addEventListener("input", event => {
+  animateCompletion(event.target.value);
+});
+
+elements.duration.addEventListener("change", () => {
+  elements.completion.style.setProperty(
+    "--motion-duration",
+    `${elements.duration.value}ms`
+  );
+
+  animateCompletion(elements.progress.value);
+});
+
+elements.animate.addEventListener("change", () => {
+  animateCompletion(elements.progress.value);
+});
+
+elements.replay.addEventListener("click", () => {
+  animateCompletion(elements.progress.value);
+});
+
+elements.reset.addEventListener("click", () => {
+  elements.size.value = "xl";
+  elements.shape.value = "circle";
+  elements.variant.value = "primary";
+  elements.initials.value = "RM";
+  elements.border.checked = false;
+
+  elements.showCompletion.checked = true;
+  elements.progress.value = 63;
+  elements.tone.value = "success";
+  elements.duration.value = 1600;
+  elements.animate.checked = true;
+
+  elements.status.value = "online";
+
+  updateAppearance();
+  updateStatus();
+  animateCompletion(elements.progress.value);
+});
+
+/* =====================================================
+   16. INITIALIZATION
+===================================================== */
+
+updateAppearance();
+updateStatus();
+animateCompletion(elements.progress.value);
+
+</script>
+
+</body>
+</html>

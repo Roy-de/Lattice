@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice Accordion Playground</title>
+
+<style>
+:root {
+    --surface-primary: #ffffff;
+    --surface-secondary: #f6f7f9;
+    --surface-tertiary: #eef1f5;
+
+    --text-primary: #202733;
+    --text-secondary: #697586;
+    --content-tertiary: #8993a2;
+
+    --border-subtle: #e4e8ee;
+    --border-strong: #d3d9e2;
+
+    --primary: #8b6b3f;
+    --primary-container: #f3eadc;
+    --primary-on-container: #72532e;
+
+    --shape-radius-sm: 6px;
+    --shape-radius-md: 9px;
+    --shape-radius-lg: 12px;
+
+    --accordion-motion: 320ms;
+    --accordion-easing: cubic-bezier(.16, 1, .3, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: var(--text-primary);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.playground {
+    max-width: 1180px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 0 0 7px;
+    letter-spacing: -.6px;
+}
+
+.header p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 14px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.preview {
+    min-height: 420px;
+    padding: 40px;
+    background-color: #fff;
+    background-image: radial-gradient(#e7eaf0 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.preview-content {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.preview-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--content-tertiary);
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+/* =========================================================
+   ACCORDION ROOT
+   ========================================================= */
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* =========================================================
+   ITEM
+   ========================================================= */
+
+.accordion__item {
+    position: relative;
+    background: var(--surface-primary);
+    min-width: 0;
+}
+
+.accordion--bordered .accordion__item {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--shape-radius-md);
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.accordion--separated .accordion__item {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.accordion--flush .accordion__item {
+    border: 0;
+    border-radius: 0;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.accordion__trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.accordion__trigger:hover {
+    background: var(--surface-secondary);
+}
+
+.accordion__trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
+    border-radius: var(--shape-radius-sm);
+}
+
+.accordion__item[data-disabled="true"] .accordion__trigger {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.accordion__leading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--text-secondary);
+}
+
+.accordion__heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.accordion__title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.accordion__description {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.accordion__trailing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   PLUS / MINUS INDICATOR
+   ========================================================= */
+
+.accordion__indicator {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+
+    border-radius: 50%;
+    background: var(--surface-secondary);
+
+    transition:
+        background-color 240ms ease,
+        transform 320ms var(--accordion-easing);
+}
+
+.accordion__indicator-horizontal,
+.accordion__indicator-vertical {
+    position: absolute;
+    width: 11px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--text-secondary);
+
+    transition:
+        transform 320ms var(--accordion-easing),
+        opacity 220ms ease,
+        background-color 220ms ease;
+}
+
+.accordion__indicator-vertical {
+    transform: rotate(90deg);
+}
+
+.accordion__item[data-open="true"] .accordion__indicator {
+    background: var(--primary-container);
+}
+
+.accordion__item[data-open="true"] .accordion__indicator-horizontal,
+.accordion__item[data-open="true"] .accordion__indicator-vertical {
+    background: var(--primary-on-container);
+}
+
+.accordion__item[data-open="true"] .accordion__indicator-vertical {
+    transform: rotate(90deg) scaleX(0);
+    opacity: 0;
+}
+
+/* =========================================================
+   CONTENT PANEL
+   ========================================================= */
+
+.accordion__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition:
+        grid-template-rows var(--accordion-motion)
+            cubic-bezier(.4, 0, .2, 1),
+        opacity 220ms ease;
+}
+
+.accordion__item[data-open="true"] .accordion__content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+
+    transition:
+        grid-template-rows var(--accordion-motion)
+            var(--accordion-easing),
+        opacity 280ms ease;
+}
+
+.accordion__content-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.accordion__content-body {
+    padding: 0 16px 18px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+
+    opacity: 0;
+    transform: translateY(-8px);
+
+    transition:
+        opacity 220ms ease,
+        transform 300ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.accordion__item[data-open="true"] .accordion__content-body {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity 280ms ease 30ms,
+        transform 360ms var(--accordion-easing) 30ms;
+}
+
+/* =========================================================
+   TEXT REVEAL
+   ========================================================= */
+
+.accordion__content-body > * {
+    opacity: 0;
+    transform: translateY(9px);
+    clip-path: inset(0 0 30% 0);
+
+    transition:
+        opacity 240ms ease,
+        transform 360ms var(--accordion-easing),
+        clip-path 360ms var(--accordion-easing);
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > * {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > *:nth-child(1) {
+    transition-delay: 70ms;
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > *:nth-child(2) {
+    transition-delay: 130ms;
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > *:nth-child(3) {
+    transition-delay: 190ms;
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > *:nth-child(4) {
+    transition-delay: 250ms;
+}
+
+.accordion__item[data-open="true"]
+.accordion__content-body > *:nth-child(5) {
+    transition-delay: 310ms;
+}
+
+.accordion__content-body p {
+    margin: 0 0 12px;
+}
+
+.accordion__content-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
+
+.accordion__item[data-disabled="true"] {
+    pointer-events: none;
+}
+
+/* =========================================================
+   ALIGNMENT
+   ========================================================= */
+
+.accordion--center .accordion__trigger {
+    text-align: center;
+}
+
+.accordion--center .accordion__heading {
+    text-align: center;
+}
+
+/* =========================================================
+   MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .accordion__content,
+    .accordion__content-body,
+    .accordion__content-body > *,
+    .accordion__indicator,
+    .accordion__indicator-horizontal,
+    .accordion__indicator-vertical {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   PLAYGROUND CONTROLS
+   ========================================================= */
+
+.controls {
+    padding: 18px;
+}
+
+.control {
+    margin-bottom: 17px;
+}
+
+.control label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.control input,
+.control select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    background: white;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+}
+
+.control input:focus,
+.control select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #8b6b3f18;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.toggle input {
+    accent-color: var(--primary);
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--content-tertiary);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin: 22px 0 12px;
+}
+
+@media(max-width: 760px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .playground {
+        margin: 24px auto;
+    }
+
+    .preview {
+        padding: 24px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="header">
+        <h1>Accordion</h1>
+        <p>Configure, inspect and preview the Lattice Accordion component.</p>
+    </header>
+
+    <div class="workspace">
+
+        <section class="panel">
+            <div class="panel-heading">Live preview</div>
+
+            <div class="preview">
+                <div class="preview-content">
+                    <div class="preview-label">Selected configuration</div>
+                    <div id="accordion-preview"></div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="panel-heading">Properties</div>
+
+            <div class="controls">
+
+                <div class="control">
+                    <label for="mode">Expansion mode</label>
+                    <select id="mode">
+                        <option value="single">Single</option>
+                        <option value="multiple">Multiple</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label for="appearance">Appearance</label>
+                    <select id="appearance">
+                        <option value="bordered">Bordered</option>
+                        <option value="separated">Separated</option>
+                        <option value="flush">Flush</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label for="initial">Initially expanded item</label>
+                    <select id="initial">
+                        <option value="0">First item</option>
+                        <option value="1">Second item</option>
+                        <option value="2">Third item</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Behaviour</div>
+
+                <label class="toggle">
+                    <input id="collapsible" type="checkbox" checked>
+                    Allow all items to collapse
+                </label>
+
+                <label class="toggle">
+                    <input id="disabled" type="checkbox">
+                    Disable second item
+                </label>
+
+                <label class="toggle">
+                    <input id="leading" type="checkbox">
+                    Show leading icons
+                </label>
+
+                <label class="toggle">
+                    <input id="description" type="checkbox" checked>
+                    Show descriptions
+                </label>
+
+                <label class="toggle">
+                    <input id="center" type="checkbox">
+                    Center header content
+                </label>
+
+                <div class="section-title">Animation</div>
+
+                <div class="control">
+                    <label for="duration">Duration (ms)</label>
+                    <input id="duration" type="range"
+                           min="100" max="700" step="50" value="320">
+                </div>
+
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<script>
+const items = [
+    {
+        title: "What is Lattice?",
+        description: "About the platform",
+        icon: "◈",
+        content: [
+            "Lattice is a design system and SDUI platform focused on making complexity feel simple.",
+            "It provides reusable components, layout primitives and a structured way to compose interfaces.",
+            "The goal is to make important things obvious while keeping implementation complexity manageable."
+        ]
+    },
+    {
+        title: "How does the component system work?",
+        description: "Components and composition",
+        icon: "▦",
+        content: [
+            "Components expose configurable parameters and metadata.",
+            "This allows the same component library to power both application interfaces and the visual designer.",
+            "The registry makes components discoverable and their properties available to the SDUI engine."
+        ]
+    },
+    {
+        title: "Can I customize the appearance?",
+        description: "Themes and design tokens",
+        icon: "◉",
+        content: [
+            "Lattice uses semantic design tokens for color, typography, spacing and shape.",
+            "Components consume those tokens so that themes can change without rewriting component styles.",
+            "This keeps the visual language consistent across the entire application."
+        ]
+    }
+];
+
+const get = id => document.getElementById(id);
+
+let openItems = new Set();
+let currentConfig = null;
+
+function readConfig() {
+    return {
+        mode: get("mode").value,
+        appearance: get("appearance").value,
+        initial: get("initial").value,
+        collapsible: get("collapsible").checked,
+        disabled: get("disabled").checked,
+        leading: get("leading").checked,
+        description: get("description").checked,
+        center: get("center").checked,
+        duration: Number(get("duration").value)
+    };
+}
+
+/* =========================================================
+   ITEM STATE
+   ========================================================= */
+
+function updateItemState(itemElement, isOpen) {
+    const trigger = itemElement.querySelector(
+        ".accordion__trigger"
+    );
+
+    itemElement.dataset.open = String(isOpen);
+
+    trigger.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+}
+
+function updateAllItemStates() {
+    const accordion = get("accordion-preview").querySelector(
+        ".accordion"
+    );
+
+    if (!accordion) return;
+
+    const itemElements = accordion.querySelectorAll(
+        ".accordion__item"
+    );
+
+    itemElements.forEach((element, index) => {
+        updateItemState(
+            element,
+            openItems.has(index)
+        );
+    });
+}
+
+/* =========================================================
+   ITEM CREATION
+   ========================================================= */
+
+function createIndicator() {
+    const indicator = document.createElement("span");
+    indicator.className = "accordion__indicator";
+    indicator.setAttribute("aria-hidden", "true");
+
+    const horizontal = document.createElement("span");
+    horizontal.className = "accordion__indicator-horizontal";
+
+    const vertical = document.createElement("span");
+    vertical.className = "accordion__indicator-vertical";
+
+    indicator.append(horizontal, vertical);
+
+    return indicator;
+}
+
+function createItem(item, index, config) {
+    const isOpen = openItems.has(index);
+    const isDisabled = config.disabled && index === 1;
+
+    const wrapper = document.createElement("section");
+    wrapper.className = "accordion__item";
+    wrapper.dataset.open = String(isOpen);
+    wrapper.dataset.disabled = String(isDisabled);
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "accordion__trigger";
+    trigger.id = `accordion-heading-${index}`;
+    trigger.setAttribute("aria-expanded", String(isOpen));
+    trigger.setAttribute("aria-controls", `accordion-content-${index}`);
+    trigger.disabled = isDisabled;
+
+    if (config.leading) {
+        const leading = document.createElement("span");
+        leading.className = "accordion__leading";
+        leading.textContent = item.icon;
+        leading.setAttribute("aria-hidden", "true");
+
+        trigger.append(leading);
+    }
+
+    const heading = document.createElement("span");
+    heading.className = "accordion__heading";
+
+    const title = document.createElement("span");
+    title.className = "accordion__title";
+    title.textContent = item.title;
+
+    heading.append(title);
+
+    if (config.description) {
+        const description = document.createElement("span");
+        description.className = "accordion__description";
+        description.textContent = item.description;
+
+        heading.append(description);
+    }
+
+    const trailing = document.createElement("span");
+    trailing.className = "accordion__trailing";
+    trailing.append(createIndicator());
+
+    trigger.append(heading, trailing);
+
+    trigger.addEventListener("click", () => {
+        toggleItem(index, config);
+    });
+
+    const content = document.createElement("div");
+    content.className = "accordion__content";
+    content.id = `accordion-content-${index}`;
+    content.setAttribute("role", "region");
+    content.setAttribute("aria-labelledby", trigger.id);
+
+    const inner = document.createElement("div");
+    inner.className = "accordion__content-inner";
+
+    const body = document.createElement("div");
+    body.className = "accordion__content-body";
+
+    item.content.forEach(text => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        body.append(paragraph);
+    });
+
+    inner.append(body);
+    content.append(inner);
+
+    wrapper.append(trigger, content);
+
+    return wrapper;
+}
+
+/* =========================================================
+   INTERACTION
+   ========================================================= */
+
+function toggleItem(index, config) {
+    const currentlyOpen = openItems.has(index);
+
+    if (currentlyOpen) {
+        if (!config.collapsible) return;
+
+        openItems.delete(index);
+    } else {
+        if (config.mode === "single") {
+            openItems.clear();
+        }
+
+        openItems.add(index);
+    }
+
+    // Update the existing DOM instead of recreating it.
+    // This preserves CSS transitions and keyboard focus.
+    updateAllItemStates();
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+
+function render() {
+    currentConfig = readConfig();
+
+    const config = currentConfig;
+    const preview = get("accordion-preview");
+
+    const accordion = document.createElement("div");
+
+    accordion.className = [
+        "accordion",
+        `accordion--${config.appearance}`,
+        config.center ? "accordion--center" : ""
+    ].filter(Boolean).join(" ");
+
+    accordion.style.setProperty(
+        "--accordion-motion",
+        `${config.duration}ms`
+    );
+
+    items.forEach((item, index) => {
+        accordion.append(
+            createItem(item, index, config)
+        );
+    });
+
+    preview.replaceChildren(accordion);
+}
+
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
+
+function initialize() {
+    const config = readConfig();
+
+    openItems.clear();
+
+    if (config.initial !== "none") {
+        openItems.add(Number(config.initial));
+    }
+
+    render();
+}
+
+/* =========================================================
+   CONTROL EVENTS
+   ========================================================= */
+
+[
+    "mode",
+    "appearance",
+    "initial",
+    "collapsible",
+    "disabled",
+    "leading",
+    "description",
+    "center",
+    "duration"
+].forEach(id => {
+    get(id).addEventListener("change", () => {
+        if (id === "initial") {
+            initialize();
+            return;
+        }
+
+        render();
+    });
+});
+
+initialize();
+</script>
+
+</body>
+</html>
