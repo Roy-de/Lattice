@@ -2,28 +2,53 @@
 @using Lattice.Designer.Components.Hierarchy
 @using Lattice.Designer.Components.Inspector
 @using Lattice.Designer.Components.Palette
+@using Lattice.Shared.DesignSystem.Components.Icons
 @namespace Lattice.Designer.Components.Workspace
 
 <div class="designer-workspace">
 
-    <header class="designer-workspace__toolbar">
+    <header class="designer-workspace__toolbar" inert="@IsAnyDialogOpen">
         <div class="designer-workspace__brand">
             <span class="designer-workspace__brand-name">
                 Lattice
             </span>
 
             <span class="designer-workspace__brand-divider"></span>
+            <a class="designer-workspace__action" href="/designer/components">Component Explorer</a>
             <button
                 class="designer-workspace__action"
-                @onclick="CreateNewScreen">
+                @onclick="OpenNewScreenDialog"
+                @ref="_newScreenButton">
                 New Screen
             </button>
-            <span class="designer-workspace__document-name">
+            <button type="button"
+                    class="designer-workspace__document-name"
+                    aria-label="Rename current screen"
+                    disabled="@(DocumentService.CurrentDesignerDocument is null)"
+                    @onclick="OpenRenameScreenDialog"
+                    @ref="_renameScreenButton">
                 @DocumentService.CurrentDesignerDocument?.Screen.Name
-            </span>
+            </button>
         </div>
 
         <div class="designer-workspace__actions">
+            <label class="designer-workspace__viewport-label" for="designer-viewport-select">Viewport</label>
+            <select id="designer-viewport-select"
+                    class="designer-workspace__select"
+                    aria-label="Preview viewport"
+                    value="@SelectedViewportProfileId"
+                    disabled="@(DocumentService.CurrentDesignerDocument is null)"
+                    @onchange="SelectViewport">
+                @if (IsCustomViewport)
+                {
+                    <option value="">@CustomViewportLabel</option>
+                }
+                @foreach (var profile in DeviceProfiles.GetAll())
+                {
+                    <option value="@profile.Id">@profile.Name · @profile.Width × @profile.Height</option>
+                }
+            </select>
+
             <button
                 class="designer-workspace__action"
                 disabled="@(!History.CanUndo)"
@@ -39,51 +64,333 @@
             </button>
 
             <button
+                class="designer-workspace__action"
+                disabled="@(!CanDuplicateSelectedComponent)"
+                @onclick="DuplicateSelectedComponent">
+                Duplicate
+            </button>
+
+            <button
+                class="designer-workspace__action"
+                disabled="@(!CanRemoveSelectedComponent)"
+                @onclick="RemoveSelectedComponent">
+                Delete
+            </button>
+            <button
                 class="designer-workspace__action designer-workspace__action--primary"
-                @onclick="Export">
+                disabled="@(DocumentService.CurrentDesignerDocument is null)"
+                @onclick="Export"
+                @ref="_exportButton">
                 Export
             </button>
         </div>
     </header>
 
-    <div class="designer-workspace__body">
+
+    @if (!string.IsNullOrWhiteSpace(_workspaceMessage))
+    {
+        <div class="designer-workspace__notice" role="status" inert="@IsAnyDialogOpen">
+            @_workspaceMessage
+        </div>
+    }
+    <div class="designer-workspace__body" inert="@IsAnyDialogOpen">
 
         <aside class="designer-workspace__sidebar">
-            <div class="designer-workspace__panel">
+            <div class="designer-workspace__panel @(_isPaletteExpanded ? string.Empty : "designer-workspace__panel--collapsed")">
                 <div class="designer-workspace__panel-header">
-                    Components
+                    <button type="button"
+                            class="designer-workspace__panel-toggle"
+                            aria-expanded="@_isPaletteExpanded"
+                            aria-controls="designer-component-palette"
+                            @onclick="TogglePalette">
+                        <span>Components</span>
+                        <Icon Name="chevron-right" Size="14" />
+                    </button>
                 </div>
 
-                <div class="designer-workspace__panel-content">
-                    <ComponentPalette OnComponentSelected="AddComponent"/>
+                <div id="designer-component-palette"
+                     class="designer-workspace__panel-content"
+                     hidden="@(!_isPaletteExpanded)">
+                    <ComponentPalette OnComponentSelected="AddComponent"
+                                      OnComponentDragStarted="SetDraggedComponent"
+                                      OnComponentDragEnded="ClearDraggedComponent" />
                 </div>
             </div>
 
-            <div class="designer-workspace__panel designer-workspace__panel--hierarchy">
+            <div class="designer-workspace__panel designer-workspace__panel--hierarchy @(_isHierarchyExpanded ? string.Empty : "designer-workspace__panel--collapsed")">
                 <div class="designer-workspace__panel-header">
-                    Hierarchy
+                    <button type="button"
+                            class="designer-workspace__panel-toggle"
+                            aria-expanded="@_isHierarchyExpanded"
+                            aria-controls="designer-component-hierarchy"
+                            @onclick="ToggleHierarchy">
+                        <span>Hierarchy</span>
+                        <Icon Name="chevron-right" Size="14" />
+                    </button>
                 </div>
 
-                <div class="designer-workspace__panel-content">
-                    <ComponentHierarchy />
+                <div id="designer-component-hierarchy"
+                     class="designer-workspace__panel-content"
+                     hidden="@(!_isHierarchyExpanded)">
+                    <ComponentHierarchy OnMessage="ShowWorkspaceMessage" />
                 </div>
             </div>
         </aside>
 
         <main class="designer-workspace__canvas">
-            <DesignerCanvas />
+            <div class="designer-workspace__canvas-tools" aria-label="Canvas zoom controls">
+                <span class="designer-workspace__canvas-title">Canvas</span>
+                <div class="designer-workspace__zoom-controls">
+                    <label class="designer-workspace__highlight-label" for="designer-layout-highlight">Layouts</label>
+                    <select id="designer-layout-highlight"
+                            class="designer-workspace__highlight-select"
+                            aria-label="Layout highlight mode"
+                            title="Control layout boundary highlighting"
+                            value="@_layoutHighlightMode"
+                            @onchange="SetLayoutHighlightMode">
+                        <option value="automatic">Automatic</option>
+                        <option value="selected">Selected</option>
+                        <option value="always">Always visible</option>
+                        <option value="off">Off</option>
+                    </select>
+                    <button type="button"
+                            class="designer-workspace__zoom-button"
+                            aria-label="Zoom out"
+                            title="Zoom out"
+                            disabled="@(_zoomPercent <= MinZoomPercent)"
+                            @onclick="() => ChangeZoom(-10)"><Icon Name="minus" Size="14" /></button>
+                    <span class="designer-workspace__zoom-value" aria-live="polite">@_zoomPercent%</span>
+                    <button type="button"
+                            class="designer-workspace__zoom-button"
+                            aria-label="Zoom in"
+                            title="Zoom in"
+                            disabled="@(_zoomPercent >= MaxZoomPercent)"
+                            @onclick="() => ChangeZoom(10)"><Icon Name="plus" Size="14" /></button>
+                    <button type="button"
+                            class="designer-workspace__zoom-fit"
+                            title="Fit artboard to canvas"
+                            @onclick="FitCanvas">Fit</button>
+                </div>
+            </div>
+            <DesignerCanvas ZoomPercent="_zoomPercent"
+                            DraggedComponent="_draggedComponent"
+                            LayoutHighlightMode="_layoutHighlightMode"
+                            OnZoomChanged="SetZoom"
+                            OnMessage="ShowWorkspaceMessage"
+                            @ref="_designerCanvas" />
         </main>
 
         <aside class="designer-workspace__inspector">
             <div class="designer-workspace__panel-header">
-                Properties
+                <button type="button"
+                        class="designer-workspace__panel-toggle"
+                        aria-expanded="@_isInspectorExpanded"
+                        aria-controls="designer-property-inspector"
+                        @onclick="ToggleInspector">
+                    <span>Properties</span>
+                    <Icon Name="chevron-right" Size="14"/>
+                </button>
             </div>
 
-            <div class="designer-workspace__panel-content">
+            <div id="designer-property-inspector"
+                 class="designer-workspace__panel-content"
+                 hidden="@(!_isInspectorExpanded)">
                 <PropertyInspector />
             </div>
         </aside>
 
     </div>
 
+
+    @if (_isScreenDialogOpen)
+    {
+        <div class="designer-dialog-backdrop"
+             role="presentation"
+             @onclick="CloseScreenDialog">
+            <section class="designer-dialog"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="designer-screen-dialog-title"
+                     @onclick:stopPropagation="true"
+                     @onkeydown="HandleScreenDialogKeyDown">
+                <header class="designer-dialog__header">
+                    <h2 id="designer-screen-dialog-title">Create screen</h2>
+                    <button type="button"
+                            class="designer-dialog__close"
+                            aria-label="Close dialog"
+                            @onclick="CloseScreenDialog"><Icon Name="x" Size="16" /></button>
+                </header>
+
+                <form class="designer-dialog__form"
+                      @onsubmit="CreateNewScreen"
+                      @onsubmit:preventDefault="true">
+                    <label class="designer-dialog__field">
+                        <span>Screen name</span>
+                        <input type="text"
+                               @bind="_newScreenName"
+                               @ref="_screenNameInput"
+                               required
+                               maxlength="120"
+                               autofocus />
+                    </label>
+
+                    @if (RootLayoutOptions.Count > 0)
+                    {
+                        <label class="designer-dialog__field">
+                            <span>Root layout</span>
+                            <select @bind="_selectedRootComponent" required>
+                                <option value="">Choose a root layout</option>
+                                @foreach (var rootOption in RootLayoutOptions)
+                                {
+                                    <option value="@rootOption.Name">@rootOption.Name</option>
+                                }
+                            </select>
+                            <span class="designer-dialog__description">
+                                @SelectedRootLayoutDescription
+                            </span>
+                        </label>
+                    }
+                    else
+                    {
+                        <p class="designer-dialog__empty" role="status">
+                            No registered layout component with a content slot is available as a screen root.
+                        </p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(_screenCreationError))
+                    {
+                        <p class="designer-dialog__error" role="alert">@_screenCreationError</p>
+                    }
+
+                    <footer class="designer-dialog__actions">
+                        <button type="button"
+                                class="designer-workspace__action"
+                                @onclick="CloseScreenDialog">Cancel</button>
+                        <button type="submit"
+                                class="designer-workspace__action designer-workspace__action--primary"
+                                disabled="@(RootLayoutOptions.Count == 0 || string.IsNullOrWhiteSpace(_selectedRootComponent))">Create screen</button>
+                    </footer>
+                </form>
+            </section>
+        </div>
+    }
+
+    @if (_isReplaceConfirmationOpen)
+    {
+        <div class="designer-dialog-backdrop"
+             role="presentation"
+             @onclick="CancelNewScreenReplacement">
+            <section class="designer-dialog"
+                     role="alertdialog"
+                     aria-modal="true"
+                     aria-labelledby="designer-replace-confirmation-title"
+                     aria-describedby="designer-replace-confirmation-description"
+                     @onclick:stopPropagation="true"
+                     @onkeydown="HandleNewScreenConfirmationKeyDown">
+                <header class="designer-dialog__header">
+                    <h2 id="designer-replace-confirmation-title">Replace the current screen?</h2>
+                    <button type="button"
+                            class="designer-dialog__close"
+                            aria-label="Cancel creating a new screen"
+                            @onclick="CancelNewScreenReplacement"><Icon Name="x" Size="16" /></button>
+                </header>
+                <div class="designer-dialog__form">
+                    <p id="designer-replace-confirmation-description" class="designer-dialog__description">
+                        This screen has unsaved changes. Export its JSON before replacing it if you need to keep a copy.
+                    </p>
+                    <footer class="designer-dialog__actions">
+                        <button type="button"
+                                class="designer-workspace__action"
+                                @onclick="CancelNewScreenReplacement">Keep editing</button>
+                        <button type="button"
+                                class="designer-workspace__action designer-workspace__action--primary"
+                                @onclick="ConfirmNewScreenReplacement"
+                                @ref="_confirmNewScreenButton">Continue</button>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    }
+
+    @if (_isRenameDialogOpen)
+    {
+        <div class="designer-dialog-backdrop"
+             role="presentation"
+             @onclick="CloseRenameScreenDialog">
+            <section class="designer-dialog"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="designer-rename-dialog-title"
+                     @onclick:stopPropagation="true"
+                     @onkeydown="HandleRenameDialogKeyDown">
+                <header class="designer-dialog__header">
+                    <h2 id="designer-rename-dialog-title">Rename screen</h2>
+                    <button type="button"
+                            class="designer-dialog__close"
+                            aria-label="Close dialog"
+                            @onclick="CloseRenameScreenDialog"><Icon Name="x" Size="16" /></button>
+                </header>
+
+                <form class="designer-dialog__form"
+                      @onsubmit="RenameCurrentScreen"
+                      @onsubmit:preventDefault="true">
+                    <label class="designer-dialog__field">
+                        <span>Screen name</span>
+                        <input type="text"
+                               @bind="_renameScreenName"
+                               @ref="_renameScreenNameInput"
+                               required
+                               maxlength="120" />
+                    </label>
+
+                    @if (!string.IsNullOrWhiteSpace(_screenRenameError))
+                    {
+                        <p class="designer-dialog__error" role="alert">@_screenRenameError</p>
+                    }
+
+                    <footer class="designer-dialog__actions">
+                        <button type="button" class="designer-workspace__action" @onclick="CloseRenameScreenDialog">Cancel</button>
+                        <button type="submit" class="designer-workspace__action designer-workspace__action--primary">Rename screen</button>
+                    </footer>
+                </form>
+            </section>
+        </div>
+    }
+
+    @if (_isExportDialogOpen)
+    {
+        <div class="designer-dialog-backdrop"
+             role="presentation"
+             @onclick="CloseExportDialog">
+            <section class="designer-dialog designer-dialog--export"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="designer-export-dialog-title"
+                     @onclick:stopPropagation="true"
+                     @onkeydown="HandleExportDialogKeyDown">
+                <header class="designer-dialog__header">
+                    <h2 id="designer-export-dialog-title">Export screen definition</h2>
+                    <button type="button"
+                            class="designer-dialog__close"
+                            aria-label="Close dialog"
+                            @onclick="CloseExportDialog"><Icon Name="x" Size="16" /></button>
+                </header>
+
+                <div class="designer-dialog__form">
+                    <p class="designer-dialog__description">
+                        Select and copy this JSON screen definition.
+                    </p>
+                    <textarea class="designer-dialog__json"
+                              aria-label="Screen definition JSON"
+                              readonly
+                              @ref="_exportJsonInput">@_exportJson</textarea>
+                    <footer class="designer-dialog__actions">
+                        <button type="button"
+                                class="designer-workspace__action designer-workspace__action--primary"
+                                @onclick="CloseExportDialog">Done</button>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    }
 </div>

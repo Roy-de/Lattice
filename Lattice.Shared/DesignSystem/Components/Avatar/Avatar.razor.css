@@ -3,20 +3,27 @@
    ========================================================= */
 
 .avatar {
+    --avatar-size: 40px;
+    --avatar-radius: 50%;
+
+    --avatar-ring-width: 3px;
+    --avatar-ring-gap: 5px;
+    --avatar-ring-duration: 1600ms;
+    --avatar-completion-value: 0;
+
     position: relative;
+    display: inline-grid;
+    place-items: center;
 
-    display: inline-flex;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-
-    overflow: visible;
-
-    color: var(--avatar-text, var(--text-secondary));
-    background: var(--avatar-background, var(--surface-secondary));
-
     vertical-align: middle;
     isolation: isolate;
+
+    color: var(--avatar-text, var(--text-secondary));
+    background: transparent;
 }
 
 /* =========================================================
@@ -24,28 +31,27 @@
    ========================================================= */
 
 .avatar--extrasmall {
-    width: 24px;
-    height: 24px;
+    --avatar-size: 24px;
 }
 
 .avatar--small {
-    width: 32px;
-    height: 32px;
+    --avatar-size: 32px;
 }
 
 .avatar--medium {
-    width: 40px;
-    height: 40px;
+    --avatar-size: 40px;
 }
 
 .avatar--large {
-    width: 48px;
-    height: 48px;
+    --avatar-size: 48px;
 }
 
 .avatar--extralarge {
-    width: 64px;
-    height: 64px;
+    --avatar-size: 64px;
+}
+
+.avatar--extraextralarge {
+    --avatar-size: 80px;
 }
 
 /* =========================================================
@@ -53,15 +59,74 @@
    ========================================================= */
 
 .avatar--circle {
-    border-radius: 50%;
+    --avatar-radius: 50%;
 }
 
 .avatar--rounded {
-    border-radius: var(--shape-radius-md);
+    --avatar-radius: var(--shape-radius-md);
 }
 
 .avatar--square {
-    border-radius: var(--shape-radius-sm);
+    --avatar-radius: var(--shape-radius-sm);
+}
+
+/* =========================================================
+   AVATAR SURFACE
+   ========================================================= */
+
+.avatar__surface {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    
+    border-radius: var(--avatar-radius);
+
+    background: var(--avatar-background, var(--surface-secondary));
+    color: var(--avatar-text, var(--text-secondary));
+
+    z-index: 1;
+}
+
+/* =========================================================
+   FALLBACK VARIANTS
+   ========================================================= */
+
+.avatar--primary .avatar__surface {
+    --avatar-background: var(--avatar-primary-background, var(--surface-secondary));
+    --avatar-text: var(--avatar-primary-foreground, var(--text-primary));
+}
+
+.avatar--secondary .avatar__surface {
+    --avatar-background: var(--avatar-secondary-background, var(--surface-secondary));
+    --avatar-text: var(--avatar-secondary-foreground, var(--text-primary));
+}
+
+.avatar--tertiary .avatar__surface {
+    --avatar-background: var(--avatar-tertiary-background, var(--surface-secondary));
+    --avatar-text: var(--avatar-tertiary-foreground, var(--text-primary));
+}
+
+.avatar--accent .avatar__surface {
+    --avatar-background: var(--avatar-accent-background, var(--surface-secondary));
+    --avatar-text: var(--avatar-accent-foreground, var(--text-primary));
+}
+
+.avatar--neutral .avatar__surface {
+    --avatar-background: var(--surface-tertiary);
+    --avatar-text: var(--text-secondary);
+}
+
+/* Explicit custom colors take precedence over variants. */
+.avatar[style*="--avatar-background"] .avatar__surface {
+    background: var(--avatar-background);
+}
+
+.avatar[style*="--avatar-text"] .avatar__surface {
+    color: var(--avatar-text);
 }
 
 /* =========================================================
@@ -70,7 +135,6 @@
 
 .avatar__image {
     display: block;
-
     width: 100%;
     height: 100%;
 
@@ -91,6 +155,7 @@
     height: 100%;
 
     font-family: var(--caption1-font-family);
+    font-size: calc(var(--avatar-size) * .34);
     font-weight: var(--caption1-font-weight);
     font-style: var(--caption1-font-style);
 
@@ -114,7 +179,16 @@
 }
 
 /* =========================================================
-   STATUS INDICATOR
+   BORDER
+   ========================================================= */
+
+.avatar--bordered .avatar__surface {
+    outline: 2px solid var(--surface-primary);
+    box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+/* =========================================================
+   STATUS
    ========================================================= */
 
 .avatar__status {
@@ -130,6 +204,8 @@
 
     border: 2px solid var(--surface-primary);
     border-radius: 50%;
+
+    z-index: 2;
 }
 
 .avatar--online .avatar__status {
@@ -146,4 +222,281 @@
 
 .avatar--offline .avatar__status {
     background: var(--text-tertiary);
+}
+
+/* =========================================================
+   COMPLETION RING
+   ========================================================= */
+
+.avatar__completion {
+    position: absolute;
+
+    width: calc(100% + var(--avatar-ring-gap) * 2);
+    height: calc(100% + var(--avatar-ring-gap) * 2);
+
+    inset: calc(var(--avatar-ring-gap) * -1);
+
+    overflow: visible;
+    pointer-events: none;
+
+    transform: rotate(-90deg);
+    z-index: 0;
+}
+
+.avatar__completion-track,
+.avatar__completion-progress {
+    fill: none;
+    stroke-width: var(--avatar-ring-width);
+}
+
+.avatar__completion-track {
+    stroke: var(--border-subtle);
+}
+
+.avatar__completion-progress {
+    stroke: var(--feedback-success-foreground);
+    stroke-linecap: round;
+
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--avatar-completion-value));
+}
+
+/* =========================================================
+   COMPLETION TONES
+   ========================================================= */
+
+.avatar--completion-primary .avatar__completion-progress {
+    stroke: var(--ring-primary);
+}
+
+.avatar--completion-success .avatar__completion-progress {
+    stroke: var(--feedback-success-foreground);
+}
+
+.avatar--completion-tertiary .avatar__completion-progress {
+    stroke: var(--ring-tertiary);
+}
+
+.avatar--completion-accent .avatar__completion-progress {
+    stroke: var(--ring-accent);
+}
+
+/* =========================================================
+   COMPLETION MOTION
+   ========================================================= */
+
+.avatar--completion-animated .avatar__completion-progress {
+    transition:
+            stroke-dashoffset var(--avatar-ring-duration)
+            cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar--completion-animated .avatar__completion-progress {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   IMAGE PREVIEW TRIGGER
+   ========================================================= */
+
+.avatar__trigger {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: 0;
+    margin: 0;
+
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.avatar__trigger:focus-visible {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 3px;
+    border-radius: var(--avatar-radius);
+}
+
+.avatar__trigger .avatar__surface {
+    cursor: inherit;
+    transition: filter 180ms ease-out;
+}
+
+.avatar__trigger:hover .avatar__surface {
+    filter: brightness(.94);
+}
+
+/* =========================================================
+   IMAGE PREVIEW
+   ========================================================= */
+
+.avatar-preview {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgb(0 0 0 / .82);
+
+    z-index: 9999;
+
+    opacity: 1;
+    animation: avatar-preview-backdrop-in 220ms ease-out both;
+}
+
+.avatar-preview__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    transform: scale(1);
+    opacity: 1;
+
+    animation: avatar-preview-grow 420ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.avatar-preview__image {
+    display: block;
+
+    max-width: min(92vw, 1100px);
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: var(--shape-radius-md);
+
+    box-shadow: 0 24px 80px rgb(0 0 0 / .35);
+}
+
+.avatar-preview__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / .2);
+    border-radius: 50%;
+
+    background: rgb(255 255 255 / .12);
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+            background 160ms ease-out,
+            transform 160ms ease-out;
+}
+
+.avatar-preview__close:hover {
+    background: rgb(255 255 255 / .24);
+    transform: scale(1.08);
+}
+
+.avatar-preview__close:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   PREVIEW ANIMATION
+   ========================================================= */
+
+@keyframes avatar-preview-grow {
+    from {
+        opacity: 0;
+        transform: scale(.72);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes avatar-preview-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-preview,
+    .avatar-preview__content,
+    .avatar-preview__close {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PREVIEW EXIT ANIMATION
+   ========================================================= */
+
+.avatar-preview--closing {
+    pointer-events: none;
+    animation: avatar-preview-backdrop-out 220ms ease-in both;
+}
+
+.avatar-preview--closing .avatar-preview__content {
+    animation: avatar-preview-shrink 220ms cubic-bezier(.4, 0, 1, 1) both;
+}
+
+.avatar-preview--closing .avatar-preview__close {
+    opacity: 0;
+    transition: opacity 120ms ease-in;
+}
+
+@keyframes avatar-preview-shrink {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(.72);
+    }
+}
+
+@keyframes avatar-preview-backdrop-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
 }

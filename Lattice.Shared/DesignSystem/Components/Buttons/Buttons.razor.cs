@@ -96,6 +96,29 @@ public partial class Buttons : LatticeComponentBase, IAsyncDisposable
 
     [Parameter, LatticeParameter("Notifies when the button is clicked.")] public EventCallback OnClick { get; set; }
     
+    // ── Surface and elevation ─────────────────────────────
+
+    [Parameter, LatticeParameter("Sets the button's elevation.")]
+    public ButtonElevation Elevation { get; set; } = ButtonElevation.Flat;
+
+    [Parameter, LatticeParameter("Enables a gradient background on solid buttons.")]
+    public bool Gradient { get; set; }
+
+    [Parameter, LatticeParameter("Sets the gradient's starting color.")]
+    public string? GradientStart { get; set; }
+
+    [Parameter, LatticeParameter("Sets the gradient's ending color.")]
+    public string? GradientEnd { get; set; }
+
+    [Parameter, LatticeParameter("Sets the gradient's direction.")]
+    public string GradientAngle { get; set; } = "135deg";
+
+    [Parameter, LatticeParameter("Sets the gradient button text color.")]
+    public string? GradientTextColor { get; set; }
+
+    [Parameter, LatticeParameter("Sets the gradient button icon color.")]
+    public string? GradientIconColor { get; set; }
+    
     private bool IsRadioOption => ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Single;
 
     private bool IsMultipleOption => ParentGroup?.SelectionMode == ButtonGroupSelectionMode.Multiple;
@@ -108,6 +131,14 @@ public partial class Buttons : LatticeComponentBase, IAsyncDisposable
     private bool? ResolvedAriaPressed =>
         IsMultipleOption ? IsGroupSelected :
         Toggle ? Pressed : null;
+    
+    private ButtonElevation ResolvedElevation =>
+        ParentGroup is not null && !IsGroupSelected
+            ? ButtonElevation.Flat
+            : Elevation;
+
+    private bool ResolvedGradient =>
+        Gradient || ResolvedVariant == ButtonVariant.Gradient;
 
     private int ResolvedTabIndex =>
         IsRadioOption
@@ -230,10 +261,33 @@ public partial class Buttons : LatticeComponentBase, IAsyncDisposable
 
     private string ResolvedStyle =>
         string.Join(" ",
-            new[] { SizeStyle, Style }
+            new[]
+                {
+                    SizeStyle,
+
+                    ResolvedGradient
+                        ? $"--button-gradient-start: {GradientStart ?? "var(--button-gradient-start-default)"};"
+                        : null,
+
+                    ResolvedGradient
+                        ? $"--button-gradient-end: {GradientEnd ?? "var(--button-gradient-end-default)"};"
+                        : null,
+
+                    ResolvedGradient
+                        ? $"--button-gradient-angle: {GradientAngle};"
+                        : null,
+
+                    !string.IsNullOrWhiteSpace(GradientTextColor)
+                        ? $"--button-gradient-text-color: {GradientTextColor};"
+                        : null,
+
+                    !string.IsNullOrWhiteSpace(GradientIconColor)
+                        ? $"--button-gradient-icon-color: {GradientIconColor};"
+                        : null,
+
+                    Style
+                }
                 .Where(x => !string.IsNullOrWhiteSpace(x)));
-    
-    
 
 
     // ── Click handling ─────────────────────────────────

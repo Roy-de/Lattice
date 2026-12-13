@@ -14,11 +14,12 @@ public sealed class AddComponentOperation : IDesignerOperation
     private readonly ComponentNode _component;
     private readonly int? _index;
     private readonly ComponentRegistry _registry;
+    private readonly string _description;
 
     private int _insertedIndex = -1;
     private bool _executed;
 
-    public string Description => $"Add {_component.Component}";
+    public string Description => _description;
 
     public AddComponentOperation(
         IDesignerState state,
@@ -26,7 +27,8 @@ public sealed class AddComponentOperation : IDesignerOperation
         string parentId,
         string slotName,
         ComponentNode component,
-        int? index = null)
+        int? index = null,
+        string? description = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _registry = registry ?? throw new ArgumentNullException(nameof(registry));
@@ -38,6 +40,9 @@ public sealed class AddComponentOperation : IDesignerOperation
         _slotName = slotName;
         _component = component ?? throw new ArgumentNullException(nameof(component));
         _index = index;
+        _description = string.IsNullOrWhiteSpace(description)
+            ? $"Add {_component.Component}"
+            : description;
     }
 
     public void Execute()

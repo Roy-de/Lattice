@@ -2,5 +2,8 @@
 
 public enum ButtonShape
 {
-    Pill
+    Rounded,
+    Pill,
+    Square,
+    Sharp
 }

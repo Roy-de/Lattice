@@ -1,15 +1,16 @@
 ﻿
 using Lattice.SDUI.Registry;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Buttons;
 
-[Lattice.SDUI.Registry.LatticeComponent(
+[LatticeComponent(
     Name = "ButtonGroup",
     Description = "Groups related buttons and coordinates their shared state.",
     Category = "Actions",
     Icon = "square")]
-public partial class ButtonGroup : LatticeComponentBase
+public partial class ButtonGroup : LatticeComponentBase, IAsyncDisposable
 {
     // ── Appearance ─────────────────────────────────────
 
@@ -35,7 +36,7 @@ public partial class ButtonGroup : LatticeComponentBase
     public ButtonGroupOrientation Orientation { get; set; } = ButtonGroupOrientation.Horizontal;
 
     [Parameter, LatticeParameter("Sets the gap in pixels between grouped buttons.")]
-    public int Gap { get; set; } = 0;
+    public int Gap { get; set; }
 
     [Parameter, LatticeParameter("Makes the button group fill its available width.")]
     public bool FullWidth { get; set; }
@@ -99,6 +100,13 @@ public partial class ButtonGroup : LatticeComponentBase
         get;
         set;
     }
+    
+    [Inject]
+    private IJSRuntime Js { get; set; } = default!;
+
+    private ElementReference _groupElement;
+    private IJSObjectReference? _jsModule;
+    private bool _disposed;
 
     // ── Cascading context ──────────────────────────────
 
@@ -115,13 +123,23 @@ public partial class ButtonGroup : LatticeComponentBase
         }.Where(x => !string.IsNullOrWhiteSpace(x)));
 
     private string GroupStyle =>
-        string.Join(" ",
-            new[]
-            {
-                Gap > 0 ? $"--button-group-gap: {Gap}px;" : null,
-                Style
-            }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        string.Join(" ", new[]
+        {
+            Gap > 0 ? $"--button-group-gap: {Gap}px;" : null,
+            Layout == ButtonGroupLayout.Connected
+                ? $"--button-group-radius: {GroupRadius};"
+                : null,
+            Style
+        }.Where(x => !string.IsNullOrWhiteSpace(x)));
     
+    private string GroupRadius => Shape switch
+    {
+        ButtonShape.Rounded => "var(--shape-radius-lg)",
+        ButtonShape.Pill => "999px",
+        ButtonShape.Square => "var(--shape-radius-sm)",
+        ButtonShape.Sharp => "0px",
+        _ => "var(--shape-radius-lg)"
+    };
     
     public bool IsSelected(string? value)
     {
@@ -166,5 +184,49 @@ public partial class ButtonGroup : LatticeComponentBase
                 break;
         }
     }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _jsModule = await Js.InvokeAsync<IJSObjectReference>(
+                "import",
+                "./_content/Lattice.Shared/DesignSystem/Components/Buttons/ButtonGroup.razor.js");
 
+            await _jsModule.InvokeVoidAsync(
+                "initialize",
+                _groupElement);
+        }
+
+        if (_jsModule is not null &&
+            SelectionMode == ButtonGroupSelectionMode.Single)
+        {
+            await _jsModule.InvokeVoidAsync(
+                "updateSelection",
+                _groupElement);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+
+        if (_jsModule is null)
+            return;
+
+        try
+        {
+            await _jsModule.InvokeVoidAsync(
+                "dispose",
+                _groupElement);
+
+            await _jsModule.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // The Blazor circuit has already disconnected.
+        }
+    }
 }

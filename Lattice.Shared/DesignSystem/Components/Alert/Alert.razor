@@ -1,4 +1,5 @@
-﻿@namespace Lattice.Shared.DesignSystem.Components.Alert
+﻿
+@namespace Lattice.Shared.DesignSystem.Components.Alert
 
 @using Lattice.Shared.DesignSystem.Components.Alert.Models
 @using Lattice.Shared.DesignSystem.Components.Icons
@@ -8,25 +9,27 @@
 
 @if (_isVisible)
 {
-    var hasActions = Mode == AlertMode.Actions && Actions is not null;
-
-    <div 
-         class="@RootClass"
+    <div class="@RootClass"
          style="@Style"
          data-alert
          data-variant="@Variant.ToString().ToLowerInvariant()"
-         data-mode="@(hasActions ? "actions" : "standard")"
+         data-mode="@Mode.ToString().ToLowerInvariant()"
+         data-footer-position="@FooterPosition.ToString().ToLowerInvariant()"
+         data-state="@_animationState"
          role="@AriaRole"
          aria-live="@AriaLive"
          @attributes="AdditionalAttributes">
 
-        <div class="alert__body">
+        <div class="alert__card">
 
-            <div class="alert__icon" data-variant="@Variant.ToString().ToLowerInvariant()">
+            <div class="alert__icon"
+                 data-variant="@Variant.ToString().ToLowerInvariant()">
+
                 <Icon Name="@ResolvedIcon"
                       Size="24"
                       Stroke="currentColor"
                       StrokeWidth="1.8" />
+
             </div>
 
             <div class="alert__content">
@@ -40,7 +43,7 @@
                     </Lattice.Shared.DesignSystem.Components.Text.Text>
                 }
 
-                @if (Description is not null)
+                @if (!string.IsNullOrWhiteSpace(Description))
                 {
                     <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body3"
                           As="div"
@@ -49,31 +52,72 @@
                     </Lattice.Shared.DesignSystem.Components.Text.Text>
                 }
 
-                @ChildContent
-
             </div>
+
+            @if (Mode == AlertMode.Actions && HasActions)
+            {
+                <div class="alert__actions">
+
+                    @if (!string.IsNullOrWhiteSpace(PrimaryActionLabel))
+                    {
+                        <button type="button"
+                                class="alert__button alert__button--primary"
+                                disabled="@ActionsDisabled"
+                                @onclick="HandlePrimaryActionAsync">
+                            @PrimaryActionLabel
+                        </button>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(SecondaryActionLabel))
+                    {
+                        <button type="button"
+                                class="alert__button alert__button--secondary"
+                                disabled="@ActionsDisabled"
+                                @onclick="HandleSecondaryActionAsync">
+                            @SecondaryActionLabel
+                        </button>
+                    }
+
+                </div>
+            }
 
             @if (Dismissible)
             {
                 <button type="button"
-                        data-variant="@Variant.ToString().ToLowerInvariant()"
                         class="alert__dismiss"
-                        aria-label="Dismiss alert"
+                        data-variant="@Variant.ToString().ToLowerInvariant()"
+                        aria-label="@DismissLabel"
                         @onclick="DismissAsync">
 
                     <Icon Name="x"
-                          Size="12"
+                          Size="15"
                           Stroke="currentColor"
-                          StrokeWidth="2" />
+                          StrokeWidth="1.8" />
+
                 </button>
             }
 
         </div>
 
-        @if (hasActions)
+        @if (HasFooter)
         {
-            <div class="alert__actions">
-                @Actions
+            <div class="alert__footer">
+
+                @if (!string.IsNullOrWhiteSpace(FooterText))
+                {
+                    <span>@FooterText</span>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(FooterLinkLabel)
+                    && !string.IsNullOrWhiteSpace(FooterLinkUrl))
+                {
+                    <a class="alert__footer-link"
+                       href="@FooterLinkUrl"
+                       target="@FooterLinkTarget">
+                        @FooterLinkLabel
+                    </a>
+                }
+
             </div>
         }
 

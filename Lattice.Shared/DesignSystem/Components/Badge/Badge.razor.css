@@ -2,7 +2,6 @@
    BASE
    ========================================================= */
 
-/*noinspection ALL*/
 .badge {
     display: inline-flex;
     align-items: center;
@@ -18,6 +17,7 @@
 
     color: var(--badge-text);
     background: var(--badge-background);
+    border: 1px solid var(--badge-border, transparent);
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -92,7 +92,6 @@
 .badge--solid {
     --badge-background: var(--badge-solid-background);
     --badge-text: var(--badge-solid-text);
-    --badge-border: var(--badge-solid-border, transparent);
 }
 
 .badge--ghost {
@@ -100,6 +99,7 @@
     --badge-text: var(--badge-ghost-text);
     --badge-border: var(--badge-ghost-border, transparent);
 }
+
 /* =========================================================
    SEMANTIC COLOR DEFINITIONS
    ========================================================= */
@@ -114,15 +114,15 @@
 
 .badge--primary {
     --badge-solid-background: var(--primary-container);
-    --badge-solid-text: var(--primary-on-container);
+    --badge-solid-text: var(--container-primary-foreground);
 
     --badge-ghost-background: transparent;
     --badge-ghost-text: var(--primary);
 }
 
 .badge--secondary {
-    --badge-solid-background: var(--secondary-container);
-    --badge-solid-text: var(--secondary-on-container);
+    --badge-solid-background: var(--container-secondary-background);
+    --badge-solid-text: var(--container-secondary-foreground);
 
     --badge-ghost-background: transparent;
     --badge-ghost-text: var(--secondary);
@@ -161,6 +161,15 @@
 }
 
 /* =========================================================
+   CUSTOM COLORS
+   ========================================================= */
+
+.badge--custom {
+    --badge-background: var(--badge-background);
+    --badge-text: var(--badge-text);
+}
+
+/* =========================================================
    DOT
    ========================================================= */
 
@@ -189,20 +198,95 @@
 }
 
 /* =========================================================
-   CUSTOM COLORS
+   COUNT
    ========================================================= */
 
-.badge--custom {
-    background: var(--badge-background, var(--surface-secondary));
-    color: var(--badge-text, var(--text-secondary));
+.badge__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* =========================================================
-   MOTION
+   DISMISS
+   ========================================================= */
+
+.badge__dismiss {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin-left: 2px;
+
+    border: 0;
+    background: transparent;
+    color: inherit;
+
+    line-height: 0;
+    cursor: pointer;
+
+    transition:
+            opacity 120ms ease,
+            transform 160ms ease;
+}
+
+.badge__dismiss:hover {
+    opacity: 1;
+}
+
+.badge__dismiss:active {
+    transform: scale(0.88);
+}
+
+.badge__dismiss:disabled {
+    cursor: default;
+}
+
+/* =========================================================
+   DISMISS ANIMATION
+   ========================================================= */
+
+.badge--dismissing {
+    pointer-events: none;
+    transform-origin: center;
+    animation: badge-dismiss-spring 300ms both;
+}
+
+@keyframes badge-dismiss-spring {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-2px);
+    }
+
+    65% {
+        opacity: 0.65;
+        transform: scale(0.82) translateY(1px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(3px);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .badge {
+    .badge,
+    .badge__dismiss {
         transition-duration: 0.01ms;
+    }
+
+    .badge--dismissing {
+        animation-duration: 0.01ms;
     }
 }

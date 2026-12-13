@@ -148,6 +148,42 @@ public sealed class DesignerDocumentService : IDesignerDocumentService, IDisposa
         });
     }
 
+    public void RenameScreen(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+
+        if (_document is null)
+            throw new InvalidOperationException("There is no active document.");
+
+        var trimmedName = name.Trim();
+        var currentScreen = _document.Screen;
+        if (string.Equals(currentScreen.Name, trimmedName, StringComparison.Ordinal))
+            return;
+
+        var renamedScreen = new ScreenDefinition
+        {
+            Id = currentScreen.Id,
+            Name = trimmedName,
+            Root = currentScreen.Root,
+            SchemaVersion = currentScreen.SchemaVersion
+        };
+
+        ValidateOrThrow(renamedScreen);
+
+        var selectedComponentId = _state.SelectedComponentId;
+        _document = new DesignerDocument
+        {
+            Screen = renamedScreen,
+            Device = _document.Device
+        };
+
+        _state.SetScreen(renamedScreen);
+        if (selectedComponentId is not null)
+            _state.SelectComponent(selectedComponentId);
+
+        DocumentChanged?.Invoke();
+    }
+
     // --------------------------------------------------
     // Device configuration
     // --------------------------------------------------

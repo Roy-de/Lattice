@@ -2,12 +2,18 @@
 
 @using Lattice.SDUI.Registry.Models
 @using Lattice.SDUI.Definitions.Components
+@using Lattice.Shared.DesignSystem.Components.Icons
 
 <div class="property-inspector">
+    @if (!string.IsNullOrWhiteSpace(_propertyError))
+    {
+        <p class="property-inspector__error" role="alert">@_propertyError</p>
+    }
+
     @if (_selectedNode is null || _selectedDescriptor is null)
     {
     <div class="property-inspector__empty">
-        <div class="property-inspector__empty-icon">◇</div>
+        <div class="property-inspector__empty-icon"><Icon Name="box" Size="20" /></div>
         <span class="property-inspector__empty-title">
                 No component selected
             </span>
@@ -21,7 +27,14 @@
     {
     <div class="property-inspector__header">
         <div class="property-inspector__component-icon">
-            @GetInitials(_selectedNode.Component)
+            @if (!string.IsNullOrWhiteSpace(_selectedDescriptor.Icon))
+            {
+                <Icon Name="@_selectedDescriptor.Icon" Size="18" />
+            }
+            else
+            {
+                @GetInitials(_selectedNode.Component)
+            }
         </div>
 
         <div class="property-inspector__component-details">
@@ -35,13 +48,19 @@
     </div>
 
     <div class="property-inspector__section">
-        <div class="property-inspector__section-header">
+        <button type="button"
+                class="property-inspector__section-toggle"
+                aria-expanded="@_isPropertiesExpanded"
+                aria-controls="designer-property-fields"
+                @onclick="ToggleProperties">
             <span>Properties</span>
             <span class="property-inspector__section-count">
-                    @EditableParameters.Count()
-                </span>
-        </div>
+                @EditableParameters.Count()
+            </span>
+            <Icon Name="chevron-right" Size="14" Class="@(_isPropertiesExpanded ? "property-inspector__chevron--expanded" : string.Empty)" />
+        </button>
 
+        <div id="designer-property-fields" class="property-inspector__section-content" hidden="@(!_isPropertiesExpanded)">
         @if (!EditableParameters.Any())
         {
         <div class="property-inspector__no-properties">
@@ -56,19 +75,41 @@
             <div class="property-inspector__field"
                  @key="parameter.Name">
 
-                <label class="property-inspector__label">
-                    @parameter.Name
-
-                    @if (parameter.IsRequired)
+                <div class="property-inspector__field-heading">
+                    @if (IsSupportedInspectorParameter(parameter))
                     {
-                    <span class="property-inspector__required">*</span>
+                        <label class="property-inspector__label" for="@GetPropertyId(parameter.Name)">
+                            @parameter.Name
+                            @if (parameter.IsRequired)
+                            {
+                                <span class="property-inspector__required">*</span>
+                            }
+                        </label>
                     }
-                </label>
+                    else
+                    {
+                        <span class="property-inspector__label">
+                            @parameter.Name
+                            @if (parameter.IsRequired)
+                            {
+                                <span class="property-inspector__required">*</span>
+                            }
+                        </span>
+                    }
+                    @if (CanResetProperty(parameter))
+                    {
+                        <button type="button"
+                                class="property-inspector__reset"
+                                title="Reset to default"
+                                @onclick="() => ResetProperty(parameter)">Reset</button>
+                    }
+                </div>
 
                 @if (IsBoolean(parameter))
                 {
                 <label class="property-inspector__checkbox">
-                    <input type="checkbox"
+                    <input id="@GetPropertyId(parameter.Name)"
+                           type="checkbox"
                            checked="@GetBooleanValue(parameter)"
                            @onchange="args => UpdateProperty(
                                                parameter,
@@ -81,7 +122,8 @@
                 }
                 else if (parameter.IsEnum)
                 {
-                <select class="property-inspector__input"
+                <select id="@GetPropertyId(parameter.Name)"
+                        class="property-inspector__input"
                         value="@GetPropertyText(parameter)"
                         @onchange="args => UpdateProperty(
                                             parameter,
@@ -102,7 +144,8 @@
                 }
                 else if (IsNumeric(parameter))
                 {
-                <input class="property-inspector__input"
+                <input id="@GetPropertyId(parameter.Name)"
+                       class="property-inspector__input"
                        type="number"
                        value="@GetPropertyText(parameter)"
                        @onchange="args => UpdateProperty(
@@ -111,7 +154,8 @@
                 }
                 else if (IsString(parameter))
                 {
-                <input class="property-inspector__input"
+                <input id="@GetPropertyId(parameter.Name)"
+                       class="property-inspector__input"
                        type="text"
                        value="@GetPropertyText(parameter)"
                        @onchange="args => UpdateProperty(
@@ -135,14 +179,23 @@
             }
         </div>
         }
+        </div>
     </div>
 
     <div class="property-inspector__section">
-        <div class="property-inspector__section-header">
+        <button type="button"
+                class="property-inspector__section-toggle"
+                aria-expanded="@_isMetadataExpanded"
+                aria-controls="designer-component-metadata"
+                @onclick="ToggleMetadata">
             <span>Component information</span>
-        </div>
+            <Icon Name="chevron-right" Size="14" Class="@(_isMetadataExpanded ? "property-inspector__chevron--expanded" : string.Empty)" />
+        </button>
 
-        <div class="property-inspector__metadata">
+        <div id="designer-component-metadata"
+             class="property-inspector__section-content"
+             hidden="@(!_isMetadataExpanded)">
+          <div class="property-inspector__metadata">
             <div class="property-inspector__metadata-row">
                 <span>Component ID</span>
                 <span title="@_selectedNode.Id">
@@ -154,6 +207,7 @@
                 <span>Category</span>
                 <span>@_selectedDescriptor.Category</span>
             </div>
+          </div>
         </div>
     </div>
     }

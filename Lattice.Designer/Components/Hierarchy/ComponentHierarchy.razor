@@ -1,12 +1,14 @@
 ﻿@namespace Lattice.Designer.Components.Hierarchy
 
-<div class="component-hierarchy">
+@using Lattice.Shared.DesignSystem.Components.Icons
+
+<div class="component-hierarchy" @ref="_hierarchyRoot">
 
     @if (DesignerState.CurrentScreen is { } screen)
     {
         <div class="component-hierarchy__screen">
             <div class="component-hierarchy__screen-icon">
-                <span>S</span>
+                <Icon Name="panels-top-left" Size="18" />
             </div>
 
             <div class="component-hierarchy__screen-details">

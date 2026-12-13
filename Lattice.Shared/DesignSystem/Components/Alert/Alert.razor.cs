@@ -5,14 +5,20 @@ using Microsoft.AspNetCore.Components;
 
 namespace Lattice.Shared.DesignSystem.Components.Alert;
 
-[Lattice.SDUI.Registry.LatticeComponent(
+[LatticeComponent(
     Name = "Alert",
-    Description = "Displays a contextual message with optional dismissal.",
+    Description = "Displays a contextual message with optional actions, footer and dismissal.",
     Category = "Feedback",
     Icon = "triangle-alert")]
-public partial class Alert: LatticeComponentBase
+public partial class Alert : LatticeComponentBase
 {
+    private const int EnterDuration = 700;
+    private const int ExitDuration = 380;
+
     private bool _isVisible = true;
+    private bool _isDismissing;
+
+    private string _animationState = "entering";
 
     [Parameter, LatticeParameter("Sets the alert's visual style and semantic tone.")]
     public AlertVariant Variant { get; set; } = AlertVariant.Default;
@@ -20,23 +26,51 @@ public partial class Alert: LatticeComponentBase
     [Parameter, LatticeParameter("Selects the alert presentation mode.")]
     public AlertMode Mode { get; set; } = AlertMode.Standard;
 
-    [Parameter, LatticeParameter("Sets the alert's required heading."), EditorRequired]
+    [Parameter, LatticeParameter("Sets the alert's footer position.")]
+    public AlertFooterPosition FooterPosition { get; set; } =
+        AlertFooterPosition.Bottom;
+
+    [Parameter, LatticeParameter("Sets the alert heading."), EditorRequired]
     public string Title { get; set; } = string.Empty;
 
-    [Parameter, LatticeParameter("Renders the alert's supporting description.")]
-    public RenderFragment? Description { get; set; }
-
-    [Parameter, LatticeParameter("Renders the alert's main content.")]
-    public RenderFragment? ChildContent { get; set; }
-
-    [Parameter, LatticeParameter("Renders optional actions within the alert.")]
-    public RenderFragment? Actions { get; set; }
+    [Parameter, LatticeParameter("Sets the supporting description.")]
+    public string? Description { get; set; }
 
     [Parameter, LatticeParameter("Overrides the icon selected from the alert variant.")]
     public string? Icon { get; set; }
 
     [Parameter, LatticeParameter("Determines whether the alert can be dismissed.")]
     public bool Dismissible { get; set; } = true;
+
+    [Parameter, LatticeParameter("Sets the dismiss button's accessible label.")]
+    public string DismissLabel { get; set; } = "Dismiss alert";
+
+    [Parameter, LatticeParameter("Sets the primary action button label.")]
+    public string? PrimaryActionLabel { get; set; }
+
+    [Parameter, LatticeParameter("Sets the secondary action button label.")]
+    public string? SecondaryActionLabel { get; set; }
+
+    [Parameter, LatticeParameter("Handles the primary action.")]
+    public EventCallback OnPrimaryAction { get; set; }
+
+    [Parameter, LatticeParameter("Handles the secondary action.")]
+    public EventCallback OnSecondaryAction { get; set; }
+
+    [Parameter, LatticeParameter("Disables the alert action buttons.")]
+    public bool ActionsDisabled { get; set; }
+
+    [Parameter, LatticeParameter("Sets the footer's supporting text.")]
+    public string? FooterText { get; set; }
+
+    [Parameter, LatticeParameter("Sets the footer link label.")]
+    public string? FooterLinkLabel { get; set; }
+
+    [Parameter, LatticeParameter("Sets the footer link URL.")]
+    public string? FooterLinkUrl { get; set; }
+
+    [Parameter, LatticeParameter("Sets the footer link target.")]
+    public string FooterLinkTarget { get; set; } = "_self";
 
     [Parameter, LatticeParameter("Notifies when the alert is dismissed.")]
     public EventCallback OnDismiss { get; set; }
@@ -50,6 +84,20 @@ public partial class Alert: LatticeComponentBase
     [Parameter(CaptureUnmatchedValues = true)]
     [LatticeParameter("Passes unmatched attributes to the alert root element.")]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool HasActions =>
+        !string.IsNullOrWhiteSpace(PrimaryActionLabel) ||
+        !string.IsNullOrWhiteSpace(SecondaryActionLabel);
+
+    private bool HasFooter =>
+        FooterPosition != AlertFooterPosition.None &&
+        (
+            !string.IsNullOrWhiteSpace(FooterText) ||
+            (
+                !string.IsNullOrWhiteSpace(FooterLinkLabel) &&
+                !string.IsNullOrWhiteSpace(FooterLinkUrl)
+            )
+        );
 
     private string RootClass =>
         string.Join(
@@ -82,12 +130,52 @@ public partial class Alert: LatticeComponentBase
             ? "assertive"
             : "polite";
 
-    private async Task DismissAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!_isVisible)
+        if (!firstRender)
             return;
 
+        await Task.Delay(EnterDuration);
+
+        if (!_isVisible || _isDismissing)
+            return;
+
+        _animationState = "open";
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HandlePrimaryActionAsync()
+    {
+        if (ActionsDisabled)
+            return;
+
+        await OnPrimaryAction.InvokeAsync();
+    }
+
+    private async Task HandleSecondaryActionAsync()
+    {
+        if (ActionsDisabled)
+            return;
+
+        await OnSecondaryAction.InvokeAsync();
+    }
+
+    private async Task DismissAsync()
+    {
+        if (!_isVisible || _isDismissing)
+            return;
+
+        _isDismissing = true;
+        _animationState = "closing";
+
+        await InvokeAsync(StateHasChanged);
+
+        await Task.Delay(ExitDuration);
+
         _isVisible = false;
+
+        await InvokeAsync(StateHasChanged);
 
         await OnDismiss.InvokeAsync();
     }

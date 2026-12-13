@@ -1,10 +1,15 @@
 ﻿@namespace Lattice.Designer.Components.Hierarchy
 
 @using Lattice.SDUI.Definitions.Components
+@using Lattice.Shared.DesignSystem.Components.Icons
 
 <div class="component-hierarchy-item">
 
-    <div class="component-hierarchy-item__row"
+    <div class="component-hierarchy-item__row @(IsLayout ? "component-hierarchy-item__row--layout" : string.Empty)"
+         data-component-id="@Node.Id"
+         data-is-layout="@IsLayout.ToString().ToLowerInvariant()"
+         data-can-accept-children="@CanAcceptChildren.ToString().ToLowerInvariant()"
+         data-is-root="@IsRoot.ToString().ToLowerInvariant()"
          style="@($"--tree-depth: {Depth}")">
 
         @if (HasChildren)
@@ -13,8 +18,10 @@
                 type="button"
                 class="component-hierarchy-item__toggle"
                 aria-label="@(_isExpanded ? "Collapse" : "Expand")"
+                aria-expanded="@_isExpanded"
+                aria-controls="hierarchy-children-@Node.Id"
                 @onclick="ToggleExpanded">
-                <span class="@(_isExpanded ? "expanded" : "")">›</span>
+                <Icon Name="chevron-right" Size="14" Class="@(_isExpanded ? "component-hierarchy-item__chevron--expanded" : string.Empty)" />
             </button>
         }
         else
@@ -25,24 +32,73 @@
         <button
             type="button"
             class="@GetRowClass()"
+            draggable="@(!IsRoot)"
             @onclick="() => OnSelected.InvokeAsync(Node.Id)"
-            title="@($"{Node.Component} — {Node.Id}")">
+            title="@NodeTitle">
 
             <span class="component-hierarchy-item__icon">
-                @GetInitials(Node.Component)
+                @if (ComponentIcon is { Length: > 0 } icon)
+                {
+                    <Icon Name="@icon" />
+                }
+                else
+                {
+                    @GetInitials(Node.Component)
+                }
             </span>
 
             <span class="component-hierarchy-item__name">
                 @Node.Component
             </span>
+            @if (IsLayout)
+            {
+                <span class="component-hierarchy-item__type">Layout</span>
+            }
 
         </button>
 
+        @if (SelectedComponentId == Node.Id &&
+             (CanMoveUp || CanMoveDown || CanMoveOut || CanMoveIntoPreviousLayout))
+        {
+            <span class="component-hierarchy-item__actions">
+                @if (CanMoveOut)
+                {
+                    <button type="button"
+                            class="component-hierarchy-item__move"
+                            aria-label="Move @Node.Component out one level"
+                            title="Move out one level"
+                            @onclick="MoveOutOneLevel"><Icon Name="outdent" Size="14" /></button>
+                }
+                @if (CanMoveIntoPreviousLayout)
+                {
+                    <button type="button"
+                            class="component-hierarchy-item__move"
+                            aria-label="Move @Node.Component into the previous layout"
+                            title="Move into previous layout"
+                            @onclick="MoveIntoPreviousLayout"><Icon Name="indent" Size="14" /></button>
+                }
+                <button type="button"
+                        class="component-hierarchy-item__move"
+                        aria-label="Move @Node.Component up"
+                        title="Move up"
+                        disabled="@(!CanMoveUp)"
+                        @onclick="() => MoveBy(-1)"><Icon Name="move-up" Size="14" /></button>
+                <button type="button"
+                        class="component-hierarchy-item__move"
+                        aria-label="Move @Node.Component down"
+                        title="Move down"
+                        disabled="@(!CanMoveDown)"
+                        @onclick="() => MoveBy(1)"><Icon Name="move-down" Size="14" /></button>
+            </span>
+        }
+
     </div>
 
-    @if (HasChildren && _isExpanded)
+    @if (HasChildren)
     {
-        <div class="component-hierarchy-item__children">
+        <div id="hierarchy-children-@Node.Id"
+             class="component-hierarchy-item__children"
+             hidden="@(!_isExpanded)">
 
             @foreach (var slot in Node.Slots.Where(
                 slot => slot.Value.Children.Count > 0))

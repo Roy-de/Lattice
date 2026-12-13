@@ -1,15 +1,20 @@
 ﻿@namespace Lattice.Designer.Components.Canvas
 
 @using Lattice.Shared.Rendering
+@using Lattice.Shared.DesignSystem.Components.Icons
 
 
-<div class="designer-canvas">
+<div class="designer-canvas" @ref="_canvasRoot">
     @if (DesignerState.CurrentScreen is { } screen)
     {
         <CascadingValue Value="RenderContext">
             <div class="designer-canvas__viewport">
-                <div class="designer-canvas__surface">
-                    <SduiComponent Node="screen.Root"/>
+                <div class="designer-canvas__scaled-frame" style="@ScaledFrameStyle">
+                    <div class="designer-canvas__surface" style="@ArtboardStyle">
+                        <div class="designer-canvas__content">
+                            <SduiComponent Node="screen.Root"/>
+                        </div>
+                    </div>
                 </div>
             </div>
         </CascadingValue>
@@ -18,7 +23,7 @@
     {
         <div class="designer-canvas__empty">
             <div class="designer-canvas__empty-content">
-                <span class="designer-canvas__empty-icon">＋</span>
+                <span class="designer-canvas__empty-icon"><Icon Name="square-plus" Size="22" /></span>
                 <span class="designer-canvas__empty-title">No screen to display</span>
                 <span class="designer-canvas__empty-description">
                     Create a screen to begin designing.
@@ -26,4 +31,5 @@
             </div>
         </div>
     }
+    <svg class="designer-canvas__interaction-overlay" aria-hidden="true"></svg>
 </div>

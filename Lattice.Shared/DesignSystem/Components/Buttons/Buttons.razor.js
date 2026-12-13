@@ -57,6 +57,7 @@ function createRipple(button, event) {
 
 export function captureWidth(button) {
     if (!button) return;
+    if (!button || button.classList.contains("button--full-width")) return;
 
     const width = button.getBoundingClientRect().width;
 
@@ -65,6 +66,12 @@ export function captureWidth(button) {
 
 export function animateWidth(button) {
     if (!button) return;
+
+    // Full-width buttons must always follow their container.
+    if (button.classList.contains("button--full-width")) {
+        button.style.width = "";
+        return;
+    }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         button.style.width = "";
@@ -93,13 +100,9 @@ export function animateWidth(button) {
         if (completed) return;
 
         completed = true;
-
         button.style.width = "";
 
-        button.removeEventListener(
-            "transitionend",
-            handleTransitionEnd
-        );
+        button.removeEventListener("transitionend", handleTransitionEnd);
     };
 
     const handleTransitionEnd = (event) => {
@@ -111,16 +114,12 @@ export function animateWidth(button) {
         }
     };
 
-    button.addEventListener(
-        "transitionend",
-        handleTransitionEnd
-    );
+    button.addEventListener("transitionend", handleTransitionEnd);
 
     requestAnimationFrame(() => {
         button.style.width = `${targetWidth}px`;
     });
 
-    // Fallback if the transition event never fires.
     setTimeout(cleanup, 450);
 }
 

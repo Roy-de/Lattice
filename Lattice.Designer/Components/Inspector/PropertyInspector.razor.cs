@@ -28,11 +28,17 @@ public partial class PropertyInspector : IDisposable
 
     private ComponentNode? _selectedNode;
     private ComponentDescriptor? _selectedDescriptor;
+    private string? _propertyError;
+    private bool _isPropertiesExpanded = true;
+    private bool _isMetadataExpanded;
 
     private IEnumerable<ComponentParameterDescriptor> EditableParameters =>
         _selectedDescriptor?.Parameters.Where(
             parameter => parameter.Kind == ComponentParameterKind.Property)
         ?? Enumerable.Empty<ComponentParameterDescriptor>();
+
+    private void ToggleProperties() => _isPropertiesExpanded = !_isPropertiesExpanded;
+    private void ToggleMetadata() => _isMetadataExpanded = !_isMetadataExpanded;
 
     protected override void OnInitialized()
     {
@@ -51,6 +57,7 @@ public partial class PropertyInspector : IDisposable
 
     private void RefreshSelection()
     {
+        _propertyError = null;
         _selectedNode = null;
         _selectedDescriptor = null;
 
@@ -68,70 +75,69 @@ public partial class PropertyInspector : IDisposable
         Registry.TryGet(_selectedNode.Component, out var descriptor);
         _selectedDescriptor = descriptor;
         
-        if (_selectedDescriptor is not null)
-        {
-            Console.WriteLine(
-                $"[INSPECTOR] Component: {_selectedDescriptor.Name}");
-
-            foreach (var parameter in _selectedDescriptor.Parameters)
-            {
-                Console.WriteLine(
-                    $"[INSPECTOR] Parameter: {parameter.Name}, " +
-                    $"Type: {parameter.ParameterType.Name}, " +
-                    $"Kind: {parameter.Kind}");
-            }
-        }
     }
 
     private void UpdateProperty(
         ComponentParameterDescriptor parameter,
         string? rawValue)
     {
-        Console.WriteLine(
-            $"[INSPECTOR UPDATE] Component: {_selectedNode?.Component}, " +
-            $"Parameter: {parameter.Name}, " +
-            $"Value: {rawValue}");
         if (_selectedNode is null)
             return;
 
-        var targetType =
-            Nullable.GetUnderlyingType(parameter.ParameterType)
-            ?? parameter.ParameterType;
-
-        object? convertedValue;
-
         try
         {
-            convertedValue = ConvertValue(
+            var targetType =
+                Nullable.GetUnderlyingType(parameter.ParameterType)
+                ?? parameter.ParameterType;
+
+            var convertedValue = ConvertValue(
                 rawValue,
                 parameter.ParameterType,
                 targetType);
+
+            var jsonValue = convertedValue is null
+                ? null
+                : JsonSerializer.SerializeToNode(
+                    convertedValue,
+                    targetType);
+
+            History.Execute(new UpdateComponentPropertyOperation(
+                DesignerState,
+                _selectedNode.Id,
+                parameter.Name,
+                jsonValue));
+            _propertyError = null;
         }
         catch (Exception exception)
         {
-            Console.WriteLine(
-                $"[INSPECTOR] Could not convert {parameter.Name}: " +
-                exception.Message);
-
-            return;
+            _propertyError = $"Could not update {parameter.Name}: {exception.Message}";
         }
-
-        var jsonValue = convertedValue is null
-            ? null
-            : JsonSerializer.SerializeToNode(
-                convertedValue,
-                targetType);
-
-        var operation = new UpdateComponentPropertyOperation(
-            DesignerState,
-            _selectedNode.Id,
-            parameter.Name,
-            jsonValue);
-        Console.WriteLine(
-            $"[INSPECTOR UPDATE] Writing property: " +
-            $"{parameter.Name} = {jsonValue}");
-        History.Execute(operation);
     }
+
+    private bool CanResetProperty(ComponentParameterDescriptor parameter) =>
+        _selectedNode is not null &&
+        parameter.DefaultValue is not null &&
+        _selectedNode.Properties.ContainsKey(parameter.Name) &&
+        !string.Equals(
+            GetPropertyText(parameter),
+            Convert.ToString(parameter.DefaultValue, CultureInfo.InvariantCulture),
+            StringComparison.Ordinal);
+
+    private void ResetProperty(ComponentParameterDescriptor parameter)
+    {
+        if (parameter.DefaultValue is null)
+            return;
+        UpdateProperty(
+            parameter,
+            Convert.ToString(parameter.DefaultValue, CultureInfo.InvariantCulture));
+    }
+
+    private static string GetPropertyId(string name) =>
+        "designer-property-" + new string(name
+            .Select(character => char.IsLetterOrDigit(character) || character == '-'
+                ? character
+                : '-')
+            .ToArray());
 
     private static object? ConvertValue(
         string? rawValue,
@@ -215,6 +221,9 @@ public partial class PropertyInspector : IDisposable
 
         return type == typeof(string);
     }
+
+    private static bool IsSupportedInspectorParameter(ComponentParameterDescriptor parameter) =>
+        IsBoolean(parameter) || parameter.IsEnum || IsNumeric(parameter) || IsString(parameter);
 
     private static bool IsNumericType(Type type)
     {

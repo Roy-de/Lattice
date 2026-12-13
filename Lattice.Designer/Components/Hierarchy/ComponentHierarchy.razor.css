@@ -10,7 +10,7 @@
     align-items: center;
     gap: 10px;
     padding: 10px;
-    border-bottom: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--designer-divider);
 }
 
 .component-hierarchy__screen-icon {
@@ -19,8 +19,8 @@
     height: 30px;
     place-items: center;
     border-radius: 7px;
-    background: var(--surface-secondary);
-    color: var(--content-secondary);
+    background: var(--designer-interactive-hover);
+    color: var(--designer-text-secondary);
     font-size: 12px;
     font-weight: 700;
 }
@@ -34,7 +34,7 @@
 
 .component-hierarchy__screen-name {
     overflow: hidden;
-    color: var(--content-primary);
+    color: var(--designer-text-primary);
     font-size: 12px;
     font-weight: 600;
     text-overflow: ellipsis;
@@ -42,7 +42,7 @@
 }
 
 .component-hierarchy__screen-type {
-    color: var(--content-tertiary);
+    color: var(--designer-text-tertiary);
     font-size: 10px;
 }
 
@@ -58,7 +58,7 @@
     align-items: center;
     gap: 6px;
     padding: 24px 12px;
-    color: var(--content-secondary);
+    color: var(--designer-text-secondary);
     font-size: 12px;
     text-align: center;
 }

@@ -1,4 +1,16 @@
-﻿
+﻿@property --button-gradient-start {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --button-gradient-end {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+
 .button {
     position: relative;
     overflow: hidden;
@@ -17,30 +29,148 @@
     color: var(--button-text, currentColor);
 
     border: 2px solid var(--button-border, transparent);
-    border-radius: 999px;
 
     line-height: normal;
     cursor: pointer;
 
+    --button-depth: 1px;
+    --button-shadow-color: rgb(0 0 0 / 16%);
+    --button-shadow-blur: 7px;
+
+    filter: none;
+
     transition:
-            width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-            background-color 220ms ease,
-            color 220ms ease,
-            border-color 220ms ease,
+            background-color 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            color 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-color 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            filter 220ms ease,
             transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-            box-shadow 180ms ease;
+            width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================
+   VARIANT DEPTH COLORS
+========================================= */
+
+.button--primary {
+    --button-depth-color: color-mix(
+            in srgb,
+            var(--button-primary-background-solid) 65%,
+            black
+    );
+}
+
+.button--accent {
+    --button-depth-color: color-mix(
+            in srgb,
+            var(--button-accent-background-solid) 65%,
+            black
+    );
+}
+
+.button--error {
+    --button-depth-color: color-mix(
+            in srgb,
+            var(--feedback-error-foreground) 60%,
+            black
+    );
+}
+
+.button--warning {
+    --button-depth-color: color-mix(
+            in srgb,
+            var(--feedback-warning-foreground) 60%,
+            black
+    );
+}
+
+.button--white {
+    --button-gradient-start-default: var(--surface-primary);
+    --button-gradient-end-default: var(--surface-secondary);
+
+    --button-depth-color: rgb(0 0 0 / 65%);
+}
+
+.button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+            var(--button-gradient-angle, 135deg),
+            var(--button-gradient-start, transparent),
+            var(--button-gradient-end, transparent)
+    );
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+            opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.button[data-gradient="true"]::after {
+    opacity: 1;
 }
 
 /* Content stays above ripple effects */
 
 .button > :not(.ripple) {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+}
+
+.button {
+    --button-radius: var(--shape-radius-md);
+    border-radius: var(--button-radius);
+}
+
+.button--rounded {
+    --button-radius: var(--shape-radius-lg);
+}
+
+.button--pill {
+    --button-radius: 999px;
+}
+
+.button--square {
+    --button-radius: var(--shape-radius-sm);
+}
+
+.button--sharp {
+    --button-radius: 0;
 }
 
 /* =========================================
    PRIMARY BUTTON
 ========================================= */
+.button--primary {
+    --button-gradient-start-default: var(--button-primary-background-solid);
+    --button-gradient-end-default: var(--button-primary-hover-solid);
+    --button-shadow: var(--button-primary-shadow);
+}
+
+.button--accent {
+    --button-gradient-start-default: var(--button-accent-background-solid);
+    --button-gradient-end-default: var(--button-accent-hover-solid);
+    --button-shadow: var(--button-accent-shadow);
+}
+
+.button--error {
+    --button-gradient-start-default: var(--feedback-error-foreground);
+    --button-gradient-end-default: var(--feedback-error-background);
+    --button-shadow: var(--feedback-error-foreground);
+}
+
+.button--warning {
+    --button-gradient-start-default: var(--feedback-warning-foreground);
+    --button-gradient-end-default: var(--feedback-warning-background);
+    --button-shadow: var(--feedback-warning-foreground);
+}
+
 
 /* SOLID */
 
@@ -112,6 +242,74 @@
     --button-background: var(--button-accent-background-hover);
     --button-text: var(--button-accent-text-hover);
     --button-border: transparent;
+}
+
+/* =========================================
+   WHITE BUTTON
+========================================= */
+
+/* SOLID */
+
+.button--white.button--solid {
+    --button-background: var(--surface-primary);
+    --button-text: var(--text-primary);
+    --button-border: var(--surface-primary);
+}
+
+/* OUTLINE */
+
+.button--white.button--outline {
+    --button-background: transparent;
+    --button-text: var(--text-primary);
+    --button-border: var(--text-primary);
+}
+
+/* GHOST */
+
+.button--white.button--ghost {
+    --button-background: transparent;
+    --button-text: var(--text-primary);
+    --button-border: transparent;
+}
+
+/* GHOST 2 */
+
+.button--white.button--ghost2 {
+    --button-background: var(--surface-secondary);
+    --button-text: var(--text-primary);
+    --button-border: transparent;
+}
+
+/* =========================================
+   GRADIENT BUTTON
+========================================= */
+
+.button--gradient {
+    --button-gradient-start-default: var(--button-gradient-primary);
+    --button-gradient-end-default: var(--button-gradient-secondary);
+
+    --button-background: transparent;
+    --button-border: transparent;
+
+    --button-text: var(--button-gradient-text-color, #ffffff);
+    --button-depth-color: rgb(0 0 0 / 55%);
+}
+
+/* Solid gradient is the default presentation. */
+
+.button--gradient.button--solid {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Gradient text and icon colors */
+
+.button--gradient {
+    color: var(--button-gradient-text-color, #ffffff);
+}
+
+.button--gradient .button__icon {
+    color: var(--button-gradient-icon-color, var(--button-gradient-text-color, #ffffff));
 }
 
 /* =========================================
@@ -187,6 +385,51 @@
 }
 
 /* =========================================
+   ELEVATION
+========================================= */
+
+.button[data-elevation="raised"][data-appearance="solid"] {
+    filter:
+            drop-shadow(0 1px 2px var(--button-shadow-color))
+            drop-shadow(0 var(--button-depth) 0 var(--button-depth-color));
+}
+
+.button[data-elevation="raised"][data-appearance="outline"],
+.button[data-elevation="raised"][data-appearance="ghost"],
+.button[data-elevation="raised"][data-appearance="ghost2"] {
+    filter:
+            drop-shadow(0 1px 2px var(--button-shadow-color))
+            drop-shadow(0 4px var(--button-shadow-blur) rgb(0 0 0 / 10%));
+}
+
+.button[data-elevation="flat"] {
+    filter: none;
+}
+
+/* =========================================
+   RAISED BUTTON PRESS
+========================================= */
+
+.button[data-elevation="raised"][data-appearance="solid"]:active:not(:disabled) {
+    transform: translateY(1px) scale(.985);
+
+    border-color: transparent;
+
+    filter:
+            drop-shadow(
+                    0 calc(var(--button-depth) - 1px) transparent
+            );
+}
+
+.button[data-elevation="raised"][data-appearance="outline"]:active:not(:disabled),
+.button[data-elevation="raised"][data-appearance="ghost"]:active:not(:disabled),
+.button[data-elevation="raised"][data-appearance="ghost2"]:active:not(:disabled) {
+    transform: translateY(1px) scale(.985);
+
+    filter: drop-shadow(0 0 transparent);
+}
+
+/* =========================================
    SHAPES
 ========================================= */
 
@@ -204,6 +447,12 @@
 
 .button--full-width {
     width: 100%;
+    transition-property:
+            background-color,
+            color,
+            border-color,
+            filter,
+            transform;
 }
 
 .button--icon-only {
@@ -262,8 +511,6 @@
 
     padding: 2px 6px;
 
-    border-radius: 999px;
-
     font-size: 11px;
     font-weight: 600;
     line-height: 1;
@@ -288,6 +535,35 @@
     user-select: none;
 }
 
+
+.button--group-item::after {
+    border-radius: inherit;
+}
+
+.button--group-item {
+    box-shadow: none;
+}
+
+/* Unselected group buttons remain flat. */
+.button--group-item:not(.button--group-selected) {
+    filter: none;
+}
+
+/* Selected group buttons can use elevation. */
+.button--group-item.button--group-selected[data-elevation="raised"][data-appearance="solid"] {
+    filter:
+            drop-shadow(0 1px 2px var(--button-shadow-color))
+            drop-shadow(0 var(--button-depth) 0 var(--button-depth-color));
+}
+
+.button--group-item.button--group-selected[data-elevation="raised"][data-appearance="outline"],
+.button--group-item.button--group-selected[data-elevation="raised"][data-appearance="ghost"],
+.button--group-item.button--group-selected[data-elevation="raised"][data-appearance="ghost2"] {
+    filter:
+            drop-shadow(0 1px 2px var(--button-shadow-color))
+            drop-shadow(0 4px var(--button-shadow-blur) rgb(31 54 81 / 6%));
+}
+
 /* =========================================
    LOADING / BUSY
 ========================================= */
@@ -308,84 +584,46 @@
 }
 
 /* =========================================
-   GROUP SELECTION ANIMATION
+   GROUP SELECTION
+   The ButtonGroup indicator owns the background.
 ========================================= */
 
-.button--group-selected {
+/* The selected button no longer paints its own surface. */
+.button--group-item.button--group-selected {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Disable the old per-button selection surface. */
+.button--group-item.button--group-selected::before {
+    content: none;
+    animation: none;
+}
+
+/* The group indicator owns gradient rendering too. */
+.button--group-item.button--group-selected::after {
+    opacity: 0 !important;
+}
+
+/* Preserve selected text and icon colors. */
+.button--group-item.button--group-selected {
+    color: var(--button-text, currentColor);
+}
+
+/* Keep the content above the moving selection surface. */
+.button--group-item > :not(.ripple) {
     position: relative;
-    isolation: isolate;
+    z-index: 2;
 }
 
-/* The animated selection surface */
-
-.button--group-selected::before {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    z-index: 0;
-
-    border-radius: inherit;
-
-    background: var(--button-background);
-
-    transform: scaleX(0.72);
-    opacity: 0;
-
-    animation:
-            button-group-selection-enter
-            420ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            forwards;
-
-    pointer-events: none;
+/* Keep focus visible above the selection surface. */
+.button--group-item:focus-visible {
+    z-index: 3;
 }
 
-/* Keep the button content above the selection surface */
-
-.button--group-selected > :not(.ripple) {
-    position: relative;
-    z-index: 1;
-}
-
-/* Direction of expansion */
-
-/* Left option: expand from right to left */
-
-.button--group-left.button--group-selected::before {
-    transform-origin: right center;
-}
-
-/* Middle option: expand from center */
-
-.button--group-middle.button--group-selected::before {
-    transform-origin: center center;
-}
-
-/* Right option: expand from left to right */
-
-.button--group-right.button--group-selected::before {
-    transform-origin: left center;
-}
-
-/* Elastic entrance */
-
-@keyframes button-group-selection-enter {
-
-    0% {
-        transform: scaleX(0.72);
-        opacity: 0.75;
-    }
-
-    65% {
-        transform: scaleX(1.06);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scaleX(1);
-        opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+    .button--group-item {
+        transition: none;
     }
 }
 
@@ -435,7 +673,11 @@
 ========================================= */
 
 .button:active:not(:disabled) {
-    transform: scale(0.95);
+    transform: scale(.985);
+}
+
+.button[data-elevation="raised"]:active:not(:disabled) {
+    transform: translateY(1px) scale(.985);
 }
 
 .button.button--group-item {
@@ -468,28 +710,29 @@
    BUTTON GROUP POSITIONS
 ========================================= */
 
-/* Standalone */
+/* =========================================================
+   BUTTON GROUP SHAPES
+   ========================================================= */
 
-.button--group-standalone {
-    border-radius: 999px;
-}
-/* Left */
 .button--group-left {
-    border-radius: 999px 0 0 999px;
+    border-radius:
+            var(--button-radius) 0 0 var(--button-radius);
+
     padding-left: 12px;
     padding-right: 8px;
 }
 
-/* Middle */
 .button--group-middle {
     border-radius: 0;
+
     padding-left: 12px;
     padding-right: 12px;
 }
 
-/* Right */
 .button--group-right {
-    border-radius: 0 999px 999px 0;
+    border-radius:
+            0 var(--button-radius) var(--button-radius) 0;
+
     padding-left: 8px;
     padding-right: 12px;
 }
@@ -504,11 +747,7 @@
 ========================================= */
 
 .button__element-enter {
-    animation:
-            button-element-enter
-            300ms
-            cubic-bezier(0.2, 0.8, 0.2, 1)
-            both;
+    animation: button-content-reveal 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .button__icon--leading.button__element-enter {
@@ -516,19 +755,42 @@
 }
 
 .button__label.button__element-enter {
-    animation-delay: 70ms;
+    animation-delay: 45ms;
 }
 
-@keyframes button-element-enter {
+.button__icon--trailing.button__element-enter {
+    animation-delay: 85ms;
+}
+
+@keyframes button-content-reveal {
     from {
-        transform: translateY(70%);
         opacity: 0;
+        transform: translateY(45%);
+        clip-path: inset(0 0 100% 0);
     }
 
     to {
-        transform: translateY(0);
         opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
     }
+}
+
+.button--white.button--solid:hover:not(:disabled) {
+    background-color: var(--surface-secondary);
+    border-color: var(--surface-secondary);
+}
+
+.button--white.button--outline:hover:not(:disabled) {
+    background-color: var(--surface-primary);
+}
+
+.button--white.button--ghost:hover:not(:disabled) {
+    background-color: var(--surface-secondary);
+}
+
+.button--white.button--ghost2:hover:not(:disabled) {
+    background-color: var(--surface-secondary);
 }
 
 /* =========================================

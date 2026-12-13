@@ -11,6 +11,12 @@
     class="@CssClass"
     style="@ResolvedStyle"
 
+    data-variant="@ResolvedVariant.ToString().ToLowerInvariant()"
+    data-appearance="@ResolvedAppearance.ToString().ToLowerInvariant()"
+    data-elevation="@ResolvedElevation.ToString().ToLowerInvariant()"
+    data-gradient="@ResolvedGradient.ToString().ToLowerInvariant()"
+    data-grouped="@(ParentGroup is not null ? "true" : "false")"
+
     disabled="@IsDisabled"
 
     name="@Name"
@@ -52,7 +58,8 @@
         else if (!string.IsNullOrWhiteSpace(LoadingText))
         {
             <span class="button__label-viewport">
-                <span class="@($"{TypographyClass} button__label button__element-enter")">
+                <span @key="LoadingText"
+                      class="@($"{TypographyClass} button__label button__element-enter")">
                     @LoadingText
                 </span>
             </span>

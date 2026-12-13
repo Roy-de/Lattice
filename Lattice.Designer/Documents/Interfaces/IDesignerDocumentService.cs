@@ -30,6 +30,8 @@ public interface IDesignerDocumentService
 
     void Replace(ScreenDefinition screen);
 
+    void RenameScreen(string name);
+
     void UpdateDevice(DeviceConfiguration device);
 
     void OpenJson(string json);

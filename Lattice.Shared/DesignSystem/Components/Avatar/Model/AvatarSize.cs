@@ -6,5 +6,6 @@ public enum AvatarSize
     Small,
     Medium,
     Large,
-    ExtraLarge
+    ExtraLarge,
+    ExtraExtraLarge
 }

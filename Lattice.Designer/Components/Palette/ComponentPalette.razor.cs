@@ -8,6 +8,12 @@ public partial class ComponentPalette : ComponentBase
     [Parameter]
     public EventCallback<ComponentDescriptor> OnComponentSelected { get; set; }
 
+    [Parameter]
+    public EventCallback<ComponentDescriptor> OnComponentDragStarted { get; set; }
+
+    [Parameter]
+    public EventCallback OnComponentDragEnded { get; set; }
+
     private string _searchText = string.Empty;
 
     private IReadOnlyList<ComponentDescriptor> Components =>
@@ -43,6 +49,16 @@ public partial class ComponentPalette : ComponentBase
     private Task SelectComponent(ComponentDescriptor component)
     {
         return OnComponentSelected.InvokeAsync(component);
+    }
+
+    private Task StartDrag(ComponentDescriptor component)
+    {
+        return OnComponentDragStarted.InvokeAsync(component);
+    }
+
+    private Task EndDrag()
+    {
+        return OnComponentDragEnded.InvokeAsync();
     }
 
     private static string GetInitials(string name)

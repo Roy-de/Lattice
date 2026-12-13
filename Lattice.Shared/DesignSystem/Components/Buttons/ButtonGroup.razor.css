@@ -8,13 +8,10 @@
     align-items: stretch;
     gap: var(--button-group-gap, 0px);
     position: relative;
+    isolation: isolate;
     max-width: 100%;
     transform: none !important;
 }
-
-/* =========================================
-   TABBED BUTTON GROUP
-========================================= */
 
 /* =========================================
    TABBED BUTTON GROUP
@@ -29,7 +26,6 @@
     width: auto;
     padding: 0;
 
-    border: 1px solid var(--border-default);
     border-radius: var(--radius-lg, 999px);
 
     background: var(--surface-secondary);
@@ -61,6 +57,39 @@
 
 .button-group--vertical:not(.button-group--tabbed) > ::deep .button:not(:first-child) {
     margin-top: -2px;
+}
+
+.button-group--connected {
+    border-radius: var(--button-group-radius, var(--shape-radius-lg));
+    overflow: hidden;
+}
+
+/* Horizontal connected group */
+
+.button-group--horizontal.button-group--connected
+> ::deep .button:first-child {
+    border-top-left-radius: var(--button-group-radius);
+    border-bottom-left-radius: var(--button-group-radius);
+}
+
+.button-group--horizontal.button-group--connected
+> ::deep .button:last-child {
+    border-top-right-radius: var(--button-group-radius);
+    border-bottom-right-radius: var(--button-group-radius);
+}
+
+/* Vertical connected group */
+
+.button-group--vertical.button-group--connected
+> ::deep .button:first-child {
+    border-top-left-radius: var(--button-group-radius);
+    border-top-right-radius: var(--button-group-radius);
+}
+
+.button-group--vertical.button-group--connected
+> ::deep .button:last-child {
+    border-bottom-left-radius: var(--button-group-radius);
+    border-bottom-right-radius: var(--button-group-radius);
 }
 
 /* =========================================
@@ -95,4 +124,51 @@
 
 .button-group__item {
     display: contents;
+}
+.button-group__selection-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    box-sizing: border-box;
+
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+
+    background-color: var(--indicator-background, transparent);
+    background-image: none;
+    border: 2px solid var(--indicator-border, transparent);
+
+    transform: translate3d(0, 0, 0);
+
+    transition:
+            transform 420ms cubic-bezier(.22, 1, .36, 1),
+            width 320ms cubic-bezier(.22, 1, .36, 1),
+            height 320ms cubic-bezier(.22, 1, .36, 1),
+            border-radius 220ms ease,
+            opacity 120ms ease;
+}
+
+.button-group__selection-indicator[data-visible="true"] {
+    opacity: 1;
+}
+
+.button-group > ::deep .button {
+    position: relative;
+    z-index: 1;
+}
+
+.button-group > ::deep .button:focus-visible {
+    z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-group__selection-indicator {
+        transition: none;
+    }
 }

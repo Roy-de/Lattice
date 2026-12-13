@@ -122,6 +122,36 @@
       "name": "Motion",
       "description": "Transition durations and easing curves.",
       "order": 14
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "description": "Identity representation: fallback surfaces, foregrounds, status, and completion ring.",
+      "order": 15
+    },
+    {
+      "id": "ring",
+      "name": "Ring",
+      "description": "Decorative and progress ring colors (distinct from focus rings).",
+      "order": 16
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "description": "Compact status and count indicators: solid and ghost tones, dot, dismiss.",
+      "order": 17
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "description": "Tonal container/on-container color pairs used by compact and chip-like components.",
+      "order": 18
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "description": "Floating contextual surfaces: inverted surface, foreground, border, and elevation.",
+      "order": 19
     }
   ],
   "tokens": [
@@ -3818,6 +3848,845 @@
       "default": {
         "value": "40px"
       }
+    },
+    {
+      "id": "avatar.primary.background",
+      "category": "avatar",
+      "name": "Primary fallback background",
+      "description": "Background of the primary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "primary.100",
+        "dark": "primary.900"
+      }
+    },
+    {
+      "id": "avatar.primary.foreground",
+      "category": "avatar",
+      "name": "Primary fallback foreground",
+      "description": "Text/icon color on the primary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "primary.900",
+        "dark": "primary.50"
+      }
+    },
+    {
+      "id": "avatar.secondary.background",
+      "category": "avatar",
+      "name": "Secondary fallback background",
+      "description": "Background of the secondary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.100",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "avatar.secondary.foreground",
+      "category": "avatar",
+      "name": "Secondary fallback foreground",
+      "description": "Text/icon color on the secondary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-2.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "avatar.tertiary.background",
+      "category": "avatar",
+      "name": "Tertiary fallback background",
+      "description": "Background of the tertiary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "tertiary.100",
+        "dark": "tertiary.900"
+      }
+    },
+    {
+      "id": "avatar.tertiary.foreground",
+      "category": "avatar",
+      "name": "Tertiary fallback foreground",
+      "description": "Text/icon color on the tertiary avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "tertiary.900",
+        "dark": "tertiary.100"
+      }
+    },
+    {
+      "id": "avatar.accent.background",
+      "category": "avatar",
+      "name": "Accent fallback background",
+      "description": "Background of the accent avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "accent.100",
+        "dark": "accent.900"
+      }
+    },
+    {
+      "id": "avatar.accent.foreground",
+      "category": "avatar",
+      "name": "Accent fallback foreground",
+      "description": "Text/icon color on the accent avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "accent.900",
+        "dark": "accent.100"
+      }
+    },
+    {
+      "id": "avatar.neutral.background",
+      "category": "avatar",
+      "name": "Neutral fallback background",
+      "description": "Background of the neutral avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.100",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "avatar.neutral.foreground",
+      "category": "avatar",
+      "name": "Neutral fallback foreground",
+      "description": "Text/icon color on the neutral avatar fallback surface.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-2.700",
+        "dark": "neutral-1.700"
+      }
+    },
+    {
+      "id": "avatar.status.online",
+      "category": "avatar",
+      "name": "Status online",
+      "description": "Presence indicator for online state.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "success.700",
+        "dark": "success.300"
+      }
+    },
+    {
+      "id": "avatar.status.away",
+      "category": "avatar",
+      "name": "Status away",
+      "description": "Presence indicator for away state.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "warning.700",
+        "dark": "warning.300"
+      }
+    },
+    {
+      "id": "avatar.status.busy",
+      "category": "avatar",
+      "name": "Status busy",
+      "description": "Presence indicator for busy state.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "error.700",
+        "dark": "error.300"
+      }
+    },
+    {
+      "id": "avatar.status.offline",
+      "category": "avatar",
+      "name": "Status offline",
+      "description": "Presence indicator for offline state.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.600",
+        "dark": "neutral-1.600"
+      }
+    },
+    {
+      "id": "avatar.completion.track",
+      "category": "avatar",
+      "name": "Completion ring track",
+      "description": "Unfilled portion of the avatar completion ring.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-2.200",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "avatar.completion.progress",
+      "category": "avatar",
+      "name": "Completion ring progress",
+      "description": "Filled portion of the avatar completion ring (default tone).",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "success.700",
+        "dark": "success.300"
+      }
+    },
+    {
+      "id": "avatar.border.outline",
+      "category": "avatar",
+      "name": "Bordered outline",
+      "description": "Outline color of a bordered avatar (2px gap ring).",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.100"
+      }
+    },
+    {
+      "id": "avatar.border.edge",
+      "category": "avatar",
+      "name": "Bordered edge",
+      "description": "1px edge shadow color of a bordered avatar.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-2.600",
+        "dark": "neutral-1.600"
+      }
+    },
+    {
+      "id": "avatar.status.border",
+      "category": "avatar",
+      "name": "Status border",
+      "description": "Ring around the status dot to separate it from the avatar surface.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.100"
+      }
+    },
+    {
+      "id": "ring.primary",
+      "category": "ring",
+      "name": "Ring primary",
+      "description": "Brand-tinted progress/decorative ring.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "primary.700",
+        "dark": "primary.300"
+      }
+    },
+    {
+      "id": "ring.tertiary",
+      "category": "ring",
+      "name": "Ring tertiary",
+      "description": "Tertiary-tinted progress/decorative ring.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "tertiary.700",
+        "dark": "tertiary.300"
+      }
+    },
+    {
+      "id": "ring.accent",
+      "category": "ring",
+      "name": "Ring accent",
+      "description": "Accent-tinted progress/decorative ring.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "accent.700",
+        "dark": "accent.300"
+      }
+    },
+    {
+      "id": "container.primary.background",
+      "category": "container",
+      "name": "Primary container background",
+      "description": "Tonal container background paired with container.primary.foreground.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "primary.100",
+        "dark": "primary.900"
+      }
+    },
+    {
+      "id": "container.primary.foreground",
+      "category": "container",
+      "name": "Primary container foreground",
+      "description": "Text/icon color on the primary container background.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "primary.900",
+        "dark": "primary.50"
+      }
+    },
+    {
+      "id": "container.secondary.background",
+      "category": "container",
+      "name": "Secondary container background",
+      "description": "Tonal container background paired with container.secondary.foreground.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "tertiary.100",
+        "dark": "tertiary.900"
+      }
+    },
+    {
+      "id": "container.secondary.foreground",
+      "category": "container",
+      "name": "Secondary container foreground",
+      "description": "Text/icon color on the secondary container background.",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "tertiary.900",
+        "dark": "tertiary.100"
+      }
+    },
+    {
+      "id": "badge.solid.background",
+      "category": "badge",
+      "name": "Solid background",
+      "description": "Base background for solid badges (tone-agnostic; set per modifier).",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.900"
+      }
+    },
+    {
+      "id": "badge.solid.foreground",
+      "category": "badge",
+      "name": "Solid foreground",
+      "description": "Base text/icon color for solid badges.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.solid.border",
+      "category": "badge",
+      "name": "Solid border",
+      "description": "Border of solid badges; defaults to transparent.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": true,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.900"
+      }
+    },
+    {
+      "id": "badge.ghost.background",
+      "category": "badge",
+      "name": "Ghost background",
+      "description": "Base background for ghost badges (often transparent).",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": true,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.ghost.foreground",
+      "category": "badge",
+      "name": "Ghost foreground",
+      "description": "Base text/icon color for ghost badges.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.ghost.border",
+      "category": "badge",
+      "name": "Ghost border",
+      "description": "Border of ghost badges; defaults to transparent.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": true,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.dot",
+      "category": "badge",
+      "name": "Dot",
+      "description": "Colored status dot inside a badge (defaults to currentColor in CSS).",
+      "type": "color",
+      "customization": {
+        "policy": "user-overridable",
+        "userOverridable": true
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "color",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.count.foreground",
+      "category": "badge",
+      "name": "Count foreground",
+      "description": "Foreground of the numeric count sub-element.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.dismiss.foreground",
+      "category": "badge",
+      "name": "Dismiss foreground",
+      "description": "Foreground of the dismiss control.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "badge.dismiss.hover-foreground",
+      "category": "badge",
+      "name": "Dismiss hover foreground",
+      "description": "Foreground of the dismiss control in hover state.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-2.500",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "tooltip.background",
+      "category": "tooltip",
+      "name": "Tooltip background",
+      "description": "Background of the tooltip surface. Uses the inverse-surface role.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.900"
+      }
+    },
+    {
+      "id": "tooltip.foreground",
+      "category": "tooltip",
+      "name": "Tooltip foreground",
+      "description": "Text/icon color on the tooltip surface. Pairs with tooltip.background for contrast.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "tooltip.border",
+      "category": "tooltip",
+      "name": "Tooltip border",
+      "description": "Border of the tooltip surface and arrow, matched to inverse-surface tone.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-1.600",
+        "dark": "neutral-1.600"
+      }
+    },
+    {
+      "id": "tooltip.shadow",
+      "category": "tooltip",
+      "name": "Tooltip shadow",
+      "description": "Two-layer elevation shadow beneath the tooltip surface.",
+      "type": "shadow",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "format": "css-shadow"
+      },
+      "role": "shadow",
+      "default": {
+        "light": "0 8px 18px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08)",
+        "dark": "0 8px 18px rgba(0,0,0,0.36), 0 2px 5px rgba(0,0,0,0.24)"
+      }
     }
   ],
   "themes": {
@@ -3995,7 +4864,47 @@
         "motion.easing.decelerate": "cubic-bezier(0, 0, 0, 1)",
         "motion.easing.accelerate": "cubic-bezier(0.3, 0, 1, 1)",
         "motion.easing.linear": "linear",
-        "component.text-field.height": "40px"
+        "component.text-field.height": "40px",
+        "avatar.primary.background": "primary.100",
+        "avatar.primary.foreground": "primary.900",
+        "avatar.secondary.background": "neutral-2.100",
+        "avatar.secondary.foreground": "neutral-2.900",
+        "avatar.tertiary.background": "tertiary.100",
+        "avatar.tertiary.foreground": "tertiary.900",
+        "avatar.accent.background": "accent.100",
+        "avatar.accent.foreground": "accent.900",
+        "avatar.neutral.background": "neutral-2.100",
+        "avatar.neutral.foreground": "neutral-2.700",
+        "avatar.status.online": "success.700",
+        "avatar.status.away": "warning.700",
+        "avatar.status.busy": "error.700",
+        "avatar.status.offline": "neutral-2.600",
+        "avatar.completion.track": "neutral-2.200",
+        "avatar.completion.progress": "success.700",
+        "avatar.border.outline": "neutral-1.50",
+        "avatar.border.edge": "neutral-2.600",
+        "avatar.status.border": "neutral-1.50",
+        "ring.primary": "primary.700",
+        "ring.tertiary": "tertiary.700",
+        "ring.accent": "accent.700",
+        "container.primary.background": "primary.100",
+        "container.primary.foreground": "primary.900",
+        "container.secondary.background": "tertiary.100",
+        "container.secondary.foreground": "tertiary.900",
+        "badge.solid.background": "neutral-1.900",
+        "badge.solid.foreground": "neutral-1.50",
+        "badge.solid.border": "neutral-1.900",
+        "badge.ghost.background": "neutral-1.50",
+        "badge.ghost.foreground": "neutral-1.900",
+        "badge.ghost.border": "neutral-1.50",
+        "badge.dot": "neutral-1.900",
+        "badge.count.foreground": "neutral-1.900",
+        "badge.dismiss.foreground": "neutral-1.900",
+        "badge.dismiss.hover-foreground": "neutral-2.500",
+        "tooltip.background": "neutral-1.900",
+        "tooltip.foreground": "neutral-1.50",
+        "tooltip.border": "neutral-1.600",
+        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08)"
       }
     },
     "dark": {
@@ -4172,7 +5081,47 @@
         "motion.easing.decelerate": "cubic-bezier(0, 0, 0, 1)",
         "motion.easing.accelerate": "cubic-bezier(0.3, 0, 1, 1)",
         "motion.easing.linear": "linear",
-        "component.text-field.height": "40px"
+        "component.text-field.height": "40px",
+        "avatar.primary.background": "primary.900",
+        "avatar.primary.foreground": "primary.50",
+        "avatar.secondary.background": "neutral-1.300",
+        "avatar.secondary.foreground": "neutral-1.50",
+        "avatar.tertiary.background": "tertiary.900",
+        "avatar.tertiary.foreground": "tertiary.100",
+        "avatar.accent.background": "accent.900",
+        "avatar.accent.foreground": "accent.100",
+        "avatar.neutral.background": "neutral-1.300",
+        "avatar.neutral.foreground": "neutral-1.700",
+        "avatar.status.online": "success.300",
+        "avatar.status.away": "warning.300",
+        "avatar.status.busy": "error.300",
+        "avatar.status.offline": "neutral-1.600",
+        "avatar.completion.track": "neutral-1.300",
+        "avatar.completion.progress": "success.300",
+        "avatar.border.outline": "neutral-1.100",
+        "avatar.border.edge": "neutral-1.600",
+        "avatar.status.border": "neutral-1.100",
+        "ring.primary": "primary.300",
+        "ring.tertiary": "tertiary.300",
+        "ring.accent": "accent.300",
+        "container.primary.background": "primary.900",
+        "container.primary.foreground": "primary.50",
+        "container.secondary.background": "tertiary.900",
+        "container.secondary.foreground": "tertiary.100",
+        "badge.solid.background": "neutral-1.900",
+        "badge.solid.foreground": "neutral-1.50",
+        "badge.solid.border": "neutral-1.900",
+        "badge.ghost.background": "neutral-1.50",
+        "badge.ghost.foreground": "neutral-1.50",
+        "badge.ghost.border": "neutral-1.50",
+        "badge.dot": "neutral-1.50",
+        "badge.count.foreground": "neutral-1.50",
+        "badge.dismiss.foreground": "neutral-1.50",
+        "badge.dismiss.hover-foreground": "neutral-1.300",
+        "tooltip.background": "neutral-1.900",
+        "tooltip.foreground": "neutral-1.50",
+        "tooltip.border": "neutral-1.600",
+        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.36), 0 2px 5px rgba(0,0,0,0.24)"
       }
     }
   },

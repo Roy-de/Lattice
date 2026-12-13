@@ -1,0 +1,615 @@
+@page "/designer/components"
+@using Lattice.SDUI.Component
+@using Lattice.SDUI.Definitions.Components
+@using Lattice.SDUI.Registry.Models
+@using Lattice.SDUI.Service
+@using Lattice.Shared.Rendering
+@using Microsoft.AspNetCore.Components
+@using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Accordion.Models
+@using Lattice.Shared.DesignSystem.Components.Buttons
+@using Lattice.Shared.DesignSystem.Components.Paragraph
+
+<PageTitle>Component Explorer · Lattice</PageTitle>
+
+<section class="component-explorer @(IsFullScreen ? "component-explorer--fullscreen" : null)"
+         tabindex="-1"
+         @onkeydown="HandleKeyDown">
+    <header class="component-explorer__toolbar">
+        <div class="component-explorer__brand">
+            <a href="/designer" class="component-explorer__back">Screen Designer</a>
+            <span aria-hidden="true">/</span>
+            <h1>Component Explorer</h1>
+        </div>
+        <div class="component-explorer__toolbar-actions">
+            @if (SelectedDescriptor is not null)
+            {
+                <button type="button" @onclick="ResetAll">Reset configuration</button>
+                <button type="button" aria-pressed="@IsFullScreen" @onclick="ToggleFullScreen">@(IsFullScreen ? "Exit full screen" : "Full screen")</button>
+            }
+        </div>
+    </header>
+
+    <div class="component-explorer__workspace">
+        <aside class="component-explorer__browser" aria-label="Component browser">
+            <label class="component-explorer__search">
+                <span>Search components</span>
+                <input type="search" @bind="_search" @bind:event="oninput" placeholder="Search by name or description" />
+            </label>
+            <label class="component-explorer__category">
+                <span>Category</span>
+                <select @bind="_category">
+                    <option value="">All categories</option>
+                    @foreach (var category in Categories)
+                    {
+                        <option value="@category">@category</option>
+                    }
+                </select>
+            </label>
+            <div class="component-explorer__component-list" role="listbox" aria-label="Registered components">
+                @if (FilteredComponents.Count == 0)
+                {
+                    <p class="component-explorer__empty">No components match this search.</p>
+                }
+                @foreach (var categoryGroup in FilteredComponents.GroupBy(component => component.Category))
+                {
+                    <h3 class="component-explorer__category-heading">@categoryGroup.Key</h3>
+                    @foreach (var component in categoryGroup)
+                    {
+                        <button type="button"
+                                role="option"
+                                aria-selected="@(SelectedDescriptor?.Name == component.Name)"
+                                class="component-explorer__component @(SelectedDescriptor?.Name == component.Name ? "is-selected" : null)"
+                                @onclick="() => SelectComponent(component)">
+                            <span class="component-explorer__component-name">@component.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(component.Description))
+                            {
+                                <span class="component-explorer__component-category">@component.Description</span>
+                            }
+                        </button>
+                    }
+                }
+            </div>
+            <div class="component-explorer__browser-count">@FilteredComponents.Count of @AllComponents.Count components</div>
+        </aside>
+
+        <main class="component-explorer__preview-panel">
+            @if (SelectedDescriptor is null || PreviewNode is null)
+            {
+                <div class="component-explorer__welcome">
+                    <Icon Name="shapes" Size="28" />
+                    <h2>Explore the design system</h2>
+                    <p>Select a registered component to inspect its parameters and try it in an isolated preview.</p>
+                </div>
+            }
+            else
+            {
+                <div class="component-explorer__preview-toolbar">
+                    <div>
+                        <h2>@SelectedDescriptor.Name</h2>
+                        <p>@SelectedDescriptor.Description</p>
+                    </div>
+                    <div class="component-explorer__preview-controls">
+                        @if (HasAnimationSupport)
+                        {
+                            <div class="component-explorer__animation-controls" role="group" aria-label="Animation playback">
+                                <button type="button" title="Replay component animations" @onclick="PlayAnimation">
+                                    <Icon Name="play" Size="14" />
+                                    <span>Play</span>
+                                </button>
+                                <button type="button"
+                                        title="@(IsAnimationLooping ? "Stop looping animations" : "Loop animations")"
+                                        aria-pressed="@IsAnimationLooping"
+                                        class="@(IsAnimationLooping ? "is-active" : null)"
+                                        @onclick="ToggleAnimationLoop">
+                                    <Icon Name="repeat" Size="14" />
+                                    <span>Loop</span>
+                                </button>
+                            </div>
+                        }
+                        <label><span>Background</span>
+                            <select @bind="State.PreviewBackground">
+                                <option value="default">Default</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="checker">Transparent</option>
+                            </select>
+                        </label>
+                        <label><span>Size</span>
+                            <select @bind="State.PreviewSize">
+                                <option value="compact">Compact</option>
+                                <option value="mobile">Mobile</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="desktop">Desktop</option>
+                                <option value="full">Full width</option>
+                            </select>
+                        </label>
+                        <label><span>Align</span>
+                            <select @bind="State.Alignment">
+                                <option value="center">Center</option>
+                                <option value="top">Top</option>
+                                <option value="natural">Natural</option>
+                            </select>
+                        </label>
+                        <div class="component-explorer__zoom" role="group" aria-label="Preview zoom">
+                            <button type="button" aria-label="Zoom out" title="Zoom out" disabled="@(State.ZoomPercent <= 25)" @onclick="() => ChangeZoom(-10)">
+                                <Icon Name="minus" Size="14" />
+                            </button>
+                            <input type="range"
+                                   min="25"
+                                   max="200"
+                                   step="5"
+                                   value="@State.ZoomPercent"
+                                   aria-label="Preview zoom percentage"
+                                   @oninput="SetZoom" />
+                            <span aria-live="polite">@State.ZoomPercent%</span>
+                            <button type="button" aria-label="Zoom in" title="Zoom in" disabled="@(State.ZoomPercent >= 200)" @onclick="() => ChangeZoom(10)">
+                                <Icon Name="plus" Size="14" />
+                            </button>
+                            <button type="button" title="Reset zoom to 100 percent" @onclick="ResetZoom">100%</button>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(_interactionMessage))
+                    {
+                        <span class="component-explorer__interaction" role="status" aria-live="polite">@_interactionMessage</span>
+                    }
+                </div>
+                <div class="component-explorer__preview-stage component-explorer__preview-stage--@State.PreviewBackground component-explorer__preview-stage--align-@State.Alignment"
+                     data-theme="@GetPreviewTheme()">
+                    <div class="component-explorer__preview-frame component-explorer__preview-frame--@State.PreviewSize" style="@GetZoomStyle()">
+                        @if (!string.IsNullOrWhiteSpace(_previewError))
+                        {
+                            <p class="component-explorer__preview-error" role="alert">@_previewError</p>
+                        }
+                        else
+                        {
+                            <ErrorBoundary @key="PreviewKey" @ref="_previewErrorBoundary">
+                                <ChildContent>
+                                    <CascadingValue Value="_previewEditContext">
+                                        <DynamicComponent @key="AnimationPreviewKey" Type="PreviewComponentType" Parameters="PreviewParameters" />
+                                    </CascadingValue>
+                                </ChildContent>
+                                <ErrorContent Context="previewException">
+                                    <p class="component-explorer__preview-error" role="alert">
+                                        This component reported a rendering error in the isolated preview: @previewException.Message
+                                    </p>
+                                </ErrorContent>
+                            </ErrorBoundary>
+                        }
+                    </div>
+                </div>
+            }
+        </main>
+
+        <aside class="component-explorer__inspector" aria-label="Component properties">
+            @if (SelectedDescriptor is null)
+            {
+                <p class="component-explorer__empty">Select a component to inspect its configuration.</p>
+            }
+            else
+            {
+                <div class="component-explorer__inspector-heading">
+                    <span>@SelectedDescriptor.Category</span>
+                    <h2>@SelectedDescriptor.Name</h2>
+                    <p>@SelectedDescriptor.Description</p>
+                </div>
+                @if (EditableParameters.Count == 0)
+                {
+                    <p class="component-explorer__empty">This component has no editable primitive parameters.</p>
+                }
+                @foreach (var parameter in EditableParameters)
+                {
+                    <div class="component-explorer__field" @key="parameter.Name">
+                        <div class="component-explorer__field-heading">
+                            <label for="@GetInputId(parameter.Name)">
+                                @parameter.Name
+                                @if (parameter.IsRequired)
+                                {
+                                    <span aria-hidden="true"> *</span>
+                                }
+                            </label>
+                            @if (HasOverride(parameter.Name))
+                            {
+                                <button type="button" @onclick="() => ResetParameter(parameter)">Reset</button>
+                            }
+                        </div>
+                        @if (IsBoolean(parameter))
+                        {
+                            <input id="@GetInputId(parameter.Name)" type="checkbox" checked="@GetBoolean(parameter.Name)" @onchange="args => UpdateParameter(parameter, args.Value?.ToString())" />
+                        }
+                        else if (IsEnum(parameter))
+                        {
+                            <select id="@GetInputId(parameter.Name)" value="@GetValueText(parameter.Name)" @onchange="args => UpdateParameter(parameter, args.Value?.ToString())">
+                                @if (IsNullable(parameter))
+                                {
+                                    <option value="">Default</option>
+                                }
+                                @foreach (var option in GetEnumOptions(parameter))
+                                {
+                                    <option value="@option">@Humanize(option)</option>
+                                }
+                            </select>
+                        }
+                        else if (IsNumeric(parameter))
+                        {
+                            <input id="@GetInputId(parameter.Name)" type="number" value="@GetValueText(parameter.Name)" @onchange="args => UpdateParameter(parameter, args.Value?.ToString())" />
+                        }
+                        else if (IsString(parameter))
+                        {
+                            <input id="@GetInputId(parameter.Name)" type="text" value="@GetValueText(parameter.Name)" @onchange="args => UpdateParameter(parameter, args.Value?.ToString())" />
+                        }
+                        else
+                        {
+                            <p class="component-explorer__unsupported">No editor is available for <code>@parameter.ParameterType.Name</code>. This value is left at its component default.</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(parameter.Description))
+                        {
+                            <p class="component-explorer__hint">@parameter.Description</p>
+                        }
+                    </div>
+                }
+                @if (IsAccordionComponent)
+                {
+                    <section class="component-explorer__accordion-editor" aria-label="Accordion preview configuration">
+                        <div class="component-explorer__field-heading">
+                            <h3>Sections and action items</h3>
+                            <button type="button" @onclick="AddAccordionItem">Add section</button>
+                        </div>
+                        @foreach (var item in State.AccordionItems)
+                        {
+                            <div class="component-explorer__accordion-item" @key="item.Id">
+                                <div class="component-explorer__field-heading">
+                                    <strong>@item.Title</strong>
+                                    <button type="button" aria-label="Remove section @item.Title" @onclick="() => RemoveAccordionItem(item)">Remove</button>
+                                </div>
+                                <label class="component-explorer__field">
+                                    <span>Title</span>
+                                    <input value="@item.Title" @onchange="args => SetAccordionItemTitle(item, args.Value?.ToString())" />
+                                </label>
+                                <label class="component-explorer__field">
+                                    <span>Description</span>
+                                    <textarea value="@item.Description" @onchange="args => SetAccordionItemDescription(item, args.Value?.ToString())"></textarea>
+                                </label>
+                                <div class="component-explorer__accordion-actions">
+                                    <div class="component-explorer__field-heading">
+                                        <strong>Content paragraphs</strong>
+                                        <button type="button" @onclick="() => AddAccordionParagraph(item)">Add paragraph</button>
+                                    </div>
+                                    @foreach (var paragraph in item.Paragraphs)
+                                    {
+                                        <div class="component-explorer__accordion-paragraph" @key="paragraph.Id">
+                                            <textarea aria-label="Paragraph content" value="@paragraph.Text" @onchange="args => SetAccordionParagraphText(paragraph, args.Value?.ToString())"></textarea>
+                                            <select aria-label="Paragraph size" value="@paragraph.Size" @onchange="args => SetAccordionParagraphSize(paragraph, args.Value?.ToString())">
+                                                @foreach (var size in Enum.GetValues<ParagraphSize>())
+                                                {
+                                                    <option value="@size">@Humanize(size.ToString())</option>
+                                                }
+                                            </select>
+                                            <button type="button" aria-label="Remove paragraph" @onclick="() => RemoveAccordionParagraph(item, paragraph)">Remove</button>
+                                        </div>
+                                    }
+                                </div>
+                                <label class="component-explorer__field">
+                                    <span>Leading icon name</span>
+                                    <input value="@item.LeadingIcon" @onchange="args => SetAccordionItemIcon(item, args.Value?.ToString())" />
+                                </label>
+                                <label class="component-explorer__check-field">
+                                    <input type="checkbox" checked="@item.DefaultExpanded" @onchange="args => SetAccordionItemDefaultExpanded(item, args.Value is bool expanded && expanded)" />
+                                    Expanded by default
+                                </label>
+                                <label class="component-explorer__check-field">
+                                    <input type="checkbox" checked="@item.Disabled" @onchange="args => SetAccordionItemDisabled(item, args.Value is bool disabled && disabled)" />
+                                    Disabled
+                                </label>
+                                <div class="component-explorer__accordion-actions">
+                                    <div class="component-explorer__field-heading">
+                                        <strong>Action items</strong>
+                                        <button type="button" @onclick="() => AddAccordionAction(item)">Add action</button>
+                                    </div>
+                                    @foreach (var action in item.Actions)
+                                    {
+                                        <div class="component-explorer__accordion-action" @key="action.Id">
+                                            <input aria-label="Action label" value="@action.Label" @onchange="args => SetAccordionActionLabel(item, action, args.Value?.ToString())" />
+                                            <select aria-label="Action appearance" value="@action.Appearance" @onchange="args => SetAccordionActionAppearance(item, action, args.Value?.ToString())">
+                                                @foreach (var appearance in Enum.GetValues<ButtonAppearance>())
+                                                {
+                                                    <option value="@appearance">@Humanize(appearance.ToString())</option>
+                                                }
+                                            </select>
+                                            <select aria-label="Action variant" value="@action.Variant" @onchange="args => SetAccordionActionVariant(action, args.Value?.ToString())">
+                                                @foreach (var variant in Enum.GetValues<ButtonVariant>())
+                                                {
+                                                    <option value="@variant">@Humanize(variant.ToString())</option>
+                                                }
+                                            </select>
+                                            <button type="button" aria-label="Remove action @action.Label" @onclick="() => RemoveAccordionAction(item, action)">Remove</button>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="component-explorer__accordion-actions">
+                                    <strong>Child components</strong>
+                                    <div class="component-explorer__sample-add">
+                                        <select aria-label="Child component for @item.Title" @bind="item.ChildComponentChoice">
+                                            <option value="">Add content component…</option>
+                                            @foreach (var component in AllComponents)
+                                            {
+                                                <option value="@component.Name">@component.Category · @component.Name</option>
+                                            }
+                                        </select>
+                                        <button type="button" disabled="@string.IsNullOrWhiteSpace(item.ChildComponentChoice)" @onclick="() => AddAccordionChild(item)">Add</button>
+                                    </div>
+                                    @foreach (var child in item.ChildComponents)
+                                    {
+                                        var childDescriptor = GetSampleComponentDescriptor(child);
+                                        var childType = GetSampleComponentType(child);
+                                        <div class="component-explorer__accordion-child" @key="child.Id">
+                                            <div class="component-explorer__field-heading">
+                                                <strong>@child.Component</strong>
+                                                <button type="button" aria-label="Remove @child.Component" @onclick="() => RemoveAccordionChild(item, child)">Remove</button>
+                                            </div>
+                                            @if (childDescriptor is not null && childType is not null)
+                                            {
+                                                @foreach (var childParameter in childDescriptor.Parameters.Where(parameter => (parameter.Kind is ComponentParameterKind.Property or ComponentParameterKind.Binding) && !IsRuntimeParameter(parameter.Name)))
+                                                {
+                                                    @if (IsSampleChildBoolean(childParameter, childType))
+                                                    {
+                                                        <label class="component-explorer__check-field">
+                                                            <input type="checkbox" checked="@GetSampleChildBoolean(child, childParameter)" @onchange="args => UpdateAccordionChildParameter(child, childParameter, args.Value?.ToString())" />
+                                                            @childParameter.Name
+                                                        </label>
+                                                    }
+                                                    else if (IsSampleChildEnum(childParameter, childType))
+                                                    {
+                                                        <label class="component-explorer__field">
+                                                            <span>@childParameter.Name</span>
+                                                            <select value="@GetSampleChildValue(child, childParameter)" @onchange="args => UpdateAccordionChildParameter(child, childParameter, args.Value?.ToString())">
+                                                                @foreach (var option in GetEnumOptions(childParameter, childType))
+                                                                {
+                                                                    <option value="@option">@Humanize(option)</option>
+                                                                }
+                                                            </select>
+                                                        </label>
+                                                    }
+                                                    else if (IsSampleChildNumeric(childParameter, childType))
+                                                    {
+                                                        <label class="component-explorer__field">
+                                                            <span>@childParameter.Name</span>
+                                                            <input type="number" value="@GetSampleChildValue(child, childParameter)" @onchange="args => UpdateAccordionChildParameter(child, childParameter, args.Value?.ToString())" />
+                                                        </label>
+                                                    }
+                                                    else if (IsSampleChildString(childParameter, childType))
+                                                    {
+                                                        <label class="component-explorer__field">
+                                                            <span>@childParameter.Name</span>
+                                                            <input value="@GetSampleChildValue(child, childParameter)" @onchange="args => UpdateAccordionChildParameter(child, childParameter, args.Value?.ToString())" />
+                                                        </label>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <h4>Behavior</h4>
+                        <label class="component-explorer__field">
+                            <span>Selection mode</span>
+                            <select value="@State.AccordionSelectionMode" @onchange="args => SetAccordionSelectionMode(args.Value?.ToString())">
+                                @foreach (var mode in Enum.GetValues<AccordionSelectionMode>())
+                                {
+                                    <option value="@mode">@Humanize(mode.ToString())</option>
+                                }
+                            </select>
+                        </label>
+                        <label class="component-explorer__check-field">
+                            <input type="checkbox" checked="@State.AccordionAllowCollapse" @onchange="args => SetAccordionAllowCollapse(args.Value is bool allowCollapse && allowCollapse)" />
+                            Allow collapse
+                        </label>
+                        <label class="component-explorer__check-field">
+                            <input type="checkbox" checked="@State.AccordionDisabled" @onchange="args => SetAccordionDisabled(args.Value is bool disabled && disabled)" />
+                            Disable accordion
+                        </label>
+                        <label class="component-explorer__field">
+                            <span>Animation duration (ms)</span>
+                            <input type="number" min="0" max="3000" value="@State.AccordionAnimationDuration" @onchange="args => SetAccordionAnimationDuration(args.Value?.ToString())" />
+                        </label>
+                    </section>
+                }
+                @if (ContentParameters.Count > 0)
+                {
+                    <h3 class="component-explorer__section-title">Sample content</h3>
+                    @foreach (var parameter in ContentParameters)
+                    {
+                        @if (parameter.ParameterType == typeof(Microsoft.AspNetCore.Components.RenderFragment))
+                        {
+                            <div class="component-explorer__field">
+                                <div class="component-explorer__field-heading">
+                                    <label for="@GetInputId(parameter.Name)">
+                                        @parameter.Name
+                                        @if (parameter.IsRequired)
+                                        {
+                                            <span aria-hidden="true"> *</span>
+                                        }
+                                    </label>
+                                    @if (HasOverride(parameter.Name))
+                                    {
+                                        <button type="button" @onclick="() => ResetContent(parameter)">Reset</button>
+                                    }
+                                </div>
+                                <textarea id="@GetInputId(parameter.Name)" value="@GetSlotText(parameter.Name)" @onchange="args => UpdateContent(parameter, args.Value?.ToString())"></textarea>
+                                <div class="component-explorer__sample-add">
+                                    <select aria-label="Sample component for @parameter.Name" @bind="State.SampleComponentChoices[parameter.Name]">
+                                        <option value="">Add a registered child component…</option>
+                                        @foreach (var sampleComponent in AllComponents)
+                                        {
+                                            <option value="@sampleComponent.Name">@sampleComponent.Category · @sampleComponent.Name</option>
+                                        }
+                                    </select>
+                                    <button type="button"
+                                            disabled="@string.IsNullOrWhiteSpace(State.SampleComponentChoices[parameter.Name])"
+                                            @onclick="() => AddSampleChild(parameter)">Add</button>
+                                </div>
+                                @if (State.SampleChildren[parameter.Name].Count > 0)
+                                {
+                                    <ul class="component-explorer__sample-list" aria-label="Sample child components">
+                                        @foreach (var child in State.SampleChildren[parameter.Name])
+                                        {
+                                            <li @key="child.Id">
+                                                <button type="button"
+                                                        class="component-explorer__sample-select @(IsSampleChildSelected(child) ? "is-selected" : null)"
+                                                        aria-pressed="@IsSampleChildSelected(child)"
+                                                        @onclick="() => SelectSampleChild(child)">@child.Component</button>
+                                                <button type="button"
+                                                        aria-label="Remove sample @child.Component"
+                                                        @onclick="() => RemoveSampleChild(parameter, child)">Remove</button>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                @if (SelectedSampleChild is { } selectedChild &&
+                                     IsSampleChildInSlot(parameter.Name, selectedChild) &&
+                                     SelectedSampleChildDescriptor is { } childDescriptor &&
+                                     SelectedSampleChildComponentType is { } childType)
+                                {
+                                    <section class="component-explorer__sample-inspector" aria-label="Selected child component properties">
+                                        <div class="component-explorer__sample-inspector-heading">
+                                            <span>Editing child</span>
+                                            <strong>@selectedChild.Component</strong>
+                                        </div>
+                                        @if (SelectedSampleChildEditableParameters.Count == 0)
+                                        {
+                                            <p class="component-explorer__empty">This child has no editable primitive properties.</p>
+                                        }
+                                        @foreach (var childParameter in SelectedSampleChildEditableParameters)
+                                        {
+                                            <div class="component-explorer__field" @key="childParameter.Name">
+                                                <div class="component-explorer__field-heading">
+                                                    <label for="@GetChildParameterId(selectedChild.Id, childParameter.Name)">
+                                                        @childParameter.Name
+                                                        @if (childParameter.IsRequired)
+                                                        {
+                                                            <span aria-hidden="true"> *</span>
+                                                        }
+                                                    </label>
+                                                    @if (IsSampleChildPropertyEdited(selectedChild, childParameter.Name))
+                                                    {
+                                                        <button type="button" @onclick="() => ResetSampleChildParameter(selectedChild, childParameter)">Reset</button>
+                                                    }
+                                                </div>
+                                                @if (IsSampleChildBoolean(childParameter, childType))
+                                                {
+                                                    <input id="@GetChildParameterId(selectedChild.Id, childParameter.Name)" type="checkbox" checked="@GetSampleChildBoolean(selectedChild, childParameter)" @onchange="args => UpdateSampleChildParameter(selectedChild, childParameter, args.Value?.ToString())" />
+                                                }
+                                                else if (IsSampleChildEnum(childParameter, childType))
+                                                {
+                                                    <select id="@GetChildParameterId(selectedChild.Id, childParameter.Name)" value="@GetSampleChildValue(selectedChild, childParameter)" @onchange="args => UpdateSampleChildParameter(selectedChild, childParameter, args.Value?.ToString())">
+                                                        @if (IsSampleChildNullable(childParameter, childType))
+                                                        {
+                                                            <option value="">Default</option>
+                                                        }
+                                                        @foreach (var option in GetEnumOptions(childParameter, childType))
+                                                        {
+                                                            <option value="@option">@Humanize(option)</option>
+                                                        }
+                                                    </select>
+                                                }
+                                                else if (IsSampleChildNumeric(childParameter, childType))
+                                                {
+                                                    <input id="@GetChildParameterId(selectedChild.Id, childParameter.Name)" type="number" value="@GetSampleChildValue(selectedChild, childParameter)" @onchange="args => UpdateSampleChildParameter(selectedChild, childParameter, args.Value?.ToString())" />
+                                                }
+                                                else if (IsSampleChildString(childParameter, childType))
+                                                {
+                                                    <input id="@GetChildParameterId(selectedChild.Id, childParameter.Name)" type="text" value="@GetSampleChildValue(selectedChild, childParameter)" @onchange="args => UpdateSampleChildParameter(selectedChild, childParameter, args.Value?.ToString())" />
+                                                }
+                                                else
+                                                {
+                                                    <p class="component-explorer__unsupported">No editor is available for <code>@childParameter.ParameterType.Name</code>.</p>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(childParameter.Description))
+                                                {
+                                                    <p class="component-explorer__hint">@childParameter.Description</p>
+                                                }
+                                            </div>
+                                        }
+                                        @foreach (var childContentParameter in SelectedSampleChildContentParameters.Where(content => content.ParameterType == typeof(Microsoft.AspNetCore.Components.RenderFragment)))
+                                        {
+                                            <div class="component-explorer__field">
+                                                <div class="component-explorer__field-heading">
+                                                    <label for="@GetChildContentId(selectedChild.Id, childContentParameter.Name)">@childContentParameter.Name</label>
+                                                    @if (selectedChild.Slots.TryGetValue(childContentParameter.Name, out var currentChildSlot) && !string.IsNullOrEmpty(currentChildSlot.TextContent))
+                                                    {
+                                                        <button type="button" @onclick="() => ResetSampleChildContent(selectedChild, childContentParameter)">Reset</button>
+                                                    }
+                                                </div>
+                                                <textarea id="@GetChildContentId(selectedChild.Id, childContentParameter.Name)" value="@GetSampleChildContent(selectedChild, childContentParameter)" @onchange="args => UpdateSampleChildContent(selectedChild, childContentParameter, args.Value?.ToString())"></textarea>
+                                                <div class="component-explorer__sample-add">
+                                                    <select aria-label="Nested sample component for @childContentParameter.Name"
+                                                            value="@GetNestedSampleChoice(selectedChild, childContentParameter)"
+                                                            @onchange="args => SetNestedSampleChoice(selectedChild, childContentParameter, args.Value?.ToString())">
+                                                        <option value="">Add a registered child component…</option>
+                                                        @foreach (var nestedComponent in AllComponents)
+                                                        {
+                                                            <option value="@nestedComponent.Name">@nestedComponent.Category · @nestedComponent.Name</option>
+                                                        }
+                                                    </select>
+                                                    <button type="button"
+                                                            disabled="@string.IsNullOrWhiteSpace(GetNestedSampleChoice(selectedChild, childContentParameter))"
+                                                            @onclick="() => AddNestedSampleChild(selectedChild, childContentParameter)">Add</button>
+                                                </div>
+                                                @if (selectedChild.Slots.TryGetValue(childContentParameter.Name, out var childSlot) && childSlot.Children.Count > 0)
+                                                {
+                                                    <ul class="component-explorer__sample-list" aria-label="Nested sample components">
+                                                        @foreach (var nestedChild in childSlot.Children)
+                                                        {
+                                                            <li @key="nestedChild.Id">
+                                                                <button type="button"
+                                                                        class="component-explorer__sample-select @(IsSampleChildSelected(nestedChild) ? "is-selected" : null)"
+                                                                        aria-pressed="@IsSampleChildSelected(nestedChild)"
+                                                                        @onclick="() => SelectSampleChild(nestedChild)">@nestedChild.Component</button>
+                                                                <button type="button"
+                                                                        aria-label="Remove nested sample @nestedChild.Component"
+                                                                        @onclick="() => RemoveNestedSampleChild(selectedChild, childContentParameter, nestedChild)">Remove</button>
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                }
+                                            </div>
+                                        }
+                                        @foreach (var unsupportedContent in SelectedSampleChildContentParameters.Where(content => content.ParameterType != typeof(Microsoft.AspNetCore.Components.RenderFragment)))
+                                        {
+                                            <p class="component-explorer__unsupported">@unsupportedContent.Name uses unsupported template content type <code>@unsupportedContent.ParameterType.Name</code>.</p>
+                                        }
+                                    </section>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(parameter.Description))
+                                {
+                                    <span class="component-explorer__hint">@parameter.Description</span>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="component-explorer__unsupported">@parameter.Name uses unsupported template content type <code>@parameter.ParameterType.Name</code>.</p>
+                        }
+                    }
+                }
+                @if (NonEditableParameters.Count > 0)
+                {
+                    <details class="component-explorer__advanced">
+                        <summary>Runtime and advanced parameters (@NonEditableParameters.Count)</summary>
+                        @foreach (var parameter in NonEditableParameters)
+                        {
+                            <p>
+                                <strong>@parameter.Name</strong> · @parameter.Kind · @parameter.ParameterType.Name
+                                @if (!string.IsNullOrWhiteSpace(parameter.Description))
+                                {
+                                    <span> — @parameter.Description</span>
+                                }
+                            </p>
+                        }
+                    </details>
+                }
+            }
+        </aside>
+    </div>
+</section>

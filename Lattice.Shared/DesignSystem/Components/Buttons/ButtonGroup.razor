@@ -1,15 +1,21 @@
 ﻿@namespace Lattice.Shared.DesignSystem.Components.Buttons
-
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 
 <CascadingValue Value="this">
-    <div
-        class="@CssClass"
-        style="@GroupStyle"
-        role="@ResolvedRole"
-        aria-label="@AccessibleLabel"
-        aria-labelledby="@AriaLabelledBy"
-        @attributes="AdditionalAttributes">
+    <div @ref="_groupElement"
+         class="@CssClass"
+         style="@GroupStyle"
+         role="@ResolvedRole"
+         aria-label="@AccessibleLabel"
+         aria-labelledby="@AriaLabelledBy"
+         @attributes="AdditionalAttributes">
+
+        @if (SelectionMode == ButtonGroupSelectionMode.Single)
+        {
+            <span class="button-group__selection-indicator"
+                  aria-hidden="true">
+            </span>
+        }
 
         @ChildContent
 

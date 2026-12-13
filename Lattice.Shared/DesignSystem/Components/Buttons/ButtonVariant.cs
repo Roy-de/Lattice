@@ -5,5 +5,7 @@ public enum ButtonVariant
     Primary,
     Accent,
     Error,
-    Warning
+    Warning,
+    White,
+    Gradient
 }

@@ -1,33 +1,36 @@
-﻿@using Lattice.Shared.DesignSystem.Components.Text
+﻿
+@using Lattice.Shared.DesignSystem.Components.Text
 @using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Accordion.Models
+@using Lattice.Shared.DesignSystem.Components.Accordion.States
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 @namespace Lattice.Shared.DesignSystem.Components.Accordion
 
-<div @ref="_rootElement"
-     id="@RootId"
+<div id="@RootId"
      class="@RootClass"
-     style="@Style"
+     style="@RootStyle"
      data-accordion
      @attributes="AdditionalAttributes">
 
     @foreach (var item in State.Items)
     {
         var expanded = State.IsExpanded(item.Id);
+        var triggerId = GetTriggerId(item.Id);
         var panelId = GetPanelId(item.Id);
 
         <section @key="item.Id"
                  class="accordion__item"
                  data-accordion-item
-                 data-expanded="@expanded.ToString().ToLowerInvariant()">
+                 data-open="@ToAria(expanded)"
+                 data-disabled="@ToAria(State.Options.Disabled || item.Disabled)">
 
             <h3 class="accordion__heading">
                 <button type="button"
                         class="accordion__trigger"
-                        id="@GetTriggerId(item.Id)"
-                        aria-expanded="@expanded.ToString().ToLowerInvariant()"
+                        id="@triggerId"
+                        aria-expanded="@ToAria(expanded)"
                         aria-controls="@panelId"
-                        data-expanded="@ToAria(expanded)"
-                        aria-disabled="@(!CanToggle(item)).ToString().ToLowerInvariant()"
+                        aria-disabled="@ToAria(!CanToggle(item))"
                         disabled="@(!CanToggle(item))"
                         @onclick="() => ToggleItem(item.Id)">
 
@@ -35,36 +38,36 @@
                     {
                         @HeaderLeadingContent(item)
                     }
-                    else if (!string.IsNullOrWhiteSpace(item.LeadingIcon))
+                    else if (ShowLeadingIcons &&
+                             !string.IsNullOrWhiteSpace(item.LeadingIcon))
                     {
-                        
-                        <Icon Name="@item.LeadingIcon"
-                              Size="18"
-                              aria-hidden="true"
-                              Stroke="currentColor"
-                              StrokeWidth="1.8"
-                              Class="accordion__leading-icon" />
+                        <span class="accordion__leading" aria-hidden="true">
+                            <Icon Name="@item.LeadingIcon"
+                                  Size="18"
+                                  Stroke="currentColor"
+                                  StrokeWidth="1.8" />
+                        </span>
                     }
 
-                    <span class="accordion__header-content">
-                            <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.H6">
-                                @item.Title
-                            </Lattice.Shared.DesignSystem.Components.Text.Text>
+                    <span class="accordion__heading-content">
+                        <span class="accordion__title">
+                            @item.Title
+                        </span>
 
-                        @if (!string.IsNullOrWhiteSpace(item.Description))
+                        @if (ShowDescriptions &&
+                             !string.IsNullOrWhiteSpace(item.Description))
                         {
-                            <Lattice.Shared.DesignSystem.Components.Text.Text Variant="TextVariant.Body2">
+                            <span class="accordion__description">
                                 @item.Description
-                            </Lattice.Shared.DesignSystem.Components.Text.Text>
+                            </span>
                         }
                     </span>
 
-                    <span class="accordion__indicator" aria-hidden="true">
-                        <Icon Name="chevron-down"
-                              Size="18"
-                              Stroke="currentColor"
-                              StrokeWidth="1.8"
-                              Class="accordion__indicator-icon" />
+                    <span class="accordion__trailing" aria-hidden="true">
+                        <span class="accordion__indicator">
+                            <span class="accordion__indicator-horizontal"></span>
+                            <span class="accordion__indicator-vertical"></span>
+                        </span>
                     </span>
                 </button>
             </h3>
@@ -72,10 +75,10 @@
             <div id="@panelId"
                  class="accordion__panel"
                  data-accordion-panel
-                 data-expanded="@ToAria(expanded)"
                  role="region"
-                 aria-labelledby="@GetTriggerId(item.Id)"
-                 aria-hidden="@ToAria(!expanded)">
+                 aria-labelledby="@triggerId"
+                 aria-hidden="@ToAria(!expanded)"
+                 inert="@(!expanded)">
 
                 <div class="accordion__panel-inner">
 

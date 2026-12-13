@@ -1,37 +1,61 @@
 ﻿@namespace Lattice.Shared.DesignSystem.Components.Badge
 
-@using Lattice.Shared.DesignSystem.Components.Badge.Model
 @using Lattice.Shared.DesignSystem.Components.Icons
+@using Lattice.Shared.DesignSystem.Components.Text
 
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 
-<span @attributes="AdditionalAttributes"
-      class="@CssClass"
-      id="@Id"
-      style="@ResolvedStyle"
-      title="@Title"
-      role="status"
-      aria-label="@AccessibleLabel">
+@if (!_isDismissed)
+{
+    <span @attributes="AdditionalAttributes"
+          class="@CssClass"
+          id="@Id"
+          style="@ResolvedStyle"
+          title="@Title"
+          role="status"
+          aria-label="@ResolvedAccessibleLabel">
 
-    @if (ShowDot)
-    {
-        <span class="badge__dot" aria-hidden="true"></span>
-    }
+        @if (ShowDot)
+        {
+            <span class="badge__dot" aria-hidden="true"></span>
+        }
 
-    @if (!string.IsNullOrWhiteSpace(LeadingIcon))
-    {
-        <span class="badge__icon" aria-hidden="true">
-            <Icon Name="@LeadingIcon" Size="@ResolvedIconSize" />
-        </span>
-    }
+        @if (!string.IsNullOrWhiteSpace(LeadingIcon))
+        {
+            <span class="badge__icon" aria-hidden="true">
+                <Icon Name="@LeadingIcon" Size="@ResolvedIconSize" />
+            </span>
+        }
 
-    @ChildContent
+        @if (!string.IsNullOrWhiteSpace(Label))
+        {
+            <span class="badge__label">@Label</span>
+        }
 
-    @if (!string.IsNullOrWhiteSpace(TrailingIcon))
-    {
-        <span class="badge__icon" aria-hidden="true">
-            <Icon Name="@TrailingIcon" Size="@ResolvedIconSize" />
-        </span>
-    }
+        @if (Count.HasValue)
+        {
+            <span class="badge__count" aria-label="@($"{Count} items")">
+                @(Count.Value > CountMax ? $"{CountMax}+" : Count.Value)
+            </span>
+        }
 
-</span>
+        @if (!string.IsNullOrWhiteSpace(TrailingIcon))
+        {
+            <span class="badge__icon" aria-hidden="true">
+                <Icon Name="@TrailingIcon" Size="@ResolvedIconSize" />
+            </span>
+        }
+
+        @if (Dismissible)
+        {
+            <button type="button"
+                    class="badge__dismiss"
+                    aria-label="@DismissLabel"
+                    disabled="@_isDismissing"
+                    @onclick="DismissAsync">
+                <Icon Name="x" Size="@ResolvedIconSize" />
+            </button>
+        }
+
+    </span>
+}

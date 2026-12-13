@@ -1,33 +1,37 @@
 ﻿@namespace Lattice.Shared.DesignSystem.Components.Tooltip
-
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 
-<span class="@RootClass"
-      style="@Style"
-      @onmouseenter="HandlePointerEnterAsync"
-      @onmouseleave="HandlePointerLeaveAsync"
-      @onfocusin="HandleFocusEnterAsync"
-      @onfocusout="HandleFocusLeaveAsync">
+<span @ref="_rootElement"
+      @attributes="AdditionalAttributes"
+      class="@RootClass"
+      style="@RootStyle">
 
     <span class="tooltip__trigger"
-          aria-describedby="@(IsOpen ? TooltipId : null)">
+          aria-describedby="@(!Interactive && IsActive ? TooltipId : null)"
+          aria-controls="@(Interactive && IsActive ? TooltipId : null)"
+          aria-expanded="@(Interactive && IsActive ? "true" : "false")">
         @TriggerContent
     </span>
 
-    @if (IsOpen)
-    {
-        <span @key="TooltipId"
-              id="@TooltipId"
-              class="@TooltipClass"
-              role="tooltip">
+    <span @ref="_tooltipElement"
+          id="@TooltipId"
+          class="tooltip__shell"
+          data-phase="@Phase"
+          data-text-visible="@TextVisible.ToString().ToLowerInvariant()"
+          data-placement="@Side.ToString().ToLowerInvariant()"
+          role="@(Interactive ? "dialog" : "tooltip")"
+          aria-label="@AriaLabel"
+          aria-hidden="@(!IsActive ? "true" : "false")">
+
+        @if (ShowArrow)
+        {
+            <span class="tooltip__arrow" aria-hidden="true"></span>
+        }
+
+        <span class="tooltip__surface">
             <span class="tooltip__content">
                 @ChildContent
             </span>
-
-            @if (ShowArrow)
-            {
-                <span class="tooltip__arrow" aria-hidden="true"></span>
-            }
         </span>
-    }
+    </span>
 </span>

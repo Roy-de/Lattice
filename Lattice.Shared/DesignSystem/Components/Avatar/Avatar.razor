@@ -5,41 +5,113 @@
 
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 
-<span @attributes="AdditionalAttributes"
-      class="@CssClass"
-      style="@ResolvedStyle"
-      role="img"
-      aria-label="@Name">
+<div @attributes="AdditionalAttributes"
+     class="@CssClass"
+     style="@ResolvedStyle"
+     role="group"
+     aria-label="@AccessibleLabel">
 
-    @if (HasImage)
+    @if (ShowCompletion)
     {
-        <img class="avatar__image"
-             src="@Src"
-             alt="@ResolvedAlt"
-             @onerror="HandleImageError" />
+        <svg class="avatar__completion"
+             viewBox="0 0 100 100"
+             aria-hidden="true">
+
+            <circle class="avatar__completion-track"
+                    cx="50"
+                    cy="50"
+                    r="46"
+                    pathLength="100" />
+
+            <circle class="avatar__completion-progress"
+                    cx="50"
+                    cy="50"
+                    r="46"
+                    pathLength="100"
+                    style="@CompletionStyle" />
+        </svg>
     }
-    else if (HasInitials)
+
+    @if (HasImage && EnableImagePreview)
     {
-        <span class="avatar__initials" aria-hidden="true">
-            @ResolvedInitials
-        </span>
-    }
-    else if (ChildContent is not null)
-    {
-        @ChildContent
+        <button type="button"
+                class="avatar__trigger"
+                aria-label="View full image"
+                aria-haspopup="dialog"
+                @onclick="OpenPreview">
+
+            <span class="avatar__surface">
+                <img class="avatar__image"
+                     src="@Src"
+                     alt=""
+                     @onerror="HandleImageError" />
+            </span>
+
+            @if (Status != AvatarStatus.None)
+            {
+                <span class="avatar__status" aria-hidden="true"></span>
+            }
+        </button>
     }
     else
     {
-        <span class="avatar__fallback" aria-hidden="true">
-            <Icon Name="@FallbackIcon" Size="@ResolvedIconSize" />
+        <span class="avatar__surface">
+
+            @if (HasImage)
+            {
+                <img class="avatar__image"
+                     src="@Src"
+                     alt=""
+                     @onerror="HandleImageError" />
+            }
+            else if (HasInitials)
+            {
+                <span class="avatar__initials" aria-hidden="true">
+                    @ResolvedInitials
+                </span>
+            }
+            else if (ChildContent is not null)
+            {
+                @ChildContent
+            }
+            else
+            {
+                <span class="avatar__fallback" aria-hidden="true">
+                    <Icon Name="@FallbackIcon"
+                          Size="@ResolvedIconSize" />
+                </span>
+            }
         </span>
+
+        @if (Status != AvatarStatus.None)
+        {
+            <span class="avatar__status" aria-hidden="true"></span>
+        }
     }
 
-    @if (Status != AvatarStatus.None)
+    @if (_isPreviewOpen && HasImage)
     {
-        <span class="avatar__status"
-              role="img"
-              aria-label="@ResolvedStatusLabel">
-        </span>
+        <div class="avatar-preview @( _isPreviewClosing ? "avatar-preview--closing" : "" )"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Image preview"
+             @onclick="ClosePreview">
+
+            <button type="button"
+                    class="avatar-preview__close"
+                    aria-label="Close image preview"
+                    @onclick="ClosePreview"
+                    @onclick:stopPropagation="true">
+                <Icon Name="x" />
+            </button>
+
+            <div class="avatar-preview__content"
+                 @onclick:stopPropagation="true">
+
+                <img class="avatar-preview__image"
+                     src="@Src"
+                     alt="@ResolvedAlt" />
+            </div>
+        </div>
     }
-</span>
+</div>
