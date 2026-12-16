@@ -3,6 +3,7 @@
 public enum InputValidationState
 {
     None,
+    Info,
     Valid,
     Warning,
     Invalid

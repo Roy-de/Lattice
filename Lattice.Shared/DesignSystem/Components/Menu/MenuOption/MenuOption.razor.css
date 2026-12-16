@@ -66,6 +66,11 @@
    SIZES
 ========================================= */
 
+/* =========================================================
+   SIZES
+   Compact sizing for menus, dropdowns and selectors.
+   ========================================================= */
+
 .menuoption--small {
     font-family: var(--body3-font-family);
     font-weight: var(--body3-font-weight);
@@ -73,9 +78,10 @@
     font-size: var(--body3-font-size);
     line-height: var(--body3-line-height);
     letter-spacing: var(--body3-letter-spacing);
-    min-height: 32px;
-    padding: 6px 10px;
-    gap: 8px;
+
+    min-height: 30px;
+    padding: 5px 9px;
+    gap: 7px;
 }
 
 .menuoption--medium {
@@ -85,9 +91,10 @@
     font-size: var(--body2-font-size);
     line-height: var(--body2-line-height);
     letter-spacing: var(--body2-letter-spacing);
-    min-height: 40px;
-    padding: 8px 12px;
-    gap: 10px;
+
+    min-height: 36px;
+    padding: 7px 10px;
+    gap: 8px;
 }
 
 .menuoption--large {
@@ -97,9 +104,10 @@
     font-size: var(--body1-font-size);
     line-height: var(--body1-line-height);
     letter-spacing: var(--body1-letter-spacing);
-    min-height: 48px;
-    padding: 10px 16px;
-    gap: 12px;
+
+    min-height: 42px;
+    padding: 9px 12px;
+    gap: 10px;
 }
 
 /* =========================================
@@ -153,7 +161,7 @@
     justify-content: center;
 
     flex-shrink: 0;
-    gap: 8px;
+    gap: 6px;
 }
 
 .menuoption__main {
@@ -162,7 +170,7 @@
     flex-direction: column;
 
     min-width: 0;
-    gap: 2px;
+    gap: 1px;
 }
 
 .menuoption__label {
@@ -176,8 +184,8 @@
     display: block;
 
     color: var(--text-secondary);
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 11px;
+    line-height: 1.35;
 }
 
 .menuoption__badge {
@@ -196,7 +204,7 @@
     background: var(--surface-secondary);
     color: var(--text-primary);
 
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     line-height: 1;
 }

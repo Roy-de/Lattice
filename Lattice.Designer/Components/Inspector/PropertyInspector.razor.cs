@@ -105,7 +105,8 @@ public partial class PropertyInspector : IDisposable
                 DesignerState,
                 _selectedNode.Id,
                 parameter.Name,
-                jsonValue));
+                jsonValue,
+                emptyContentSlotToClear: IsButtonLabel(parameter) ? "ChildContent" : null));
             _propertyError = null;
         }
         catch (Exception exception)
@@ -113,6 +114,10 @@ public partial class PropertyInspector : IDisposable
             _propertyError = $"Could not update {parameter.Name}: {exception.Message}";
         }
     }
+
+    private bool IsButtonLabel(ComponentParameterDescriptor parameter) =>
+        string.Equals(_selectedDescriptor?.Name, "Button", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(parameter.Name, "Label", StringComparison.OrdinalIgnoreCase);
 
     private bool CanResetProperty(ComponentParameterDescriptor parameter) =>
         _selectedNode is not null &&

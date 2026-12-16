@@ -72,6 +72,10 @@
     vector-effect: non-scaling-stroke;
 }
 
+.designer-canvas ::deep .designer-layout-outline {
+    fill: color-mix(in srgb, var(--designer-canvas-layout-guide) var(--designer-layout-fill-strength, 5%), transparent);
+}
+
 .designer-canvas ::deep .designer-layout-outline--hover {
     stroke: var(--designer-canvas-layout-guide);
     stroke-dasharray: 4 3;
@@ -79,6 +83,7 @@
 }
 
 .designer-canvas ::deep .designer-layout-outline--selected {
+    fill: color-mix(in srgb, var(--designer-canvas-selection) 13%, transparent);
     stroke: var(--designer-canvas-selection);
     stroke-width: 2.25;
 }

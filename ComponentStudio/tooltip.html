@@ -2,317 +2,1060 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lattice Tooltip Playground</title>
-
-<style>
-:root {
-    color-scheme: light;
-
-    --surface-primary: #ffffff;
-    --surface-secondary: #f5f5f5;
-
-    --text-primary: #20242b;
-    --text-secondary: #69717d;
-
-    --border-subtle: #e5e7eb;
-
-    --tooltip-background: #20242b;
-    --tooltip-text: #ffffff;
-    --tooltip-border: rgb(255 255 255 / 10%);
-
-    --tooltip-shadow:
-        0 8px 18px rgb(0 0 0 / 12%),
-        0 2px 5px rgb(0 0 0 / 8%);
-
-    --tooltip-radius: 11px;
-    --tooltip-arrow-size: 12px;
-
-    --tooltip-enter-duration: 380ms;
-    --tooltip-text-enter-duration: 240ms;
-    --tooltip-text-exit-duration: 120ms;
-    --tooltip-exit-duration: 260ms;
-
-    --tooltip-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);
-    --tooltip-exit-easing: cubic-bezier(0.34, 1.2, 0.64, 1);
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--surface-secondary);
-    color: var(--text-primary);
-    font-family: Inter, system-ui, sans-serif;
-}
-
-.playground {
-    max-width: 900px;
-    margin: auto;
-    padding: 64px 24px;
-}
-
-.playground__header {
-    margin-bottom: 48px;
-}
-
-.playground__header h1 {
-    margin: 0 0 8px;
-    font-size: 28px;
-    letter-spacing: -0.8px;
-}
-
-.playground__header p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.demo-stage {
-    min-height: 420px;
-    display: grid;
-    place-items: center;
-    position: relative;
-    background: var(--surface-primary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    overflow: visible;
-}
-
-.demo-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-
-    min-height: 44px;
-    padding: 0 18px;
-
-    border: 1px solid #dedfe3;
-    border-radius: 9px;
-
-    background: white;
-    color: var(--text-primary);
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease;
-}
-
-.demo-trigger:hover {
-    background: #f8f8f9;
-    border-color: #c9cbd0;
-}
-
-.demo-trigger:active {
-    transform: scale(.97);
-}
-
-.demo-trigger:focus-visible {
-    outline: 2px solid #6c8df5;
-    outline-offset: 3px;
-}
-
-.demo-trigger svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* =========================================
-   TOOLTIP SHELL
-========================================= */
-
-.tooltip {
-    position: fixed;
-    z-index: 1000;
-
-    width: max-content;
-    max-width: 240px;
-
-    pointer-events: auto;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateY(5px) scale(.94);
-    transform-origin: var(--tooltip-origin, center bottom);
-
-    transition:
-        opacity 220ms ease,
-        transform var(--tooltip-enter-duration)
-            var(--tooltip-enter-easing),
-        visibility 0s linear var(--tooltip-exit-duration);
-}
-
-/* Shell enters */
-
-.tooltip[data-phase="entering"],
-.tooltip[data-phase="visible"],
-.tooltip[data-phase="text-exiting"] {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-
-    transition:
-        opacity 220ms ease,
-        transform var(--tooltip-enter-duration)
-            var(--tooltip-enter-easing),
-        visibility 0s;
-}
-
-/* Shell exits after text */
-
-.tooltip[data-phase="exiting"] {
-    opacity: 0;
-    visibility: visible;
-
-    transform: translateY(4px) scale(.92);
-
-    transition:
-        opacity var(--tooltip-exit-duration) ease,
-        transform var(--tooltip-exit-duration)
-            var(--tooltip-exit-easing),
-        visibility 0s;
-}
-
-/* =========================================
-   TOOLTIP SURFACE
-========================================= */
-
-.tooltip__surface {
-    position: relative;
-    z-index: 1;
-
-    padding: 9px 12px;
-
-    background: var(--tooltip-background);
-    color: var(--tooltip-text);
-
-    border: 1px solid var(--tooltip-border);
-    border-radius: var(--tooltip-radius);
-
-    box-shadow: var(--tooltip-shadow);
-
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: .01em;
-
-    text-align: center;
-    overflow-wrap: break-word;
-}
-
-/* =========================================
-   TEXT REVEAL
-========================================= */
-
-.tooltip__content {
-    display: inline-block;
-
-    opacity: 0;
-    transform: translateY(4px);
-
-    clip-path: inset(0 0 100% 0);
-
-    transition:
-        opacity var(--tooltip-text-enter-duration) ease,
-        transform var(--tooltip-text-enter-duration)
-            var(--tooltip-enter-easing),
-        clip-path var(--tooltip-text-enter-duration)
-            var(--tooltip-enter-easing);
-}
-
-/* Reveal */
-
-.tooltip[data-text-visible="true"] .tooltip__content {
-    opacity: 1;
-    transform: translateY(0);
-    clip-path: inset(0 0 0 0);
-}
-
-/* Text exit */
-
-.tooltip[data-phase="text-exiting"] .tooltip__content {
-    opacity: 0;
-    transform: translateY(-3px);
-    clip-path: inset(0 0 100% 0);
-
-    transition:
-        opacity var(--tooltip-text-exit-duration) ease,
-        transform var(--tooltip-text-exit-duration) ease,
-        clip-path var(--tooltip-text-exit-duration) ease;
-}
-
-
-/* =========================================
-   CONTROLS
-========================================= */
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.controls label {
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-.controls select {
-    min-height: 38px;
-    padding: 0 12px;
-
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-
-    background: white;
-    color: var(--text-primary);
-
-    font-size: 13px;
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    .tooltip,
-    .tooltip__content {
-        transition: none !important;
-    }
-
-    .tooltip[data-phase="entering"],
-    .tooltip[data-phase="visible"],
-    .tooltip[data-phase="text-exiting"] {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
-    .tooltip[data-text-visible="true"] .tooltip__content {
-        opacity: 1;
-        transform: none;
-        clip-path: none;
-    }
-
-    .demo-trigger {
-        transition: none;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattice — Contextual Guidance Playground</title>
+
+    <style>
+        /* =========================================================
+           DESIGN TOKENS
+           ========================================================= */
+
+        :root {
+            color-scheme: light;
+
+            --surface-primary: #ffffff;
+            --surface-secondary: #f4f6f8;
+            --surface-tertiary: #edf0f3;
+
+            --text-primary: #20242b;
+            --text-secondary: #69717d;
+
+            --border-subtle: #e5e7eb;
+            --border-strong: #cbd1d9;
+
+            --feedback-info: #3b82f6;
+            --feedback-success: #16a36a;
+
+            --tooltip-background: #121619;
+            --tooltip-surface-hover: #2a2e33;
+            --tooltip-text: #ffffff;
+            --tooltip-muted: #aab2bc;
+            --tooltip-border: rgb(255 255 255 / 8%);
+
+            --tooltip-shadow:
+                    0 12px 28px rgb(0 0 0 / 18%),
+                    0 4px 10px rgb(0 0 0 / 10%),
+                    0 1px 3px rgb(0 0 0 / 8%);
+
+            --tooltip-radius: 14px;
+            --tooltip-arrow-width: 20px;
+            --tooltip-arrow-height: 11px;
+
+            --tooltip-trigger-size: 20px;
+            --tooltip-trigger-color: #9ca3af;
+            --tooltip-trigger-border: #d1d5db;
+            --tooltip-trigger-active: #3b82f6;
+
+            --tooltip-enter-duration: 380ms;
+            --tooltip-text-enter-duration: 240ms;
+            --tooltip-text-exit-duration: 120ms;
+            --tooltip-exit-duration: 260ms;
+
+            --tooltip-enter-easing: cubic-bezier(.22, 1, .36, 1);
+            --tooltip-exit-easing: cubic-bezier(.34, 1.2, .64, 1);
+
+            --guide-highlight: #3b82f6;
+            --guide-overlay: rgb(13 18 24 / 48%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+            font-family: Inter, system-ui, sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           PLAYGROUND LAYOUT
+           ========================================================= */
+
+        .playground {
+            max-width: 1120px;
+            margin: auto;
+            padding: 48px 24px 80px;
+        }
+
+        .playground__header {
+            margin-bottom: 32px;
+        }
+
+        .playground__header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            letter-spacing: -.8px;
+        }
+
+        .playground__header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .playground__toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .toolbar-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 0 15px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            background: var(--surface-primary);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            transition:
+                    background-color 160ms ease,
+                    border-color 160ms ease,
+                    transform 180ms cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .toolbar-button:hover {
+            background: var(--surface-tertiary);
+            border-color: var(--border-strong);
+        }
+
+        .toolbar-button:active {
+            transform: scale(.97);
+        }
+
+        .toolbar-button--primary {
+            background: #20242b;
+            border-color: #20242b;
+            color: #fff;
+        }
+
+        .toolbar-button--primary:hover {
+            background: #353b44;
+            border-color: #353b44;
+        }
+
+        .demo-app {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: 570px;
+            overflow: hidden;
+            background: var(--surface-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgb(0 0 0 / 3%);
+        }
+
+        .demo-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            padding: 24px 16px;
+            background: #fafbfc;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .demo-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .demo-brand__mark {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #20242b;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .demo-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .demo-nav__item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 39px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .demo-nav__item:hover {
+            background: var(--surface-tertiary);
+        }
+
+        .demo-nav__item[data-active="true"] {
+            background: #e9edf2;
+            color: var(--text-primary);
+            font-weight: 650;
+        }
+
+        .demo-sidebar__label {
+            padding: 0 10px;
+            color: #929aa5;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .demo-sidebar__bottom {
+            margin-top: auto;
+            padding: 12px 10px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .demo-main {
+            min-width: 0;
+            padding: 28px;
+        }
+
+        .demo-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .demo-topbar__breadcrumb {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .demo-topbar__right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .demo-avatar {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e9edf2;
+            color: #414956;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .demo-heading {
+            margin-bottom: 24px;
+        }
+
+        .demo-heading h2 {
+            margin: 0 0 6px;
+            font-size: 23px;
+            letter-spacing: -.5px;
+        }
+
+        .demo-heading p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .demo-card {
+            min-width: 0;
+            padding: 19px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            background: var(--surface-primary);
+        }
+
+        .demo-card--wide {
+            grid-column: 1 / -1;
+        }
+
+        .demo-card__heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .demo-card h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 680;
+        }
+
+        .demo-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .demo-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .demo-field label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .demo-select {
+            width: 100%;
+            min-height: 39px;
+            padding: 0 11px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: white;
+            color: var(--text-primary);
+            font-size: 12px;
+        }
+
+        .demo-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .demo-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 0 11px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: white;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .demo-option[aria-pressed="true"] {
+            border-color: var(--feedback-info);
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .demo-option__swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #20242b;
+        }
+
+        .demo-option__swatch--light {
+            background: #e8e9ec;
+            border: 1px solid #cbd1d9;
+        }
+
+        .demo-option__swatch--system {
+            background: linear-gradient(90deg, #20242b 50%, #e8e9ec 50%);
+        }
+
+        .demo-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .demo-toggle-row span {
+            color: var(--text-primary);
+            font-size: 12px;
+        }
+
+        .demo-switch {
+            position: relative;
+            width: 38px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            border-radius: 20px;
+            background: #cbd1d9;
+            transition: background-color 180ms ease;
+        }
+
+        .demo-switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+            transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .demo-switch[aria-checked="true"] {
+            background: var(--feedback-info);
+        }
+
+        .demo-switch[aria-checked="true"]::after {
+            transform: translateX(16px);
+        }
+
+        .demo-invite {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 9px;
+            background: var(--surface-secondary);
+        }
+
+        .demo-invite span {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .demo-invite button {
+            min-height: 32px;
+            padding: 0 11px;
+            border: 0;
+            border-radius: 7px;
+            background: #20242b;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           HELP TRIGGER
+           ========================================================= */
+
+        .tooltip-trigger {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 var(--tooltip-trigger-size);
+            width: var(--tooltip-trigger-size);
+            height: var(--tooltip-trigger-size);
+            padding: 0;
+            border: 1.25px solid var(--tooltip-trigger-border);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--tooltip-trigger-color);
+            font-size: 12px;
+            font-weight: 650;
+            line-height: 1;
+            cursor: help;
+            transition:
+                    background-color 180ms ease,
+                    border-color 180ms ease,
+                    color 180ms ease,
+                    transform 220ms cubic-bezier(.22, 1, .36, 1),
+                    box-shadow 180ms ease;
+        }
+
+        .tooltip-trigger:hover,
+        .tooltip-trigger:focus-visible,
+        .tooltip-trigger[aria-expanded="true"] {
+            background: var(--tooltip-trigger-active);
+            border-color: var(--tooltip-trigger-active);
+            color: #fff;
+        }
+
+        .tooltip-trigger[aria-expanded="true"] {
+            transform: scale(1.06);
+            box-shadow: 0 2px 7px rgb(59 130 246 / 25%);
+        }
+
+        .tooltip-trigger:active {
+            transform: scale(.92);
+        }
+
+        .tooltip-trigger:focus-visible {
+            outline: 2px solid var(--tooltip-trigger-active);
+            outline-offset: 3px;
+        }
+
+        /* =========================================================
+           SPOTLIGHT
+           ========================================================= */
+
+        .guide-spotlight {
+            position: fixed;
+            z-index: 900;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border: 2px solid var(--guide-highlight);
+            border-radius: 11px;
+            box-shadow:
+                    0 0 0 9999px var(--guide-overlay),
+                    0 0 0 5px rgb(59 130 246 / 15%);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                    top 360ms cubic-bezier(.22, 1, .36, 1),
+                    left 360ms cubic-bezier(.22, 1, .36, 1),
+                    width 360ms cubic-bezier(.22, 1, .36, 1),
+                    height 360ms cubic-bezier(.22, 1, .36, 1),
+                    border-radius 220ms ease,
+                    opacity 180ms ease;
+        }
+
+        .guide-spotlight[data-visible="true"] {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           TOOLTIP SHELL
+           ========================================================= */
+
+        .tooltip {
+            position: fixed;
+            z-index: 1000;
+            width: max-content;
+            max-width: min(320px, calc(100vw - 24px));
+            pointer-events: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(5px) scale(.94);
+            transform-origin: var(--tooltip-origin, center bottom);
+            transition:
+                    opacity 220ms ease,
+                    transform var(--tooltip-enter-duration) var(--tooltip-enter-easing),
+                    visibility 0s linear var(--tooltip-exit-duration);
+        }
+
+        .tooltip[data-phase="entering"],
+        .tooltip[data-phase="visible"],
+        .tooltip[data-phase="text-exiting"] {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            transition:
+                    opacity 220ms ease,
+                    transform var(--tooltip-enter-duration) var(--tooltip-enter-easing),
+                    visibility 0s;
+        }
+
+        .tooltip[data-phase="exiting"] {
+            opacity: 0;
+            visibility: visible;
+            transform: translateY(4px) scale(.92);
+            pointer-events: none;
+            transition:
+                    opacity var(--tooltip-exit-duration) ease,
+                    transform var(--tooltip-exit-duration) var(--tooltip-exit-easing),
+                    visibility 0s;
+        }
+
+        /* =========================================================
+           TOOLTIP SURFACE
+           ========================================================= */
+
+        .tooltip__surface {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            background: var(--tooltip-background);
+            color: var(--tooltip-text);
+            border: 1px solid var(--tooltip-border);
+            border-radius: var(--tooltip-radius);
+            box-shadow: var(--tooltip-shadow);
+            font-size: 13px;
+            font-weight: 450;
+            line-height: 1.55;
+            letter-spacing: .005em;
+            overflow-wrap: anywhere;
+        }
+
+        .tooltip__eyebrow {
+            display: none;
+            color: var(--tooltip-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        .tooltip__title {
+            display: none;
+            margin: 0;
+            color: white;
+            font-size: 15px;
+            font-weight: 680;
+            line-height: 1.35;
+            letter-spacing: -.2px;
+        }
+
+        .tooltip__content {
+            display: block;
+            color: rgb(255 255 255 / 88%);
+            opacity: 0;
+            transform: translateY(4px);
+            clip-path: inset(0 0 100% 0);
+            transition:
+                    opacity var(--tooltip-text-enter-duration) ease,
+                    transform var(--tooltip-text-enter-duration) var(--tooltip-enter-easing),
+                    clip-path var(--tooltip-text-enter-duration) var(--tooltip-enter-easing);
+        }
+
+        .tooltip[data-text-visible="true"] .tooltip__content {
+            opacity: 1;
+            transform: translateY(0);
+            clip-path: inset(0 0 0 0);
+        }
+
+        .tooltip[data-phase="text-exiting"] .tooltip__content {
+            opacity: 0;
+            transform: translateY(-3px);
+            clip-path: inset(0 0 100% 0);
+            transition:
+                    opacity var(--tooltip-text-exit-duration) ease,
+                    transform var(--tooltip-text-exit-duration) ease,
+                    clip-path var(--tooltip-text-exit-duration) ease;
+        }
+
+        /* =========================================================
+           DIRECTIONAL ARROW
+           ========================================================= */
+
+        .tooltip__arrow {
+            position: absolute;
+            z-index: 0;
+            width: var(--tooltip-arrow-width);
+            height: var(--tooltip-arrow-height);
+            pointer-events: none;
+            color: var(--tooltip-background);
+        }
+
+        .tooltip__arrow svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .tooltip__arrow path {
+            fill: currentColor;
+        }
+
+        .tooltip[data-placement="top"] .tooltip__arrow {
+            left: 50%;
+            bottom: -9px;
+            transform: translateX(-50%);
+        }
+
+        .tooltip[data-placement="bottom"] .tooltip__arrow {
+            left: 50%;
+            top: -9px;
+            transform: translateX(-50%) rotate(180deg);
+        }
+
+        .tooltip[data-placement="left"] .tooltip__arrow {
+            top: 50%;
+            right: -9px;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+
+        .tooltip[data-placement="right"] .tooltip__arrow {
+            top: 50%;
+            left: -9px;
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        /* =========================================================
+           HINT ACTION
+           ========================================================= */
+
+        .tooltip__action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            min-height: 40px;
+            padding: 0 12px;
+            border: 1px solid rgb(255 255 255 / 5%);
+            border-radius: 8px;
+            background: var(--tooltip-surface-hover);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(5px);
+            transition:
+                    opacity 240ms ease,
+                    transform 240ms cubic-bezier(.22, 1, .36, 1),
+                    background-color 160ms ease,
+                    border-color 160ms ease;
+        }
+
+        .tooltip[data-text-visible="true"] .tooltip__action {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 70ms, 70ms, 0ms, 0ms;
+        }
+
+        .tooltip__action:hover {
+            background: #363b41;
+            border-color: rgb(255 255 255 / 12%);
+        }
+
+        .tooltip__action:active {
+            transform: scale(.98);
+        }
+
+        .tooltip__action:focus-visible,
+        .guide-button:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        .tooltip__action-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 16px;
+            width: 16px;
+            height: 16px;
+            opacity: .8;
+        }
+
+        .tooltip__action-icon svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .tooltip[data-phase="text-exiting"] .tooltip__action {
+            opacity: 0;
+            transform: translateY(-3px);
+            transition:
+                    opacity 120ms ease,
+                    transform 120ms ease;
+        }
+
+        /* =========================================================
+           GUIDE MODE
+           ========================================================= */
+
+        .tooltip[data-mode="guide"] .tooltip__eyebrow,
+        .tooltip[data-mode="guide"] .tooltip__title {
+            display: block;
+        }
+
+        .tooltip[data-mode="guide"] .tooltip__surface {
+            gap: 11px;
+            padding: 17px;
+        }
+
+        .guide-progress {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tooltip[data-mode="guide"] .guide-progress {
+            display: flex;
+        }
+
+        .guide-progress__label {
+            flex: 0 0 auto;
+            color: var(--tooltip-muted);
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: .04em;
+        }
+
+        .guide-progress__track {
+            flex: 1;
+            height: 4px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgb(255 255 255 / 13%);
+        }
+
+        .guide-progress__value {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: #60a5fa;
+            transition: width 360ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .guide-status {
+            display: none;
+            color: #93c5fd;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .guide-status[data-visible="true"] {
+            display: block;
+        }
+
+        .guide-status[data-state="complete"] {
+            color: #6ee7b7;
+        }
+
+        .guide-status[data-state="waiting"] {
+            color: #fcd34d;
+        }
+
+        .guide-actions {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 3px;
+        }
+
+        .tooltip[data-mode="guide"] .guide-actions {
+            display: flex;
+        }
+
+        .guide-actions__left,
+        .guide-actions__right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .guide-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 34px;
+            padding: 0 11px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            color: #d0d5dc;
+            font-size: 11px;
+            font-weight: 650;
+            white-space: nowrap;
+            transition:
+                    background-color 150ms ease,
+                    border-color 150ms ease,
+                    color 150ms ease,
+                    opacity 150ms ease,
+                    transform 180ms cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .guide-button:hover:not(:disabled) {
+            background: rgb(255 255 255 / 9%);
+            color: white;
+        }
+
+        .guide-button:active:not(:disabled) {
+            transform: scale(.96);
+        }
+
+        .guide-button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .guide-button--primary {
+            padding-inline: 13px;
+            background: #3b82f6;
+            color: white;
+        }
+
+        .guide-button--primary:hover:not(:disabled) {
+            background: #2563eb;
+            color: white;
+        }
+
+        .guide-button--skip {
+            padding-inline: 4px;
+            color: #9ca3af;
+        }
+
+        .guide-button--skip:hover:not(:disabled) {
+            background: transparent;
+            color: white;
+        }
+
+        .guide-button--finish {
+            background: #16865a;
+            color: white;
+        }
+
+        .guide-button--finish:hover:not(:disabled) {
+            background: #119665;
+        }
+
+        .guide-button svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        /* Guide content transition */
+
+        .tooltip[data-mode="guide"] .tooltip__content,
+        .tooltip[data-mode="guide"] .tooltip__title,
+        .tooltip[data-mode="guide"] .tooltip__eyebrow {
+            transition:
+                    opacity 160ms ease,
+                    transform 200ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .tooltip[data-step-transition="true"] .tooltip__content,
+        .tooltip[data-step-transition="true"] .tooltip__title,
+        .tooltip[data-step-transition="true"] .tooltip__eyebrow {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
+        /* Hide hint-only action in guide mode */
+
+        .tooltip[data-mode="guide"] .tooltip__action {
+            display: none;
+        }
+
+        /* =========================================================
+           COMPLETION STATE
+           ========================================================= */
+
+        .tooltip[data-guide-status="completed"] .guide-progress__value {
+            background: #34d399;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+
+        @media (max-width: 760px) {
+            .demo-app {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-sidebar {
+                display: none;
+            }
+
+            .demo-main {
+                padding: 20px;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-card--wide {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .playground {
+                padding: 28px 12px 50px;
+            }
+
+            .demo-main {
+                padding: 16px;
+            }
+
+            .demo-topbar {
+                margin-bottom: 22px;
+            }
+
+            .demo-heading h2 {
+                font-size: 20px;
+            }
+
+            .tooltip {
+                max-width: calc(100vw - 24px);
+            }
+
+            .tooltip[data-mode="guide"] .tooltip__surface {
+                padding: 15px;
+            }
+        }
+
+        /* =========================================================
+           REDUCED MOTION
+           ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .tooltip[data-phase="entering"],
+            .tooltip[data-phase="visible"],
+            .tooltip[data-phase="text-exiting"] {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .tooltip[data-text-visible="true"] .tooltip__content,
+            .tooltip[data-text-visible="true"] .tooltip__action {
+                opacity: 1;
+                transform: none;
+                clip-path: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -320,425 +1063,1415 @@ body {
 <main class="playground">
 
     <header class="playground__header">
-        <h1>Tooltip</h1>
-        <p>Spring motion, rounded surfaces and sequential content transitions.</p>
+        <h1>Contextual Guidance</h1>
+        <p>
+            Interactive hints, guided walkthroughs, target highlighting
+            and user-driven progression.
+        </p>
     </header>
 
-    <section class="demo-stage">
-
-        <button
-            class="demo-trigger"
-            id="demoTrigger"
-            type="button"
-            aria-describedby="demoTooltip">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.8">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 11v5"/>
-                <path d="M12 8h.01"/>
+    <div class="playground__toolbar">
+        <button class="toolbar-button toolbar-button--primary" id="startGuide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 width="15" height="15">
+                <path d="M12 3v2"/>
+                <path d="M12 19v2"/>
+                <path d="M3 12h2"/>
+                <path d="M19 12h2"/>
+                <circle cx="12" cy="12" r="7"/>
+                <path d="m10 9 5 3-5 3z"/>
             </svg>
-
-            Hover or focus me
+            Start product tour
         </button>
 
-    </section>
-
-    <div class="controls">
-        <label for="placement">Placement</label>
-
-        <select id="placement">
-            <option value="top">Top</option>
-            <option value="bottom">Bottom</option>
-            <option value="left">Left</option>
-            <option value="right">Right</option>
-        </select>
+        <button class="toolbar-button" id="resetDemo">
+            Reset demo
+        </button>
     </div>
+
+    <section class="demo-app">
+
+        <aside class="demo-sidebar">
+            <div class="demo-brand">
+                <div class="demo-brand__mark">L</div>
+                Lattice
+            </div>
+
+            <div>
+                <div class="demo-sidebar__label">Workspace</div>
+                <nav class="demo-nav">
+                    <button class="demo-nav__item" data-active="true">
+                        <span>◫</span> Overview
+                    </button>
+                    <button class="demo-nav__item">
+                        <span>▦</span> Projects
+                    </button>
+                    <button class="demo-nav__item">
+                        <span>◷</span> Activity
+                    </button>
+                </nav>
+            </div>
+
+            <div>
+                <div class="demo-sidebar__label">Preferences</div>
+                <nav class="demo-nav">
+                    <button class="demo-nav__item" id="sidebarSettings">
+                        <span>⚙</span> Settings
+                    </button>
+                </nav>
+            </div>
+
+            <div class="demo-sidebar__bottom">
+                Lattice workspace · Demo
+            </div>
+        </aside>
+
+        <section class="demo-main">
+
+            <div class="demo-topbar">
+                <div class="demo-topbar__breadcrumb">
+                    Workspace / Settings
+                </div>
+
+                <div class="demo-topbar__right">
+                    <span style="font-size:12px;color:var(--text-secondary)">
+                        Demo account
+                    </span>
+                    <div class="demo-avatar">JD</div>
+                </div>
+            </div>
+
+            <div class="demo-heading">
+                <h2>Workspace settings</h2>
+                <p>Manage how your workspace looks and behaves.</p>
+            </div>
+
+            <div class="demo-grid">
+
+                <!-- WORKSPACE TARGET -->
+
+                <article class="demo-card" id="workspaceCard">
+                    <div class="demo-card__heading">
+                        <h3>Workspace</h3>
+
+                        <button
+                                class="tooltip-trigger"
+                                type="button"
+                                data-hint="workspace"
+                                aria-label="About workspace settings"
+                                aria-haspopup="dialog"
+                                aria-expanded="false">?</button>
+                    </div>
+
+                    <p>Choose the workspace you want to manage.</p>
+
+                    <div class="demo-field">
+                        <label for="workspaceSelect">Active workspace</label>
+
+                        <select class="demo-select" id="workspaceSelect">
+                            <option value="">Select a workspace</option>
+                            <option value="design">Design team</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="marketing">Marketing</option>
+                        </select>
+                    </div>
+                </article>
+
+                <!-- APPEARANCE TARGET -->
+
+                <article class="demo-card" id="appearanceCard">
+                    <div class="demo-card__heading">
+                        <h3>Appearance</h3>
+
+                        <button
+                                class="tooltip-trigger"
+                                type="button"
+                                data-hint="appearance"
+                                aria-label="About appearance settings"
+                                aria-haspopup="dialog"
+                                aria-expanded="false">?</button>
+                    </div>
+
+                    <p>Personalise how your workspace looks.</p>
+
+                    <div class="demo-field">
+                        <label>Theme</label>
+
+                        <div class="demo-options" id="themeOptions">
+                            <button class="demo-option" data-theme="light"
+                                    aria-pressed="false">
+                                <span class="demo-option__swatch demo-option__swatch--light"></span>
+                                Light
+                            </button>
+
+                            <button class="demo-option" data-theme="dark"
+                                    aria-pressed="false">
+                                <span class="demo-option__swatch"></span>
+                                Dark
+                            </button>
+
+                            <button class="demo-option" data-theme="system"
+                                    aria-pressed="false">
+                                <span class="demo-option__swatch demo-option__swatch--system"></span>
+                                System
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NOTIFICATIONS TARGET -->
+
+                <article class="demo-card" id="notificationsCard">
+                    <div class="demo-card__heading">
+                        <h3>Notifications</h3>
+
+                        <button
+                                class="tooltip-trigger"
+                                type="button"
+                                data-hint="notifications"
+                                aria-label="About notification settings"
+                                aria-haspopup="dialog"
+                                aria-expanded="false">?</button>
+                    </div>
+
+                    <p>Choose which updates you want to receive.</p>
+
+                    <div class="demo-toggle-row">
+                        <span>Email notifications</span>
+                        <button class="demo-switch" id="emailNotifications"
+                                role="switch" aria-checked="false"
+                                aria-label="Email notifications"></button>
+                    </div>
+
+                    <div class="demo-toggle-row">
+                        <span>Product updates</span>
+                        <button class="demo-switch" id="productUpdates"
+                                role="switch" aria-checked="true"
+                                aria-label="Product updates"></button>
+                    </div>
+                </article>
+
+                <!-- INVITE TARGET -->
+
+                <article class="demo-card" id="inviteCard">
+                    <div class="demo-card__heading">
+                        <h3>Team members</h3>
+                    </div>
+
+                    <p>Bring your team into your workspace.</p>
+
+                    <div class="demo-invite">
+                        <span>Invite a colleague</span>
+                        <button id="inviteButton">Invite member</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </section>
 
 </main>
 
+<!-- =========================================================
+     GUIDE SPOTLIGHT
+========================================================= -->
+
+<div class="guide-spotlight" id="guideSpotlight"
+     aria-hidden="true"></div>
+
+<!-- =========================================================
+     SHARED TOOLTIP
+========================================================= -->
+
 <div
-    class="tooltip"
-    id="demoTooltip"
-    role="tooltip"
-    data-placement="top"
-    data-phase="hidden"
-    data-text-visible="false"
-    aria-hidden="true">
+        class="tooltip"
+        id="tooltip"
+        role="dialog"
+        aria-label="Contextual guidance"
+        aria-modal="false"
+        data-mode="hint"
+        data-placement="top"
+        data-phase="hidden"
+        data-text-visible="false"
+        data-step-transition="false"
+        data-guide-status="idle"
+        aria-hidden="true"
+        inert>
 
-    <div class="tooltip__arrow"></div>
-
-    <div class="tooltip__surface">
-        <span class="tooltip__content">
-            This is a Lattice tooltip.
-        </span>
+    <div class="tooltip__arrow" aria-hidden="true">
+        <svg viewBox="0 0 20 11" preserveAspectRatio="none">
+            <path d="
+                M0 0
+                C4 0 6 1.5 8 4
+                C9 5.2 9.5 8 10 10
+                C10.5 8 11 5.2 12 4
+                C14 1.5 16 0 20 0
+                Z
+            "/>
+        </svg>
     </div>
 
+    <div class="tooltip__surface">
+
+        <div class="tooltip__eyebrow" id="tooltipEyebrow">
+            GUIDED TOUR
+        </div>
+
+        <div class="guide-progress">
+            <span class="guide-progress__label" id="progressLabel">
+                1 OF 4
+            </span>
+
+            <div class="guide-progress__track">
+                <div class="guide-progress__value" id="progressValue"></div>
+            </div>
+        </div>
+
+        <h3 class="tooltip__title" id="tooltipTitle"></h3>
+
+        <div class="tooltip__content" id="tooltipContent"></div>
+
+        <div class="guide-status" id="guideStatus"
+             aria-live="polite"></div>
+
+        <!-- HINT ACTION -->
+
+        <a class="tooltip__action" id="hintAction"
+           href="#" target="_blank" rel="noopener noreferrer">
+
+            <span id="hintActionLabel">Learn More</span>
+
+            <span class="tooltip__action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3h7v7"/>
+                    <path d="M10 14 21 3"/>
+                    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
+                </svg>
+            </span>
+        </a>
+
+        <!-- GUIDE ACTIONS -->
+
+        <div class="guide-actions">
+
+            <div class="guide-actions__left">
+                <button class="guide-button guide-button--skip"
+                        id="skipGuide">Skip tour</button>
+            </div>
+
+            <div class="guide-actions__right">
+                <button class="guide-button" id="previousStep">
+                    Back
+                </button>
+
+                <button class="guide-button guide-button--primary"
+                        id="nextStep">
+                    Continue
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <button class="guide-button guide-button--finish"
+                        id="finishGuide" hidden>
+                    Finish
+                </button>
+            </div>
+
+        </div>
+
+    </div>
 </div>
 
 <script>
-const trigger = document.getElementById("demoTrigger");
-const tooltip = document.getElementById("demoTooltip");
-const placementSelect = document.getElementById("placement");
+    /* =========================================================
+       ELEMENTS
+       ========================================================= */
 
-/* =========================================
-   STATE
-========================================= */
+    const tooltip = document.getElementById("tooltip");
+    const spotlight = document.getElementById("guideSpotlight");
 
-let isOpen = false;
-let pointerInside = false;
-let focusWithin = false;
-let dismissedByEscape = false;
+    const tooltipTitle = document.getElementById("tooltipTitle");
+    const tooltipContent = document.getElementById("tooltipContent");
+    const tooltipEyebrow = document.getElementById("tooltipEyebrow");
 
-let showTimer = null;
-let closeTimer = null;
-let textExitTimer = null;
-let shellExitTimer = null;
-let enterTimer = null;
+    const progressLabel = document.getElementById("progressLabel");
+    const progressValue = document.getElementById("progressValue");
 
-/* =========================================
-   CONFIGURATION
-========================================= */
+    const guideStatus = document.getElementById("guideStatus");
 
-const GAP = 10;
-const VIEWPORT_PADDING = 12;
+    const hintAction = document.getElementById("hintAction");
+    const hintActionLabel = document.getElementById("hintActionLabel");
 
-const SHOW_TEXT_DELAY = 100;
-const HIDE_DELAY = 180;
+    const startGuideButton = document.getElementById("startGuide");
+    const resetDemoButton = document.getElementById("resetDemo");
 
-const TEXT_EXIT_DURATION = 120;
-const SHELL_EXIT_DURATION = 260;
-const SHELL_ENTER_DURATION = 380;
+    const previousButton = document.getElementById("previousStep");
+    const nextButton = document.getElementById("nextStep");
+    const finishButton = document.getElementById("finishGuide");
+    const skipButton = document.getElementById("skipGuide");
 
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-);
+    /* =========================================================
+       CONFIGURATION
+       ========================================================= */
 
-function duration(value) {
-    return reducedMotion.matches ? 0 : value;
-}
+    const CONFIG = {
+        gap: 10,
+        viewportPadding: 12,
 
-/* =========================================
-   TIMERS
-========================================= */
+        showTextDelay: 100,
+        hideDelay: 180,
 
-function clearTimers() {
-    clearTimeout(showTimer);
-    clearTimeout(closeTimer);
-    clearTimeout(textExitTimer);
-    clearTimeout(shellExitTimer);
-    clearTimeout(enterTimer);
-}
+        textExitDuration: 120,
+        shellExitDuration: 260,
+        shellEnterDuration: 380,
 
-/* =========================================
-   POSITIONING
-========================================= */
-
-function getPosition(placement, triggerRect, tooltipRect) {
-    const centerX =
-        triggerRect.left + triggerRect.width / 2;
-
-    const centerY =
-        triggerRect.top + triggerRect.height / 2;
-
-    switch (placement) {
-        case "top":
-            return {
-                x: centerX - tooltipRect.width / 2,
-                y: triggerRect.top - tooltipRect.height - GAP
-            };
-
-        case "bottom":
-            return {
-                x: centerX - tooltipRect.width / 2,
-                y: triggerRect.bottom + GAP
-            };
-
-        case "left":
-            return {
-                x: triggerRect.left - tooltipRect.width - GAP,
-                y: centerY - tooltipRect.height / 2
-            };
-
-        case "right":
-            return {
-                x: triggerRect.right + GAP,
-                y: centerY - tooltipRect.height / 2
-            };
-    }
-}
-
-function getAvailablePlacement(requested, triggerRect, tooltipRect) {
-    const spaces = {
-        top: triggerRect.top,
-        bottom: window.innerHeight - triggerRect.bottom,
-        left: triggerRect.left,
-        right: window.innerWidth - triggerRect.right
+        stepTransitionDuration: 180,
+        scrollDuration: 300
     };
 
-    const required = {
-        top: tooltipRect.height + GAP,
-        bottom: tooltipRect.height + GAP,
-        left: tooltipRect.width + GAP,
-        right: tooltipRect.width + GAP
-    };
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
 
-    if (spaces[requested] >= required[requested]) {
-        return requested;
+    function duration(value) {
+        return reducedMotion.matches ? 0 : value;
     }
 
-    const alternatives = ["top", "bottom", "right", "left"];
+    /* =========================================================
+       STATE
+       ========================================================= */
 
-    return alternatives.find(
-        side => spaces[side] >= required[side]
-    ) || requested;
-}
+    const state = {
+        mode: "none",
 
-function positionTooltip() {
-    if (!isOpen) return;
+        isOpen: false,
 
-    const triggerRect = trigger.getBoundingClientRect();
-    const tooltipRect = tooltip.getBoundingClientRect();
+        trigger: null,
 
-    const requested = placementSelect.value;
+        triggerPointerInside: false,
+        tooltipPointerInside: false,
+        focusWithin: false,
 
-    const placement = getAvailablePlacement(
-        requested,
-        triggerRect,
-        tooltipRect
-    );
+        dismissedByEscape: false,
 
-    tooltip.dataset.placement = placement;
+        guide: {
+            status: "idle",
+            currentIndex: 0,
+            steps: [],
+            target: null,
+            interactionComplete: false,
+            transitionToken: 0
+        },
 
-    const position = getPosition(
-        placement,
-        triggerRect,
-        tooltipRect
-    );
-
-    const x = Math.max(
-        VIEWPORT_PADDING,
-        Math.min(
-            position.x,
-            window.innerWidth - tooltipRect.width - VIEWPORT_PADDING
-        )
-    );
-
-    const y = Math.max(
-        VIEWPORT_PADDING,
-        Math.min(
-            position.y,
-            window.innerHeight - tooltipRect.height - VIEWPORT_PADDING
-        )
-    );
-
-    tooltip.style.left = `${x}px`;
-    tooltip.style.top = `${y}px`;
-
-    const origins = {
-        top: "center bottom",
-        bottom: "center top",
-        left: "right center",
-        right: "left center"
+        timers: {
+            show: null,
+            close: null,
+            textExit: null,
+            shellExit: null,
+            enter: null,
+            step: null
+        }
     };
 
-    tooltip.style.setProperty(
-        "--tooltip-origin",
-        origins[placement]
-    );
-}
+    const GUIDE_STATUS = {
+        IDLE: "idle",
+        ACTIVE: "active",
+        TRANSITIONING: "transitioning",
+        COMPLETED: "completed",
+        DISMISSED: "dismissed"
+    };
 
-/* =========================================
-   OPEN
-========================================= */
+    /* =========================================================
+       GUIDE DEFINITION
+       ========================================================= */
 
-function showTooltip() {
-    clearTimers();
+    const guideSteps = [
+        {
+            id: "workspace",
+            target: "#workspaceCard",
+            placement: "right",
 
-    if (dismissedByEscape || isOpen) return;
+            eyebrow: "STEP 1 · WORKSPACE",
 
-    isOpen = true;
+            title: "Choose your workspace",
 
-    tooltip.dataset.phase = "entering";
-    tooltip.dataset.textVisible = "false";
+            description:
+                "Your workspace keeps your projects, preferences and team settings organised. Start by selecting the workspace you want to manage.",
 
-    tooltip.setAttribute("aria-hidden", "false");
+            requiresInteraction: true,
 
-    positionTooltip();
+            interactionMessage:
+                "Select a workspace to continue.",
 
-    // Reveal text after the shell has started entering.
-    showTimer = setTimeout(() => {
-        if (!isOpen) return;
+            completedMessage:
+                "Workspace selected. You can continue.",
 
-        tooltip.dataset.textVisible = "true";
+            validate: () => {
+                return document.getElementById("workspaceSelect").value !== "";
+            }
+        },
 
-    }, duration(SHOW_TEXT_DELAY));
+        {
+            id: "appearance",
+            target: "#appearanceCard",
+            placement: "bottom",
 
-    // Mark the shell as fully entered.
-    enterTimer = setTimeout(() => {
-        if (!isOpen) return;
+            eyebrow: "STEP 2 · PERSONALISATION",
 
-        tooltip.dataset.phase = "visible";
+            title: "Make it yours",
 
-    }, duration(SHELL_ENTER_DURATION));
-}
+            description:
+                "Choose the appearance that works best for you. Your preference will be applied to your workspace.",
 
-/* =========================================
-   CLOSE
-========================================= */
+            requiresInteraction: true,
 
-function beginDismiss() {
-    clearTimeout(showTimer);
-    clearTimeout(enterTimer);
-    clearTimeout(closeTimer);
+            interactionMessage:
+                "Choose a theme to continue.",
 
-    if (!isOpen) return;
+            completedMessage:
+                "Appearance preference saved.",
 
-    isOpen = false;
+            validate: () => {
+                return document.querySelector(
+                    '[data-theme][aria-pressed="true"]'
+                ) !== null;
+            }
+        },
 
-    // Stage 1: Text exits.
-    tooltip.dataset.phase = "text-exiting";
-    tooltip.dataset.textVisible = "false";
+        {
+            id: "notifications",
+            target: "#notificationsCard",
+            placement: "top",
 
-    textExitTimer = setTimeout(() => {
+            eyebrow: "STEP 3 · NOTIFICATIONS",
 
-        // Stage 2: Tooltip shell exits.
-        tooltip.dataset.phase = "exiting";
+            title: "Stay informed",
 
-        shellExitTimer = setTimeout(() => {
+            description:
+                "Control how you receive updates. Enable email notifications to receive important workspace activity in your inbox.",
 
-            // Stage 3: Remove visibility.
+            requiresInteraction: true,
+
+            interactionMessage:
+                "Enable email notifications to continue.",
+
+            completedMessage:
+                "Email notifications enabled.",
+
+            validate: () => {
+                return document.getElementById(
+                    "emailNotifications"
+                ).getAttribute("aria-checked") === "true";
+            }
+        },
+
+        {
+            id: "invite",
+            target: "#inviteCard",
+            placement: "left",
+
+            eyebrow: "STEP 4 · COLLABORATION",
+
+            title: "Bring your team along",
+
+            description:
+                "Invite colleagues to collaborate with you. Shared workspaces make it easier to keep everyone aligned.",
+
+            requiresInteraction: false
+        }
+    ];
+
+    /* =========================================================
+       TIMER HELPERS
+       ========================================================= */
+
+    function clearTimer(name) {
+        clearTimeout(state.timers[name]);
+        state.timers[name] = null;
+    }
+
+    function clearTimers() {
+        Object.keys(state.timers).forEach(clearTimer);
+    }
+
+    function clearCloseTimers() {
+        clearTimer("close");
+        clearTimer("textExit");
+        clearTimer("shellExit");
+    }
+
+    function isInteractionWithin() {
+        return (
+            state.triggerPointerInside ||
+            state.tooltipPointerInside ||
+            state.focusWithin
+        );
+    }
+
+    /* =========================================================
+       ACCESSIBILITY
+       ========================================================= */
+
+    function setAccessibleOpen(open) {
+        tooltip.setAttribute("aria-hidden", String(!open));
+        tooltip.inert = !open;
+
+        if (state.trigger) {
+            state.trigger.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+        }
+    }
+
+    function setTriggerExpanded(trigger, expanded) {
+        if (!trigger) return;
+
+        trigger.setAttribute(
+            "aria-expanded",
+            String(expanded)
+        );
+    }
+
+    /* =========================================================
+       POSITIONING
+       ========================================================= */
+
+    function getPosition(placement, triggerRect, tooltipRect) {
+        const centerX = triggerRect.left + triggerRect.width / 2;
+        const centerY = triggerRect.top + triggerRect.height / 2;
+
+        switch (placement) {
+            case "top":
+                return {
+                    x: centerX - tooltipRect.width / 2,
+                    y: triggerRect.top - tooltipRect.height - CONFIG.gap
+                };
+
+            case "bottom":
+                return {
+                    x: centerX - tooltipRect.width / 2,
+                    y: triggerRect.bottom + CONFIG.gap
+                };
+
+            case "left":
+                return {
+                    x: triggerRect.left - tooltipRect.width - CONFIG.gap,
+                    y: centerY - tooltipRect.height / 2
+                };
+
+            case "right":
+                return {
+                    x: triggerRect.right + CONFIG.gap,
+                    y: centerY - tooltipRect.height / 2
+                };
+        }
+    }
+
+    function getAvailablePlacement(requested, triggerRect, tooltipRect) {
+        const spaces = {
+            top: triggerRect.top,
+            bottom: window.innerHeight - triggerRect.bottom,
+            left: triggerRect.left,
+            right: window.innerWidth - triggerRect.right
+        };
+
+        const required = {
+            top: tooltipRect.height + CONFIG.gap,
+            bottom: tooltipRect.height + CONFIG.gap,
+            left: tooltipRect.width + CONFIG.gap,
+            right: tooltipRect.width + CONFIG.gap
+        };
+
+        if (spaces[requested] >= required[requested]) {
+            return requested;
+        }
+
+        const alternatives = ["top", "bottom", "right", "left"];
+
+        return alternatives.find(
+            side => spaces[side] >= required[side]
+        ) || requested;
+    }
+
+    function positionTooltip(target, requestedPlacement = "top") {
+        if (!target || !state.isOpen) return;
+
+        const targetRect = target.getBoundingClientRect();
+
+        const tooltipRect = {
+            width: tooltip.offsetWidth,
+            height: tooltip.offsetHeight
+        };
+
+        const placement = getAvailablePlacement(
+            requestedPlacement,
+            targetRect,
+            tooltipRect
+        );
+
+        tooltip.dataset.placement = placement;
+
+        const position = getPosition(
+            placement,
+            targetRect,
+            tooltipRect
+        );
+
+        const x = Math.max(
+            CONFIG.viewportPadding,
+            Math.min(
+                position.x,
+                window.innerWidth - tooltipRect.width - CONFIG.viewportPadding
+            )
+        );
+
+        const y = Math.max(
+            CONFIG.viewportPadding,
+            Math.min(
+                position.y,
+                window.innerHeight - tooltipRect.height - CONFIG.viewportPadding
+            )
+        );
+
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+
+        const origins = {
+            top: "center bottom",
+            bottom: "center top",
+            left: "right center",
+            right: "left center"
+        };
+
+        tooltip.style.setProperty(
+            "--tooltip-origin",
+            origins[placement]
+        );
+    }
+
+    /* =========================================================
+       SPOTLIGHT
+       ========================================================= */
+
+    function showSpotlight(target) {
+        if (!target) return;
+
+        const rect = target.getBoundingClientRect();
+
+        spotlight.style.left = `${rect.left - 5}px`;
+        spotlight.style.top = `${rect.top - 5}px`;
+        spotlight.style.width = `${rect.width + 10}px`;
+        spotlight.style.height = `${rect.height + 10}px`;
+
+        spotlight.dataset.visible = "true";
+    }
+
+    function hideSpotlight() {
+        spotlight.dataset.visible = "false";
+    }
+
+    /* =========================================================
+       TOOLTIP OPEN
+       ========================================================= */
+
+    function openTooltip({
+                             mode,
+                             target,
+                             placement = "top"
+                         }) {
+        clearTimers();
+
+        state.mode = mode;
+        state.trigger = target;
+        state.isOpen = true;
+
+        setAccessibleOpen(true);
+        setTriggerExpanded(target, true);
+
+        tooltip.dataset.mode = mode;
+        tooltip.dataset.phase = "entering";
+        tooltip.dataset.textVisible = "false";
+
+        // Measure and position before the shell animation.
+        positionTooltip(target, placement);
+
+        state.timers.show = setTimeout(() => {
+            if (!state.isOpen) return;
+
+            tooltip.dataset.textVisible = "true";
+        }, duration(CONFIG.showTextDelay));
+
+        state.timers.enter = setTimeout(() => {
+            if (!state.isOpen) return;
+
+            tooltip.dataset.phase = "visible";
+        }, duration(CONFIG.shellEnterDuration));
+    }
+
+    /* =========================================================
+       TOOLTIP CLOSE
+       ========================================================= */
+
+    function closeTooltip({
+                              restoreFocus = false,
+                              immediate = false
+                          } = {}) {
+        clearTimers();
+
+        if (!state.isOpen) return;
+
+        state.isOpen = false;
+
+        setTriggerExpanded(state.trigger, false);
+
+        if (immediate || duration(CONFIG.textExitDuration) === 0) {
             tooltip.dataset.phase = "hidden";
-            tooltip.setAttribute("aria-hidden", "true");
+            tooltip.dataset.textVisible = "false";
 
-        }, duration(SHELL_EXIT_DURATION));
+            setAccessibleOpen(false);
 
-    }, duration(TEXT_EXIT_DURATION));
-}
+            state.mode = "none";
+            state.trigger = null;
 
-function scheduleHide() {
-    clearTimeout(closeTimer);
+            hideSpotlight();
 
-    if (pointerInside || focusWithin || !isOpen) return;
+            if (restoreFocus && state.trigger) {
+                state.trigger.focus();
+            }
 
-    closeTimer = setTimeout(() => {
+            return;
+        }
 
-        if (pointerInside || focusWithin) return;
+        tooltip.dataset.phase = "text-exiting";
+        tooltip.dataset.textVisible = "false";
 
-        beginDismiss();
+        state.timers.textExit = setTimeout(() => {
+            tooltip.dataset.phase = "exiting";
 
-    }, duration(HIDE_DELAY));
-}
+            state.timers.shellExit = setTimeout(() => {
+                tooltip.dataset.phase = "hidden";
 
-/* =========================================
-   POINTER INTERACTION
-========================================= */
+                setAccessibleOpen(false);
 
-trigger.addEventListener("mouseenter", () => {
-    pointerInside = true;
-    dismissedByEscape = false;
+                hideSpotlight();
 
-    showTooltip();
-});
+                const previousTrigger = state.trigger;
 
-trigger.addEventListener("mouseleave", () => {
-    pointerInside = false;
-    scheduleHide();
-});
+                state.mode = "none";
+                state.trigger = null;
 
-/* =========================================
-   TOOLTIP POINTER INTERACTION
-========================================= */
+                if (restoreFocus && previousTrigger) {
+                    previousTrigger.focus();
+                }
 
-tooltip.addEventListener("mouseenter", () => {
-    pointerInside = true;
+            }, duration(CONFIG.shellExitDuration));
 
-    // Cancel a pending dismissal.
-    clearTimeout(closeTimer);
-
-    // If the exit animation has already started,
-    // reverse it and restore the tooltip.
-    if (!dismissedByEscape) {
-        showTooltip();
-    }
-});
-
-tooltip.addEventListener("mouseleave", () => {
-    pointerInside = false;
-    scheduleHide();
-});
-
-tooltip.addEventListener("focusin", () => {
-    focusWithin = true;
-    clearTimeout(closeTimer);
-});
-
-tooltip.addEventListener("focusout", event => {
-    const nextTarget = event.relatedTarget;
-
-    if (
-        tooltip.contains(nextTarget) ||
-        trigger.contains(nextTarget)
-    ) {
-        return;
+        }, duration(CONFIG.textExitDuration));
     }
 
-    focusWithin = false;
-    scheduleHide();
-});
+    /* =========================================================
+       HINT MODE
+       ========================================================= */
 
-/* =========================================
-   KEYBOARD INTERACTION
-========================================= */
+    const hints = {
+        workspace: {
+            title: "Your workspace",
+            description:
+                "Workspaces keep your projects and team settings organised.",
+            actionLabel: "Learn More",
+            actionUrl: "https://developer.mozilla.org/"
+        },
 
-trigger.addEventListener("focus", () => {
-    focusWithin = true;
-    dismissedByEscape = false;
+        appearance: {
+            title: "Appearance preferences",
+            description:
+                "Choose a theme that makes working in your workspace comfortable.",
+            actionLabel: "Appearance Guide",
+            actionUrl: "https://developer.mozilla.org/"
+        },
 
-    showTooltip();
-});
+        notifications: {
+            title: "Notification preferences",
+            description:
+                "Control which updates reach your inbox and which remain inside the application.",
+            actionLabel: "Notification Guide",
+            actionUrl: "https://developer.mozilla.org/"
+        }
+    };
 
-trigger.addEventListener("blur", () => {
-    focusWithin = false;
-    scheduleHide();
-});
+    function showHint(trigger) {
+        if (state.mode === "guide") return;
 
-trigger.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        dismissedByEscape = true;
-        beginDismiss();
+        if (state.isOpen && state.mode === "hint" && state.trigger === trigger) {
+            return;
+        }
+
+        closeTooltip({ immediate: true });
+
+        const hint = hints[trigger.dataset.hint];
+
+        if (!hint) return;
+
+        tooltipTitle.textContent = hint.title;
+        tooltipContent.textContent = hint.description;
+
+        hintActionLabel.textContent = hint.actionLabel;
+        hintAction.href = hint.actionUrl;
+        hintAction.style.display = "flex";
+
+        tooltipEyebrow.textContent = "QUICK TIP";
+
+        openTooltip({
+            mode: "hint",
+            target: trigger,
+            placement: "top"
+        });
     }
-});
 
-/* =========================================
-   PLACEMENT
-========================================= */
+    function scheduleHintHide() {
+        clearTimer("close");
 
-placementSelect.addEventListener("change", () => {
-    if (isOpen) {
-        positionTooltip();
+        if (state.mode !== "hint" || !state.isOpen) return;
+        if (isInteractionWithin()) return;
+
+        state.timers.close = setTimeout(() => {
+            if (!isInteractionWithin() && state.mode === "hint") {
+                closeTooltip();
+            }
+        }, duration(CONFIG.hideDelay));
     }
-});
 
-window.addEventListener("resize", positionTooltip);
-window.addEventListener("scroll", positionTooltip, true);
+    /* =========================================================
+       GUIDE CONTENT
+       ========================================================= */
 
-/* =========================================
-   REDUCED MOTION CHANGES
-========================================= */
+    function getCurrentStep() {
+        return state.guide.steps[state.guide.currentIndex] || null;
+    }
 
-reducedMotion.addEventListener?.("change", () => {
-    if (!isOpen) return;
+    function renderGuideStep() {
+        const step = getCurrentStep();
 
-    if (reducedMotion.matches) {
+        if (!step) return;
+
+        tooltipEyebrow.textContent = step.eyebrow || "GUIDED TOUR";
+        tooltipTitle.textContent = step.title;
+        tooltipContent.textContent = step.description;
+
+        hintAction.style.display = "none";
+
+        const total = state.guide.steps.length;
+        const current = state.guide.currentIndex + 1;
+
+        progressLabel.textContent = `${current} OF ${total}`;
+
+        progressValue.style.width =
+            `${(current / total) * 100}%`;
+
+        previousButton.disabled = state.guide.currentIndex === 0;
+
+        const isLastStep = state.guide.currentIndex === total - 1;
+
+        nextButton.hidden = isLastStep;
+        finishButton.hidden = !isLastStep;
+
+        updateGuideInteractionState();
+    }
+
+    /* =========================================================
+       GUIDE INTERACTION VALIDATION
+       ========================================================= */
+
+    function updateGuideInteractionState() {
+        const step = getCurrentStep();
+
+        if (!step || state.guide.status !== GUIDE_STATUS.ACTIVE) {
+            return;
+        }
+
+        const complete = !step.requiresInteraction ||
+            Boolean(step.validate?.());
+
+        state.guide.interactionComplete = complete;
+
+        nextButton.disabled = !complete && !(
+            state.guide.currentIndex === state.guide.steps.length - 1
+        );
+
+        finishButton.disabled = !complete;
+
+        if (!step.requiresInteraction) {
+            guideStatus.textContent = "";
+            guideStatus.dataset.visible = "false";
+            guideStatus.dataset.state = "";
+            return;
+        }
+
+        guideStatus.dataset.visible = "true";
+
+        if (complete) {
+            guideStatus.textContent = step.completedMessage ||
+                "Requirement completed. You can continue.";
+
+            guideStatus.dataset.state = "complete";
+        } else {
+            guideStatus.textContent = step.interactionMessage ||
+                "Complete the required action to continue.";
+
+            guideStatus.dataset.state = "waiting";
+        }
+    }
+
+    /* =========================================================
+       GUIDE START
+       ========================================================= */
+
+    async function startGuide() {
+        if (state.isOpen) {
+            closeTooltip({ immediate: true });
+        }
+
+        state.guide.steps = guideSteps;
+        state.guide.currentIndex = 0;
+        state.guide.status = GUIDE_STATUS.ACTIVE;
+        state.guide.interactionComplete = false;
+
+        const firstStep = getCurrentStep();
+        const target = document.querySelector(firstStep.target);
+
+        if (!target) return;
+
+        await target.scrollIntoView({
+            behavior: reducedMotion.matches ? "instant" : "smooth",
+            block: "center",
+            inline: "center"
+        });
+
+        state.guide.target = target;
+
+        renderGuideStep();
+
+        openTooltip({
+            mode: "guide",
+            target,
+            placement: firstStep.placement
+        });
+
+        tooltip.dataset.guideStatus = "active";
+
+        showSpotlight(target);
+
+        state.trigger = null;
+        setAccessibleOpen(true);
+    }
+
+    /* =========================================================
+       GUIDE STEP TRANSITION
+       ========================================================= */
+
+    async function moveToStep(index) {
+        if (
+            state.guide.status !== GUIDE_STATUS.ACTIVE ||
+            index < 0 ||
+            index >= state.guide.steps.length
+        ) {
+            return;
+        }
+
+        const token = ++state.guide.transitionToken;
+
+        state.guide.status = GUIDE_STATUS.TRANSITIONING;
+
+        nextButton.disabled = true;
+        previousButton.disabled = true;
+
+        tooltip.dataset.stepTransition = "true";
+
+        await new Promise(resolve => {
+            state.timers.step = setTimeout(
+                resolve,
+                duration(CONFIG.stepTransitionDuration)
+            );
+        });
+
+        if (token !== state.guide.transitionToken) return;
+
+        state.guide.currentIndex = index;
+
+        const step = getCurrentStep();
+        const target = document.querySelector(step.target);
+
+        if (!target) {
+            state.guide.status = GUIDE_STATUS.ACTIVE;
+            tooltip.dataset.stepTransition = "false";
+            return;
+        }
+
+        state.guide.target = target;
+
+        await target.scrollIntoView({
+            behavior: reducedMotion.matches ? "instant" : "smooth",
+            block: "center",
+            inline: "center"
+        });
+
+        if (token !== state.guide.transitionToken) return;
+
+        // Keep the same shell open.
+        renderGuideStep();
+
+        // Position against the new target.
+        positionTooltip(target, step.placement);
+
+        // Move the spotlight independently.
+        showSpotlight(target);
+
+        state.guide.status = GUIDE_STATUS.ACTIVE;
+
+        tooltip.dataset.stepTransition = "false";
+        tooltip.dataset.guideStatus = "active";
+    }
+
+    function nextGuideStep() {
+        if (nextButton.disabled) return;
+
+        if (state.guide.currentIndex < state.guide.steps.length - 1) {
+            moveToStep(state.guide.currentIndex + 1);
+        }
+    }
+
+    function previousGuideStep() {
+        if (
+            state.guide.currentIndex > 0 &&
+            state.guide.status === GUIDE_STATUS.ACTIVE
+        ) {
+            moveToStep(state.guide.currentIndex - 1);
+        }
+    }
+
+    /* =========================================================
+       GUIDE COMPLETION
+       ========================================================= */
+
+    function completeGuide() {
+        const step = getCurrentStep();
+
+        if (step?.requiresInteraction && !state.guide.interactionComplete) {
+            return;
+        }
+
+        state.guide.status = GUIDE_STATUS.COMPLETED;
+
+        tooltip.dataset.guideStatus = "completed";
+
+        tooltipEyebrow.textContent = "GUIDE COMPLETED";
+        tooltipTitle.textContent = "You're all set.";
+        tooltipContent.textContent =
+            "Your workspace is ready. You can revisit these settings whenever you need them.";
+
+        progressLabel.textContent = "COMPLETED";
+        progressValue.style.width = "100%";
+
+        guideStatus.dataset.visible = "true";
+        guideStatus.dataset.state = "complete";
+        guideStatus.textContent = "All steps completed.";
+
+        previousButton.hidden = true;
+        nextButton.hidden = true;
+        finishButton.hidden = false;
+        finishButton.textContent = "Done";
+        finishButton.disabled = false;
+
+        spotlight.dataset.visible = "false";
+    }
+
+    function dismissGuide() {
+        if (state.mode !== "guide") return;
+
+        state.guide.status = GUIDE_STATUS.DISMISSED;
+        state.guide.transitionToken++;
+
+        closeTooltip();
+    }
+
+    /* =========================================================
+       GUIDE BUTTON EVENTS
+       ========================================================= */
+
+    startGuideButton.addEventListener("click", startGuide);
+
+    nextButton.addEventListener("click", nextGuideStep);
+
+    previousButton.addEventListener("click", previousGuideStep);
+
+    skipButton.addEventListener("click", dismissGuide);
+
+    finishButton.addEventListener("click", () => {
+        if (state.guide.status === GUIDE_STATUS.COMPLETED) {
+            closeTooltip();
+            return;
+        }
+
+        completeGuide();
+    });
+
+    /* =========================================================
+       HINT TRIGGER EVENTS
+       ========================================================= */
+
+    document.querySelectorAll("[data-hint]").forEach(trigger => {
+
+        trigger.addEventListener("mouseenter", () => {
+            if (state.mode === "guide") return;
+
+            state.triggerPointerInside = true;
+            state.dismissedByEscape = false;
+
+            clearTimer("close");
+
+            showHint(trigger);
+        });
+
+        trigger.addEventListener("mouseleave", () => {
+            state.triggerPointerInside = false;
+            scheduleHintHide();
+        });
+
+        trigger.addEventListener("focus", () => {
+            if (state.mode === "guide") return;
+
+            state.focusWithin = true;
+            state.dismissedByEscape = false;
+
+            showHint(trigger);
+        });
+
+        trigger.addEventListener("blur", () => {
+            if (tooltip.contains(document.activeElement)) return;
+
+            state.focusWithin = false;
+            scheduleHintHide();
+        });
+
+        trigger.addEventListener("click", () => {
+            if (state.mode === "guide") return;
+
+            if (state.isOpen && state.trigger === trigger) {
+                state.dismissedByEscape = true;
+                closeTooltip();
+            } else {
+                state.dismissedByEscape = false;
+                showHint(trigger);
+            }
+        });
+    });
+
+    /* =========================================================
+       TOOLTIP POINTER BRIDGE
+       ========================================================= */
+
+    tooltip.addEventListener("mouseenter", () => {
+        state.tooltipPointerInside = true;
+
+        clearTimer("close");
+        clearTimer("textExit");
+        clearTimer("shellExit");
+
+        if (state.mode === "hint" && state.isOpen) {
+            tooltip.dataset.phase = "visible";
+            tooltip.dataset.textVisible = "true";
+        }
+    });
+
+    tooltip.addEventListener("mouseleave", () => {
+        state.tooltipPointerInside = false;
+
+        if (state.mode === "hint") {
+            scheduleHintHide();
+        }
+    });
+
+    /* =========================================================
+       TOOLTIP FOCUS
+       ========================================================= */
+
+    tooltip.addEventListener("focusin", () => {
+        state.focusWithin = true;
+        clearTimer("close");
+    });
+
+    tooltip.addEventListener("focusout", event => {
+        const nextTarget = event.relatedTarget;
+
+        if (
+            tooltip.contains(nextTarget) ||
+            state.trigger?.contains(nextTarget)
+        ) {
+            return;
+        }
+
+        state.focusWithin = false;
+
+        if (state.mode === "hint") {
+            scheduleHintHide();
+        }
+    });
+
+    /* =========================================================
+       INTERACTION EVENTS FROM DEMO COMPONENTS
+       ========================================================= */
+
+    function notifyGuideInteraction() {
+        if (state.mode !== "guide") return;
+
+        updateGuideInteractionState();
+    }
+
+    document.getElementById("workspaceSelect")
+        .addEventListener("change", notifyGuideInteraction);
+
+    document.querySelectorAll("[data-theme]").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll("[data-theme]").forEach(option => {
+                option.setAttribute("aria-pressed", "false");
+            });
+
+            button.setAttribute("aria-pressed", "true");
+
+            notifyGuideInteraction();
+        });
+    });
+
+    document.querySelectorAll(".demo-switch").forEach(button => {
+        button.addEventListener("click", () => {
+            const checked =
+                button.getAttribute("aria-checked") === "true";
+
+            button.setAttribute("aria-checked", String(!checked));
+
+            notifyGuideInteraction();
+        });
+    });
+
+    document.getElementById("inviteButton")
+        .addEventListener("click", () => {
+            const button = document.getElementById("inviteButton");
+
+            button.textContent = "Invitation sent";
+            button.style.background = "#16865a";
+        });
+
+    /* =========================================================
+       KEYBOARD INTERACTION
+       ========================================================= */
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !state.isOpen) return;
+
+        state.dismissedByEscape = true;
+
+        const previousTrigger = state.trigger;
+
+        if (state.mode === "guide") {
+            dismissGuide();
+        } else {
+            closeTooltip();
+        }
+
+        if (previousTrigger) {
+            previousTrigger.focus();
+        }
+    });
+
+    /* =========================================================
+       POSITION UPDATES
+       ========================================================= */
+
+    function updateOpenTooltipPosition() {
+        if (!state.isOpen) return;
+
+        if (state.mode === "guide") {
+            const step = getCurrentStep();
+            const target = step && document.querySelector(step.target);
+
+            if (!target) return;
+
+            positionTooltip(target, step.placement);
+            showSpotlight(target);
+            return;
+        }
+
+        if (state.mode === "hint" && state.trigger) {
+            positionTooltip(state.trigger, "top");
+        }
+    }
+
+    window.addEventListener("resize", updateOpenTooltipPosition);
+    window.addEventListener("scroll", updateOpenTooltipPosition, true);
+
+    /* =========================================================
+       REDUCED MOTION
+       ========================================================= */
+
+    reducedMotion.addEventListener?.("change", () => {
+        if (!reducedMotion.matches || !state.isOpen) return;
+
         clearTimers();
 
         tooltip.dataset.phase = "visible";
         tooltip.dataset.textVisible = "true";
-    }
-});
+        tooltip.dataset.stepTransition = "false";
+    });
+
+    /* =========================================================
+       RESET PLAYGROUND
+       ========================================================= */
+
+    resetDemoButton.addEventListener("click", () => {
+        state.guide.transitionToken++;
+
+        closeTooltip({ immediate: true });
+
+        state.guide.status = GUIDE_STATUS.IDLE;
+        state.guide.currentIndex = 0;
+
+        document.getElementById("workspaceSelect").value = "";
+
+        document.querySelectorAll("[data-theme]").forEach(button => {
+            button.setAttribute("aria-pressed", "false");
+        });
+
+        document.getElementById("emailNotifications")
+            .setAttribute("aria-checked", "false");
+
+        document.getElementById("productUpdates")
+            .setAttribute("aria-checked", "true");
+
+        document.getElementById("inviteButton").textContent = "Invite member";
+        document.getElementById("inviteButton").style.background = "#20242b";
+
+        previousButton.hidden = false;
+        nextButton.hidden = false;
+        finishButton.hidden = true;
+
+        tooltip.dataset.guideStatus = "idle";
+    });
+
+    /* =========================================================
+       INITIALIZATION
+       ========================================================= */
+
+    setAccessibleOpen(false);
+    hideSpotlight();
+
 </script>
 
 </body>

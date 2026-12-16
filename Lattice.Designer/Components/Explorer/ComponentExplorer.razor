@@ -9,6 +9,7 @@
 @using Lattice.Shared.DesignSystem.Components.Accordion.Models
 @using Lattice.Shared.DesignSystem.Components.Buttons
 @using Lattice.Shared.DesignSystem.Components.Paragraph
+@using Lattice.Shared.DesignSystem.Components.Input.Model
 
 <PageTitle>Component Explorer · Lattice</PageTitle>
 
@@ -165,9 +166,7 @@
                         {
                             <ErrorBoundary @key="PreviewKey" @ref="_previewErrorBoundary">
                                 <ChildContent>
-                                    <CascadingValue Value="_previewEditContext">
-                                        <DynamicComponent @key="AnimationPreviewKey" Type="PreviewComponentType" Parameters="PreviewParameters" />
-                                    </CascadingValue>
+                                    <DynamicComponent @key="AnimationPreviewKey" Type="PreviewComponentType" Parameters="PreviewParameters" />
                                 </ChildContent>
                                 <ErrorContent Context="previewException">
                                     <p class="component-explorer__preview-error" role="alert">
@@ -213,7 +212,44 @@
                                 <button type="button" @onclick="() => ResetParameter(parameter)">Reset</button>
                             }
                         </div>
-                        @if (IsBoolean(parameter))
+                        @if (IsInputRequirementsParameter(parameter))
+                        {
+                            var requirements = GetInputRequirements(parameter);
+                            <div class="component-explorer__requirements-editor">
+                                <div class="component-explorer__field-heading">
+                                    <span>Input requirements</span>
+                                    <button type="button" @onclick="() => AddInputRequirement(parameter)">Add requirement</button>
+                                </div>
+                                @if (requirements.Count == 0)
+                                {
+                                    <p class="component-explorer__hint">No requirements. Add one to show live validation guidance in the preview.</p>
+                                }
+                                @for (var index = 0; index < requirements.Count; index++)
+                                {
+                                    var requirementIndex = index;
+                                    var requirement = requirements[requirementIndex];
+                                    <div class="component-explorer__requirement" @key="requirement.Id">
+                                        <div class="component-explorer__field-heading">
+                                            <strong>Requirement @(requirementIndex + 1)</strong>
+                                            <button type="button" aria-label="Remove requirement @(requirementIndex + 1)" @onclick="() => RemoveInputRequirement(parameter, requirementIndex)">Remove</button>
+                                        </div>
+                                        <label class="component-explorer__field">
+                                            <span>Label</span>
+                                            <input value="@requirement.Label" @onchange="args => UpdateInputRequirement(parameter, requirementIndex, nameof(InputRequirement.Label), args.Value?.ToString())" />
+                                        </label>
+                                        <label class="component-explorer__field">
+                                            <span>Pattern (regular expression)</span>
+                                            <input value="@requirement.Pattern" @onchange="args => UpdateInputRequirement(parameter, requirementIndex, nameof(InputRequirement.Pattern), args.Value?.ToString())" />
+                                        </label>
+                                        <label class="component-explorer__check-field">
+                                            <input type="checkbox" checked="@requirement.IgnoreCase" @onchange="args => UpdateInputRequirement(parameter, requirementIndex, nameof(InputRequirement.IgnoreCase), args.Value?.ToString())" />
+                                            Ignore letter case
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else if (IsBoolean(parameter))
                         {
                             <input id="@GetInputId(parameter.Name)" type="checkbox" checked="@GetBoolean(parameter.Name)" @onchange="args => UpdateParameter(parameter, args.Value?.ToString())" />
                         }

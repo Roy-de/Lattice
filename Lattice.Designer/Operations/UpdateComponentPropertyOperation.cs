@@ -11,9 +11,12 @@ public sealed class UpdateComponentPropertyOperation : IDesignerOperation
     private readonly string _componentId;
     private readonly string _propertyName;
     private readonly JsonNode? _newValue;
+    private readonly string? _emptyContentSlotToClear;
 
     private JsonNode? _previousValue;
+    private ComponentSlot? _previousEmptySlot;
     private bool _propertyExisted;
+    private bool _emptySlotRemoved;
     private bool _executed;
 
     public string Description =>
@@ -23,7 +26,8 @@ public sealed class UpdateComponentPropertyOperation : IDesignerOperation
         IDesignerState state,
         string componentId,
         string propertyName,
-        JsonNode? newValue)
+        JsonNode? newValue,
+        string? emptyContentSlotToClear = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
 
@@ -32,6 +36,7 @@ public sealed class UpdateComponentPropertyOperation : IDesignerOperation
 
         _componentId = componentId;
         _propertyName = propertyName;
+        _emptyContentSlotToClear = emptyContentSlotToClear;
 
         // Prevent the operation from sharing mutable JsonNode instances
         // with the caller.
@@ -61,6 +66,18 @@ public sealed class UpdateComponentPropertyOperation : IDesignerOperation
         _previousValue = existingValue?.DeepClone();
 
         component.Properties[_propertyName] = _newValue?.DeepClone();
+
+        _emptySlotRemoved = false;
+        _previousEmptySlot = null;
+        if (!string.IsNullOrWhiteSpace(_emptyContentSlotToClear) &&
+            component.Slots.TryGetValue(_emptyContentSlotToClear, out var contentSlot) &&
+            string.IsNullOrWhiteSpace(contentSlot.TextContent) &&
+            contentSlot.Children.Count == 0)
+        {
+            _emptySlotRemoved = component.Slots.Remove(_emptyContentSlotToClear);
+            if (_emptySlotRemoved)
+                _previousEmptySlot = contentSlot;
+        }
 
         _executed = true;
 
@@ -92,6 +109,9 @@ public sealed class UpdateComponentPropertyOperation : IDesignerOperation
         {
             component.Properties.Remove(_propertyName);
         }
+
+        if (_emptySlotRemoved && _previousEmptySlot is not null && _emptyContentSlotToClear is not null)
+            component.Slots[_emptyContentSlotToClear] = _previousEmptySlot;
 
         _executed = false;
 

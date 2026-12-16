@@ -1,0 +1,1544 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattice Input Footer Playground</title>
+
+    <style>
+        /* =========================================================
+           01. DESIGN TOKENS
+           ========================================================= */
+
+        :root {
+            --playground-bg: #f5f5f5;
+            --surface: #ffffff;
+            --surface-secondary: #fafafa;
+
+            --text-primary: #242424;
+            --text-secondary: #777777;
+            --text-tertiary: #999999;
+
+            --border: #e9e9e9;
+            --border-strong: #dedede;
+
+            --default-bg: #f0f0f0;
+            --default-color: #626262;
+            --default-border: #e5e5e5;
+
+            --info-bg: #eaf2fb;
+            --info-color: #4777a5;
+            --info-border: #d7e6f5;
+
+            --warning-bg: #fbf1df;
+            --warning-color: #a8782e;
+            --warning-border: #f0e2c5;
+
+            --error-bg: #fbeaea;
+            --error-color: #ad4949;
+            --error-border: #f1d5d5;
+
+            --success-bg: #e9f4ec;
+            --success-color: #38845a;
+            --success-border: #d5eadd;
+
+            --radius-input: 11px;
+            --radius-footer: 15px;
+
+            --shadow-card:
+                    0 2px 5px rgb(30 30 30 / 3%),
+                    0 5px 14px rgb(30 30 30 / 5%),
+                    0 1px 2px rgb(30 30 30 / 3%);
+
+            --shadow-input:
+                    0 1px 3px rgb(20 20 20 / 5%),
+                    0 2px 6px rgb(20 20 20 / 3%);
+
+            --ease-standard: cubic-bezier(.2, .8, .2, 1);
+            --ease-spring: cubic-bezier(.22, 1.35, .36, 1);
+
+            --duration-fast: 160ms;
+            --duration-normal: 240ms;
+            --duration-slow: 360ms;
+
+            --font:
+                    Inter,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    sans-serif;
+        }
+
+        /* =========================================================
+           02. RESET
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 48px 24px;
+
+            background: var(--playground-bg);
+            color: var(--text-primary);
+
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        /* =========================================================
+           03. PLAYGROUND LAYOUT
+           ========================================================= */
+
+        .playground {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .playground-header {
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+
+            color: var(--text-tertiary);
+
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .playground-title {
+            margin: 0;
+
+            font-size: 25px;
+            font-weight: 680;
+            letter-spacing: -.8px;
+        }
+
+        .playground-description {
+            max-width: 520px;
+            margin: 9px 0 0;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .playground-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            align-items: start;
+            gap: 24px;
+        }
+
+        /* =========================================================
+           04. PREVIEW
+           ========================================================= */
+
+        .preview-panel {
+            min-width: 0;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 13px;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .panel-caption {
+            color: var(--text-tertiary);
+            font-size: 10px;
+        }
+
+        .preview-stage {
+            min-height: 440px;
+
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+
+            padding: 68px 34px;
+
+            border: 1px solid #ebebeb;
+            border-radius: 16px;
+
+            background:
+                    radial-gradient(
+                            circle at 1px 1px,
+                            rgb(0 0 0 / 5%) 1px,
+                            transparent 0
+                    );
+
+            background-size: 19px 19px;
+            background-color: #f9f9f9;
+        }
+
+        /* =========================================================
+           05. INPUT DEMO
+           ========================================================= */
+
+        .input-demo {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .input-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 9px;
+        }
+
+        .input-label {
+            color: #333333;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .input-required {
+            color: var(--error-color);
+        }
+
+        .input-hint {
+            color: var(--text-tertiary);
+            font-size: 10px;
+        }
+
+        /* =========================================================
+           06. ENCAPSULATING FOOTER
+           ========================================================= */
+
+        /*
+            The footer is now the outer surface.
+        
+            Its background begins above and around the input.
+            The input is inset by 2px on the top, left and right.
+            The footer continues below the input to contain feedback.
+        */
+
+        .input-footer {
+            --footer-bg: var(--default-bg);
+            --footer-color: var(--default-color);
+            --footer-border: var(--default-border);
+
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            width: 100%;
+
+            padding: 6px 6px 14px;
+
+            border: 1px solid var(--footer-border);
+            border-radius: var(--radius-footer);
+
+            background: var(--footer-bg);
+            color: var(--footer-color);
+
+            box-shadow: var(--shadow-card);
+
+            transform-origin: top center;
+
+            transition:
+                    background var(--duration-normal) ease,
+                    border-color var(--duration-normal) ease,
+                    color var(--duration-normal) ease,
+                    box-shadow var(--duration-normal) ease;
+        }
+
+        /* State variants */
+
+        .input-footer[data-type="default"] {
+            --footer-bg: var(--default-bg);
+            --footer-color: var(--default-color);
+            --footer-border: var(--default-border);
+        }
+
+        .input-footer[data-type="info"] {
+            --footer-bg: var(--info-bg);
+            --footer-color: var(--info-color);
+            --footer-border: var(--info-border);
+        }
+
+        .input-footer[data-type="warning"] {
+            --footer-bg: var(--warning-bg);
+            --footer-color: var(--warning-color);
+            --footer-border: var(--warning-border);
+        }
+
+        .input-footer[data-type="error"] {
+            --footer-bg: var(--error-bg);
+            --footer-color: var(--error-color);
+            --footer-border: var(--error-border);
+        }
+
+        .input-footer[data-type="success"] {
+            --footer-bg: var(--success-bg);
+            --footer-color: var(--success-color);
+            --footer-border: var(--success-border);
+        }
+
+        /* =========================================================
+           07. INPUT SURFACE
+           ========================================================= */
+
+        .input-shell {
+            position: relative;
+            z-index: 1;
+
+            width: 100%;
+
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-input);
+
+            background: var(--surface);
+
+            transition:
+                    border-color var(--duration-fast) ease,
+                    box-shadow var(--duration-fast) ease,
+                    transform var(--duration-fast) ease;
+        }
+
+        .input-shell:focus-within {
+            border-color: #a9a9a9;
+
+            box-shadow:
+                    0 0 0 3px rgb(0 0 0 / 4%),
+                    var(--shadow-input);
+        }
+
+        .input-shell.has-error {
+            border-color: #d99a9a;
+        }
+
+        .input-shell.has-success {
+            border-color: #9ac5a8;
+        }
+
+        .input-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            min-height: 45px;
+            padding: 0 13px;
+        }
+
+        .input-control input {
+            flex: 1;
+
+            width: 100%;
+            min-width: 0;
+            height: 43px;
+
+            padding: 0;
+
+            outline: none;
+            border: none;
+
+            background: transparent;
+            color: var(--text-primary);
+
+            font-size: 13px;
+        }
+
+        .input-footer.is-footer-hidden {
+            padding: 0;
+
+            border-color: transparent;
+            border-radius: 0;
+
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* Keep the input surface intact */
+        .input-footer.is-footer-hidden .input-shell {
+            border-radius: var(--radius-input);
+        }
+
+        .input-control input::placeholder {
+            color: #b3b3b3;
+        }
+
+        .input-action {
+            display: grid;
+            flex: 0 0 27px;
+            place-items: center;
+
+            width: 27px;
+            height: 27px;
+            padding: 0;
+
+            border: none;
+            border-radius: 7px;
+
+            background: transparent;
+            color: #858585;
+
+            cursor: pointer;
+
+            transition:
+                    background var(--duration-fast),
+                    color var(--duration-fast);
+        }
+
+        .input-action:hover {
+            background: #f1f1f1;
+            color: #333333;
+        }
+
+        .input-action svg {
+            width: 16px;
+            height: 16px;
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================================
+           08. FOOTER CONTENT
+           ========================================================= */
+
+        .footer-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+
+            padding: 12px 12px 0;
+        }
+
+        .footer-icon {
+            display: grid;
+            flex: 0 0 24px;
+            place-items: center;
+
+            width: 24px;
+            height: 24px;
+
+            border-radius: 50%;
+
+            background: rgb(255 255 255 / 55%);
+            color: var(--footer-color);
+        }
+
+        .footer-icon svg {
+            width: 14px;
+            height: 14px;
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .footer-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .footer-title {
+            margin: 1px 0 0;
+
+            color: var(--footer-color);
+
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .footer-description {
+            margin-top: 3px;
+
+            color: var(--footer-color);
+
+            font-size: 11px;
+            font-weight: 450;
+            line-height: 1.6;
+
+            opacity: .86;
+        }
+
+        .footer-link {
+            display: inline-block;
+            margin-top: 6px;
+
+            color: var(--footer-color);
+
+            font-size: 10.5px;
+            font-weight: 650;
+
+            text-decoration: underline;
+            text-underline-offset: 3px;
+
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           09. PASSWORD REQUIREMENTS
+           ========================================================= */
+
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
+
+            margin-top: 13px;
+            padding-top: 11px;
+
+            border-top: 1px solid rgb(0 0 0 / 7%);
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            min-width: 0;
+
+            color: var(--footer-color);
+
+            font-size: 10.5px;
+            line-height: 1.4;
+
+            opacity: .7;
+
+            transition:
+                    opacity 180ms ease,
+                    color 180ms ease;
+        }
+
+        .requirement-indicator {
+            display: grid;
+            flex: 0 0 14px;
+            place-items: center;
+
+            width: 14px;
+            height: 14px;
+
+            border: 1px solid currentColor;
+            border-radius: 50%;
+
+            font-size: 9px;
+            font-weight: 700;
+
+            transition:
+                    background 180ms ease,
+                    color 180ms ease,
+                    border-color 180ms ease,
+                    transform 180ms var(--ease-spring);
+        }
+
+        .requirement.is-passed {
+            opacity: 1;
+        }
+
+        .requirement.is-passed .requirement-indicator {
+            border-color: var(--success-color);
+            background: var(--success-color);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        /* =========================================================
+           10. ANIMATIONS
+           ========================================================= */
+
+        @keyframes footer-pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            35% {
+                transform: scale(1.012);
+            }
+
+            65% {
+                transform: scale(.998);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes footer-shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .input-footer.is-pulsing {
+            animation: footer-pulse 460ms var(--ease-standard);
+        }
+
+        .input-footer.is-shimmering::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+
+            background: linear-gradient(
+                    105deg,
+                    transparent 25%,
+                    rgb(255 255 255 / 42%) 48%,
+                    transparent 70%
+            );
+
+            transform: translateX(-100%);
+            animation: footer-shimmer 650ms ease-out forwards;
+        }
+
+        .input-footer.is-entering {
+            animation: footer-enter 300ms var(--ease-spring);
+        }
+
+        @keyframes footer-enter {
+            from {
+                opacity: .65;
+                transform: translateY(-5px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .footer-content.is-hidden {
+            display: none;
+        }
+
+        /* =========================================================
+           11. CONTROLS
+           ========================================================= */
+
+        .controls-panel {
+            padding: 19px;
+
+            border: 1px solid #eeeeee;
+            border-radius: 15px;
+
+            background: var(--surface);
+
+            box-shadow: var(--shadow-card);
+        }
+
+        .controls-heading {
+            margin: 0 0 18px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .control-group {
+            margin-bottom: 17px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #656565;
+
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .control-select,
+        .control-input,
+        .control-textarea {
+            width: 100%;
+            min-height: 36px;
+            padding: 8px 10px;
+
+            outline: none;
+
+            border: 1px solid #e7e7e7;
+            border-radius: 8px;
+
+            background: #ffffff;
+            color: #333333;
+
+            font-size: 11px;
+
+            transition: border-color 160ms ease;
+        }
+
+        .control-select:focus,
+        .control-input:focus,
+        .control-textarea:focus {
+            border-color: #a5a5a5;
+        }
+
+        .control-textarea {
+            min-height: 70px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .control-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .control-button {
+            min-height: 30px;
+            padding: 0 10px;
+
+            border: 1px solid #e7e7e7;
+            border-radius: 7px;
+
+            background: white;
+            color: #555555;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                    background 160ms ease,
+                    border-color 160ms ease,
+                    transform 160ms ease;
+        }
+
+        .control-button:hover {
+            background: #f6f6f6;
+            border-color: #d6d6d6;
+        }
+
+        .control-button:active {
+            transform: scale(.97);
+        }
+
+        .control-button.is-active {
+            background: #252525;
+            border-color: #252525;
+            color: white;
+        }
+
+        .control-divider {
+            height: 1px;
+            margin: 18px 0;
+            background: #eeeeee;
+        }
+
+        .footer-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .footer-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            color: #666666;
+            font-size: 10px;
+
+            cursor: pointer;
+        }
+
+        .footer-option input {
+            accent-color: #252525;
+        }
+
+        /* =========================================================
+           12. RESPONSIVE + ACCESSIBILITY
+           ========================================================= */
+
+        @media (max-width: 800px) {
+            body {
+                padding: 30px 16px;
+            }
+
+            .playground-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-stage {
+                min-height: 380px;
+                padding: 48px 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .playground-title {
+                font-size: 21px;
+            }
+
+            .preview-stage {
+                padding: 34px 14px;
+            }
+
+            .requirements {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="playground-header">
+        <div class="eyebrow">Lattice Design System</div>
+        <h1 class="playground-title">Input Playground</h1>
+        <p class="playground-description">
+            Explore input feedback, validation states, contextual
+            guidance and dynamic footer content.
+        </p>
+    </header>
+
+    <div class="playground-layout">
+
+        <!-- PREVIEW -->
+
+        <section class="preview-panel">
+
+            <div class="panel-heading">
+                <h2>Live preview</h2>
+                <span class="panel-caption">Interactive component</span>
+            </div>
+
+            <div class="preview-stage">
+
+                <div class="input-demo">
+
+                    <div class="input-label-row">
+                        <label class="input-label" for="demoInput">
+                            Password <span class="input-required">*</span>
+                        </label>
+
+                        <span class="input-hint">Required field</span>
+                    </div>
+
+                    <!--
+                        FOOTER IS THE OUTER CONTAINER.
+                        INPUT IS NESTED INSIDE IT.
+                    -->
+
+                    <div class="input-footer"
+                         id="inputFooter"
+                         data-type="info">
+
+                        <!-- INPUT -->
+
+                        <div class="input-shell" id="inputShell">
+
+                            <div class="input-control">
+
+                                <input
+                                        id="demoInput"
+                                        type="password"
+                                        placeholder="Enter your password"
+                                        autocomplete="off"
+                                >
+
+                                <button
+                                        class="input-action"
+                                        id="togglePassword"
+                                        type="button"
+                                        aria-label="Toggle password visibility"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FOOTER CONTENT -->
+
+                        <div class="footer-content">
+
+                            <div class="footer-icon" id="footerIcon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 11v5"/>
+                                    <path d="M12 8h.01"/>
+                                </svg>
+                            </div>
+
+                            <div class="footer-body">
+
+                                <div class="footer-title" id="footerTitle">
+                                    Password requirements
+                                </div>
+
+                                <div class="footer-description"
+                                     id="footerDescription">
+                                    Your password must satisfy the following
+                                    requirements.
+                                </div>
+
+                                <div class="requirements" id="requirements">
+
+                                    <div class="requirement" data-rule="length">
+                                        <span class="requirement-indicator">✓</span>
+                                        <span>At least 8 characters</span>
+                                    </div>
+
+                                    <div class="requirement" data-rule="uppercase">
+                                        <span class="requirement-indicator">✓</span>
+                                        <span>One uppercase letter</span>
+                                    </div>
+
+                                    <div class="requirement" data-rule="lowercase">
+                                        <span class="requirement-indicator">✓</span>
+                                        <span>One lowercase letter</span>
+                                    </div>
+
+                                    <div class="requirement" data-rule="number">
+                                        <span class="requirement-indicator">✓</span>
+                                        <span>One number</span>
+                                    </div>
+
+                                    <div class="requirement" data-rule="special">
+                                        <span class="requirement-indicator">✓</span>
+                                        <span>One special character</span>
+                                    </div>
+
+                                </div>
+
+                                <a class="footer-link" id="footerLink" hidden>
+                                    Learn more
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONFIGURATION -->
+
+        <aside class="controls-panel">
+
+            <h2 class="controls-heading">Configuration</h2>
+
+            <div class="control-group">
+                <label class="control-label" for="scenarioSelect">
+                    Input scenario
+                </label>
+
+                <select class="control-select" id="scenarioSelect">
+                    <option value="password">Password validation</option>
+                    <option value="email">Email validation</option>
+                    <option value="error">Invalid input</option>
+                    <option value="success">Successful input</option>
+                    <option value="info">Helpful information</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Footer variant</label>
+
+                <div class="control-buttons">
+                    <button class="control-button" data-variant="default">Default</button>
+                    <button class="control-button is-active" data-variant="info">Info</button>
+                    <button class="control-button" data-variant="warning">Warning</button>
+                    <button class="control-button" data-variant="error">Error</button>
+                    <button class="control-button" data-variant="success">Success</button>
+                </div>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <div class="control-group">
+                <label class="control-label" for="titleControl">
+                    Footer title
+                </label>
+
+                <input class="control-input" id="titleControl"
+                       value="Password requirements">
+            </div>
+
+            <div class="control-group">
+                <label class="control-label" for="descriptionControl">
+                    Footer description
+                </label>
+
+                <textarea class="control-textarea" id="descriptionControl">Your password must satisfy the following requirements.</textarea>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Footer content</label>
+
+                <div class="footer-options">
+                    <label class="footer-option">
+                        <input type="checkbox" id="showRequirements" checked>
+                        Requirements
+                    </label>
+
+                    <label class="footer-option">
+                        <input type="checkbox" id="showLink">
+                        Link
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label" for="linkControl">
+                    Footer link text
+                </label>
+
+                <input class="control-input" id="linkControl"
+                       value="Learn more">
+            </div>
+
+            <div class="control-divider"></div>
+
+            <div class="control-group">
+                <label class="control-label">Footer animation</label>
+
+                <div class="control-buttons">
+                    <button class="control-button" id="pulseButton">Pulse</button>
+                    <button class="control-button" id="shimmerButton">Shimmer</button>
+                    <button class="control-button" id="revealButton">Reveal</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Footer visibility</label>
+
+                <div class="control-buttons">
+                    <button class="control-button is-active" id="showFooterButton">
+                        Show
+                    </button>
+
+                    <button class="control-button" id="hideFooterButton">
+                        Hide
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Reset</label>
+
+                <button class="control-button" id="resetButton">
+                    Reset playground
+                </button>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<script>
+    /* =========================================================
+       LATTICE INPUT PLAYGROUND
+       ========================================================= */
+
+    (() => {
+        "use strict";
+
+        const $ = selector => document.querySelector(selector);
+
+        const input = $("#demoInput");
+        const inputShell = $("#inputShell");
+        const footer = $("#inputFooter");
+        const footerContent = $(".footer-content");
+
+        const footerIcon = $("#footerIcon");
+        const footerTitle = $("#footerTitle");
+        const footerDescription = $("#footerDescription");
+        const footerLink = $("#footerLink");
+        const requirements = $("#requirements");
+
+        const scenarioSelect = $("#scenarioSelect");
+        const titleControl = $("#titleControl");
+        const descriptionControl = $("#descriptionControl");
+
+        const showRequirements = $("#showRequirements");
+        const showLink = $("#showLink");
+        const linkControl = $("#linkControl");
+
+        /* -----------------------------------------------------
+           ICONS
+           ----------------------------------------------------- */
+
+        const icons = {
+            default: `
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 8h.01"/>
+            </svg>
+        `,
+
+            info: `
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 8h.01"/>
+            </svg>
+        `,
+
+            warning: `
+            <svg viewBox="0 0 24 24">
+                <path d="m10.3 3.8-8 14A2 2 0 0 0 4 20.8h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 16h.01"/>
+            </svg>
+        `,
+
+            error: `
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m9 9 6 6"/>
+                <path d="m15 9-6 6"/>
+            </svg>
+        `,
+
+            success: `
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8 12 2.5 2.5L16 9"/>
+            </svg>
+        `
+        };
+
+        /* -----------------------------------------------------
+           SCENARIOS
+           ----------------------------------------------------- */
+
+        const scenarios = {
+            password: {
+                type: "info",
+                title: "Password requirements",
+                description:
+                    "Your password must satisfy the following requirements.",
+                placeholder: "Enter your password",
+                inputType: "password",
+                requirements: true,
+                link: false
+            },
+
+            email: {
+                type: "info",
+                title: "Email address",
+                description:
+                    "Enter a valid email address associated with your account.",
+                placeholder: "name@example.com",
+                inputType: "text",
+                requirements: false,
+                link: true
+            },
+
+            error: {
+                type: "error",
+                title: "Invalid input",
+                description:
+                    "The value you entered is invalid. Check it and try again.",
+                placeholder: "Enter a value",
+                inputType: "text",
+                requirements: false,
+                link: false
+            },
+
+            success: {
+                type: "success",
+                title: "Validation successful",
+                description:
+                    "Your input has been validated successfully.",
+                placeholder: "Enter a value",
+                inputType: "text",
+                requirements: false,
+                link: false
+            },
+
+            info: {
+                type: "info",
+                title: "Helpful information",
+                description:
+                    "This information helps users understand what is expected.",
+                placeholder: "Enter a value",
+                inputType: "text",
+                requirements: false,
+                link: true
+            }
+        };
+
+        /* -----------------------------------------------------
+           PASSWORD RULES
+           ----------------------------------------------------- */
+
+        const passwordRules = {
+            length: value => value.length >= 8,
+            uppercase: value => /[A-Z]/.test(value),
+            lowercase: value => /[a-z]/.test(value),
+            number: value => /\d/.test(value),
+            special: value => /[^A-Za-z0-9]/.test(value)
+        };
+
+        let previousPassed = new Set();
+
+        /* -----------------------------------------------------
+           FOOTER STATE
+           ----------------------------------------------------- */
+
+        function setVariant(type) {
+            footer.dataset.type = type;
+            footerIcon.innerHTML = icons[type];
+
+            document.querySelectorAll("[data-variant]").forEach(button => {
+                button.classList.toggle(
+                    "is-active",
+                    button.dataset.variant === type
+                );
+            });
+        }
+
+        function setFooterContent({
+                                      type,
+                                      title,
+                                      description,
+                                      requirements: showRules = false,
+                                      link = false
+                                  }) {
+            setVariant(type);
+
+            footerTitle.textContent = title;
+            footerDescription.textContent = description;
+
+            requirements.hidden = !showRules;
+            footerLink.hidden = !link;
+        }
+
+        /* -----------------------------------------------------
+           CSS-NATIVE ANIMATIONS
+           ----------------------------------------------------- */
+
+        function animate(className) {
+            footer.classList.remove(
+                "is-pulsing",
+                "is-shimmering",
+                "is-entering"
+            );
+
+            void footer.offsetWidth;
+
+            footer.classList.add(className);
+
+            footer.addEventListener("animationend", () => {
+                footer.classList.remove(className);
+            }, { once: true });
+        }
+
+        function pulse() {
+            animate("is-pulsing");
+        }
+
+        function shimmer() {
+            footer.classList.remove("is-shimmering");
+            void footer.offsetWidth;
+            footer.classList.add("is-shimmering");
+        }
+
+        /* -----------------------------------------------------
+           PASSWORD VALIDATION
+           ----------------------------------------------------- */
+
+        function updatePassword() {
+            const value = input.value;
+            const passed = new Set();
+
+            Object.entries(passwordRules).forEach(([rule, validate]) => {
+                const element = requirements.querySelector(
+                    `[data-rule="${rule}"]`
+                );
+
+                const valid = validate(value);
+
+                element.classList.toggle("is-passed", valid);
+
+                if (valid) {
+                    passed.add(rule);
+                }
+            });
+
+            const newlyPassed = [...passed].some(
+                rule => !previousPassed.has(rule)
+            );
+
+            if (!value.length) {
+                setFooterContent({
+                    type: "info",
+                    title: "Password requirements",
+                    description:
+                        "Your password must satisfy the following requirements.",
+                    requirements: true
+                });
+
+                inputShell.classList.remove("has-error", "has-success");
+            } else if (passed.size === 5) {
+                setFooterContent({
+                    type: "success",
+                    title: "Password accepted",
+                    description:
+                        "All password requirements have been satisfied.",
+                    requirements: true
+                });
+
+                inputShell.classList.remove("has-error");
+                inputShell.classList.add("has-success");
+
+                if (newlyPassed) {
+                    pulse();
+                    shimmer();
+                }
+            } else {
+                setFooterContent({
+                    type: "warning",
+                    title: "Password requirements",
+                    description:
+                        `${passed.size} of 5 requirements satisfied.`,
+                    requirements: true
+                });
+
+                inputShell.classList.remove("has-success", "has-error");
+            }
+
+            previousPassed = passed;
+        }
+
+        /* -----------------------------------------------------
+           EMAIL VALIDATION
+           ----------------------------------------------------- */
+
+        function updateEmail() {
+            const value = input.value.trim();
+
+            if (!value) {
+                setFooterContent({
+                    type: "info",
+                    title: "Email address",
+                    description:
+                        "Enter a valid email address associated with your account."
+                });
+
+                inputShell.classList.remove("has-error", "has-success");
+                return;
+            }
+
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+            if (valid) {
+                setFooterContent({
+                    type: "success",
+                    title: "Valid email address",
+                    description: "Your email address looks correct."
+                });
+
+                inputShell.classList.remove("has-error");
+                inputShell.classList.add("has-success");
+            } else {
+                setFooterContent({
+                    type: "error",
+                    title: "Invalid email address",
+                    description:
+                        "Enter an email address in the correct format."
+                });
+
+                inputShell.classList.remove("has-success");
+                inputShell.classList.add("has-error");
+            }
+        }
+
+        /* -----------------------------------------------------
+           SCENARIO SWITCHING
+           ----------------------------------------------------- */
+
+        function loadScenario(name) {
+            const config = scenarios[name];
+
+            input.value = "";
+            input.type = config.inputType;
+            input.placeholder = config.placeholder;
+
+            previousPassed = new Set();
+
+            inputShell.classList.remove("has-error", "has-success");
+
+            requirements.querySelectorAll(".requirement").forEach(element => {
+                element.classList.remove("is-passed");
+            });
+
+            setFooterContent({
+                type: config.type,
+                title: config.title,
+                description: config.description,
+                requirements: config.requirements,
+                link: config.link
+            });
+
+            showRequirements.checked = config.requirements;
+            showLink.checked = config.link;
+
+            titleControl.value = config.title;
+            descriptionControl.value = config.description;
+        }
+
+        /* -----------------------------------------------------
+           EVENTS
+           ----------------------------------------------------- */
+
+        input.addEventListener("input", () => {
+            if (scenarioSelect.value === "password") {
+                updatePassword();
+            } else if (scenarioSelect.value === "email") {
+                updateEmail();
+            }
+        });
+
+        document.querySelectorAll("[data-variant]").forEach(button => {
+            button.addEventListener("click", () => {
+                setVariant(button.dataset.variant);
+            });
+        });
+
+        scenarioSelect.addEventListener("change", () => {
+            loadScenario(scenarioSelect.value);
+        });
+
+        titleControl.addEventListener("input", () => {
+            footerTitle.textContent = titleControl.value;
+        });
+
+        descriptionControl.addEventListener("input", () => {
+            footerDescription.textContent = descriptionControl.value;
+        });
+
+        showRequirements.addEventListener("change", () => {
+            requirements.hidden = !showRequirements.checked;
+        });
+
+        showLink.addEventListener("change", () => {
+            footerLink.hidden = !showLink.checked;
+        });
+
+        linkControl.addEventListener("input", () => {
+            footerLink.textContent = linkControl.value;
+        });
+
+        $("#pulseButton").addEventListener("click", pulse);
+        $("#shimmerButton").addEventListener("click", shimmer);
+
+        $("#revealButton").addEventListener("click", () => {
+            footerContent.classList.remove("is-hidden");
+            footer.classList.remove("is-footer-hidden");
+            animate("is-entering");
+        });
+
+        $("#showFooterButton").addEventListener("click", () => {
+            footerContent.classList.remove("is-hidden");
+            footer.classList.remove("is-footer-hidden");
+            footer.classList.remove("is-footer-hidden");
+
+            $("#showFooterButton").classList.add("is-active");
+            $("#hideFooterButton").classList.remove("is-active");
+
+            animate("is-entering");
+        });
+
+        $("#hideFooterButton").addEventListener("click", () => {
+            footerContent.classList.add("is-hidden");
+            footer.classList.add("is-footer-hidden");
+
+            $("#hideFooterButton").classList.add("is-active");
+            $("#showFooterButton").classList.remove("is-active");
+        });
+
+        $("#togglePassword").addEventListener("click", () => {
+            input.type = input.type === "password" ? "text" : "password";
+        });
+
+        $("#resetButton").addEventListener("click", () => {
+            scenarioSelect.value = "password";
+            loadScenario("password");
+            footerContent.classList.remove("is-hidden");
+            footer.classList.remove("is-footer-hidden");
+            footer.classList.remove("is-hidden");
+
+            $("#showFooterButton").classList.add("is-active");
+            $("#hideFooterButton").classList.remove("is-active");
+
+            setVariant("info");
+        });
+
+        /* -----------------------------------------------------
+           INITIALIZE
+           ----------------------------------------------------- */
+
+        loadScenario("password");
+
+    })();
+</script>
+
+</body>
+</html>

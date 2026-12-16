@@ -102,6 +102,9 @@
 .component-explorer__interaction { margin-left: auto; color: var(--explorer-muted); font-size: 11px; }
 .component-explorer__preview-error { max-width: 560px; margin: auto; color: var(--content-primary); font-size: 13px; line-height: 1.5; }
 .component-explorer__accordion-editor { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--explorer-border); }
+.component-explorer__requirements-editor { display: grid; gap: 10px; }
+.component-explorer__requirement { display: grid; gap: 9px; padding: 10px; border: 1px solid var(--explorer-border); border-radius: 8px; }
+.component-explorer__requirement > .component-explorer__field-heading strong { font-size: 12px; }
 .component-explorer__accordion-editor h3, .component-explorer__accordion-editor h4 { margin: 0; font-size: 13px; }
 .component-explorer__accordion-item { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--explorer-border); border-radius: 8px; }
 .component-explorer__accordion-item > .component-explorer__field-heading strong,

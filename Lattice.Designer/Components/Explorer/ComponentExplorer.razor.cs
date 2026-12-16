@@ -13,12 +13,12 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Rendering;
 using Lattice.Shared.Rendering;
 using Lattice.Shared.DesignSystem.Components.Select.Models;
-using Microsoft.AspNetCore.Components.Forms;
 using System.Threading;
 using Lattice.Shared.DesignSystem.Components.Accordion.Models;
 using Lattice.Shared.DesignSystem.Components.Accordion.States;
 using Lattice.Shared.DesignSystem.Components.Buttons;
 using Lattice.Shared.DesignSystem.Components.Paragraph;
+using Lattice.Shared.DesignSystem.Components.Input.Model;
 
 namespace Lattice.Designer.Components.Explorer;
 
@@ -37,8 +37,7 @@ public partial class ComponentExplorer : IDisposable
     private AccordionState? _previewAccordionState;
     private Type PreviewComponentType { get; set; } = typeof(ComponentExplorer);
     private IDictionary<string, object> PreviewParameters { get; set; } = new Dictionary<string, object>();
-    private readonly Dictionary<string, object?> _previewFormModel = new(StringComparer.OrdinalIgnoreCase);
-    private EditContext _previewEditContext = default!;
+    private readonly Dictionary<Type, object> _previewValueHolders = new();
     private ComponentExplorerState State { get; } = new();
     private string _search = string.Empty;
     private string _category = string.Empty;
@@ -46,12 +45,13 @@ public partial class ComponentExplorer : IDisposable
     private string? _previewError;
     private bool IsFullScreen => State.IsFullScreen;
     private long _selectionGeneration;
+    private long _previewRenderGeneration;
     private long _animationPlaybackGeneration;
     private CancellationTokenSource? _animationLoopCancellation;
     private bool _isAnimationLooping;
     private bool _isDisposed;
     private string PreviewKey => $"{SelectedDescriptor?.Name}:{_selectionGeneration}";
-    private string AnimationPreviewKey => $"{PreviewKey}:{_animationPlaybackGeneration}";
+    private string AnimationPreviewKey => $"{PreviewKey}:{_animationPlaybackGeneration}:{_previewRenderGeneration}";
     private bool HasAnimationSupport => SelectedDescriptor?.Parameters.Any(IsAnimationAwareParameter) == true;
     private bool IsAnimationLooping => _isAnimationLooping;
 
@@ -65,7 +65,6 @@ public partial class ComponentExplorer : IDisposable
     protected override void OnInitialized()
     {
         AllComponents = Registry.GetAll();
-        _previewEditContext = new EditContext(_previewFormModel);
     }
 
     private IReadOnlyList<string> Categories => AllComponents
@@ -261,6 +260,72 @@ public partial class ComponentExplorer : IDisposable
     private void UpdateContent(ComponentParameterDescriptor parameter, string? value)
     {
         State.ContentValues[parameter.Name] = value;
+        State.EditedParameters.Add(parameter.Name);
+        RebuildPreviewNode();
+    }
+
+    private bool IsInputRequirementsParameter(ComponentParameterDescriptor parameter) =>
+        string.Equals(SelectedDescriptor?.Name, "InputC", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(parameter.Name, "Requirements", StringComparison.OrdinalIgnoreCase);
+
+    private IReadOnlyList<InputRequirement> GetInputRequirements(ComponentParameterDescriptor parameter)
+    {
+        if (!State.ParameterValues.TryGetValue(parameter.Name, out var value) || value is null)
+            return Array.Empty<InputRequirement>();
+
+        try
+        {
+            return value.Deserialize<List<InputRequirement>>(ExplorerJsonOptions) ?? (IReadOnlyList<InputRequirement>)Array.Empty<InputRequirement>();
+        }
+        catch (JsonException)
+        {
+            return Array.Empty<InputRequirement>();
+        }
+    }
+
+    private void AddInputRequirement(ComponentParameterDescriptor parameter)
+    {
+        var requirements = GetInputRequirements(parameter).ToList();
+        requirements.Add(new InputRequirement
+        {
+            Id = $"requirement-{Guid.NewGuid():N}",
+            Label = "New requirement",
+            Pattern = ".+",
+            IgnoreCase = false
+        });
+        SaveInputRequirements(parameter, requirements);
+    }
+
+    private void UpdateInputRequirement(ComponentParameterDescriptor parameter, int index, string property, string? value)
+    {
+        var requirements = GetInputRequirements(parameter).ToList();
+        if (index < 0 || index >= requirements.Count)
+            return;
+
+        var requirement = requirements[index];
+        requirements[index] = property switch
+        {
+            nameof(InputRequirement.Label) => requirement with { Label = value ?? string.Empty },
+            nameof(InputRequirement.Pattern) => requirement with { Pattern = value ?? string.Empty },
+            nameof(InputRequirement.IgnoreCase) => requirement with { IgnoreCase = bool.TryParse(value, out var ignoreCase) && ignoreCase },
+            _ => requirement
+        };
+        SaveInputRequirements(parameter, requirements);
+    }
+
+    private void RemoveInputRequirement(ComponentParameterDescriptor parameter, int index)
+    {
+        var requirements = GetInputRequirements(parameter).ToList();
+        if (index < 0 || index >= requirements.Count)
+            return;
+
+        requirements.RemoveAt(index);
+        SaveInputRequirements(parameter, requirements);
+    }
+
+    private void SaveInputRequirements(ComponentParameterDescriptor parameter, IReadOnlyList<InputRequirement> requirements)
+    {
+        State.ParameterValues[parameter.Name] = JsonSerializer.SerializeToNode(requirements, ExplorerJsonOptions);
         State.EditedParameters.Add(parameter.Name);
         RebuildPreviewNode();
     }
@@ -636,8 +701,13 @@ public partial class ComponentExplorer : IDisposable
         }
     }
 
-    private void RebuildPreviewNode()
+    private void RebuildPreviewNode(bool recreateComponent = true)
     {
+        // Remount after Explorer configuration edits so components that keep
+        // internal state reflect the selected settings. Preserve the instance
+        // for value callbacks so typing into an input does not lose focus.
+        if (recreateComponent)
+            _previewRenderGeneration++;
         var descriptor = SelectedDescriptor;
         if (descriptor is null)
         {
@@ -1135,7 +1205,7 @@ public partial class ComponentExplorer : IDisposable
             {
                 State.ParameterValues[valueParameter.Name] = jsonValue;
                 State.EditedParameters.Add(valueParameter.Name);
-                RebuildPreviewNode();
+                RebuildPreviewNode(recreateComponent: false);
             }
             else
             {
@@ -1173,9 +1243,12 @@ public partial class ComponentExplorer : IDisposable
             ? JsonSerializer.Deserialize(valueNode.ToJsonString(), valueType, ExplorerJsonOptions)
             : null;
         var holderType = typeof(ExplorerValueHolder<>).MakeGenericType(valueType);
-        var holder = Activator.CreateInstance(holderType)!;
+        if (!_previewValueHolders.TryGetValue(valueType, out var holder))
+        {
+            holder = Activator.CreateInstance(holderType)!;
+            _previewValueHolders[valueType] = holder;
+        }
         holderType.GetProperty(nameof(ExplorerValueHolder<object>.Value))!.SetValue(holder, rawValue);
-        _previewEditContext = new EditContext(holder);
         var member = Expression.Property(Expression.Constant(holder), nameof(ExplorerValueHolder<object>.Value));
         return Expression.Lambda(delegateType, member);
     }

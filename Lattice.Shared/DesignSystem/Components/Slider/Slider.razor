@@ -1,68 +1,58 @@
-﻿
-@inherits Lattice.SDUI.Registry.LatticeComponentBase
+﻿@inherits Lattice.SDUI.Registry.LatticeComponentBase
 
-<div class="@RootClass" style="@RootStyle" @attributes="AdditionalAttributes">
+<div class="@RootClass"
+     style="@RootStyle"
+     @attributes="AdditionalAttributes">
 
-    @if (!string.IsNullOrWhiteSpace(Label))
-    {
-        <label class="slider__label">
-            @Label
-        </label>
-    }
+    <div class="slider__control">
 
-    <div class="slider__content">
-        <div class="slider__track-container">
+        <div @ref="_trackElement"
+             class="slider__track"
+             role="slider"
+             tabindex="@(Disabled ? -1 : 0)"
+             aria-label="@(Label ?? "Slider")"
+             aria-valuemin="@Min"
+             aria-valuemax="@Max"
+             aria-valuenow="@_currentValue"
+             aria-valuetext="@AriaValueText"
+             aria-disabled="@Disabled"
+             aria-readonly="@ReadOnly"
+             aria-orientation="horizontal"
+             data-dragging="false"
+             data-editing="false">
 
-            <div @ref="_trackElement"
-                 class="slider__track"
-                 role="slider"
-                 tabindex="@(Disabled ? -1 : 0)"
-                 aria-label="@(Label ?? "Slider")"
-                 aria-valuemin="@Min"
-                 aria-valuemax="@Max"
-                 aria-valuenow="@_currentValue"
-                 aria-valuetext="@AriaValueText"
-                 aria-disabled="@Disabled"
-                 aria-readonly="@ReadOnly"
-                 aria-orientation="@Orientation.ToString().ToLowerInvariant()"
-                 @onkeydown="HandleKeyDown">
+            <div class="slider__fill"></div>
 
-                <div @ref="_fillElement"
-                     class="slider__fill"
-                     style="@FillStyle">
-                </div>
-
-                <div @ref="_thumbElement"
-                     class="slider__thumb"
-                     style="@ThumbStyle">
-
-                    @if (ShowGrip)
-                    {
-                        <span class="slider__grip">
-                        <span></span>
-                        <span></span>
-                    </span>
-                    }
-                </div>
+            <div class="slider__ticks" aria-hidden="true">
+                @for (var i = 0; i < 11; i++)
+                {
+                    <span class="slider__tick"></span>
+                }
             </div>
 
-            @if (ShowStepMarkers && StepMarkerValues.Count > 0)
+            <div class="slider__thumb"></div>
+
+            @if (!string.IsNullOrWhiteSpace(Label))
             {
-                <div class="slider__markers" aria-hidden="true">
-                    @foreach (var marker in StepMarkerValues)
-                    {
-                        <span class="slider__marker"
-                              style="@GetMarkerStyle(marker)">
-                    </span>
-                    }
-                </div>
+                <span class="slider__label">
+                    @Label
+                </span>
             }
+
+            <input class="slider__editor"
+                   type="number"
+                   min="@Min"
+                   max="@Max"
+                   step="@Step"
+                   value="@FormattedValue"
+                   hidden
+                   aria-label="@($"Edit {Label ?? "slider"} value")" />
 
         </div>
 
         @if (ShowValue)
         {
-            <span class="slider__value">
+            <span class="slider__value" aria-hidden="true">
                 @FormattedValue
             </span>
         }

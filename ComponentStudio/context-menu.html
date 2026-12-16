@@ -1,0 +1,170 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context Menu Playground</title>
+    <link rel="stylesheet" href="context-menu.css" />
+</head>
+<body>
+
+<main class="playground" id="playground">
+
+    <header class="playground__header">
+        <div>
+            <span class="playground__eyebrow">LATTICE DESIGN SYSTEM</span>
+            <h1>Context Menu</h1>
+            <p>Right-click anywhere inside the preview area.</p>
+        </div>
+
+        <button class="playground__theme" id="themeButton" type="button">
+            <span data-icon="sun"></span>
+            <span>Toggle theme</span>
+        </button>
+    </header>
+
+    <section class="preview" id="contextTarget" tabindex="0">
+        <div class="preview__content">
+            <div class="preview__icon" data-icon="mouse-pointer-2"></div>
+            <h2>Context menu playground</h2>
+            <p>Right-click to open the menu.</p>
+            <button class="preview__button" id="openMenuButton" type="button">
+                Open context menu
+            </button>
+        </div>
+    </section>
+
+    <!-- Context menu -->
+    <div class="context-menu" id="contextMenu"
+         role="menu"
+         aria-label="User context menu"
+         aria-hidden="true">
+
+        <!-- PROFILE CARD -->
+        <section class="context-menu__card context-menu__profile">
+
+            <div class="profile__avatar">
+                <img
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop"
+                        alt="Profile avatar"
+                />
+                <span class="profile__status"></span>
+            </div>
+
+            <div class="profile__identity">
+                <span class="profile__name">Smiss</span>
+                <span class="profile__email">Leftinyear@email.com</span>
+            </div>
+
+            <button class="profile__more" type="button"
+                    aria-label="More profile options"
+                    data-action="profile-more">
+                <span data-icon="ellipsis"></span>
+            </button>
+
+        </section>
+
+        <!-- NAVIGATION CARD -->
+        <section class="context-menu__card context-menu__navigation">
+
+            <div class="context-menu__group">
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="profile">
+                    <span class="item__icon" data-icon="user-round"></span>
+                    <span class="item__label">Profile</span>
+                </button>
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="subscription">
+                    <span class="item__icon" data-icon="badge-check"></span>
+                    <span class="item__label">Subscription</span>
+                    <span class="item__trailing">
+                            <span class="context-menu__badge">+ PRO+</span>
+                        </span>
+                </button>
+
+                <button class="context-menu__item is-active" role="menuitem"
+                        data-action="saved">
+                    <span class="item__icon" data-icon="folder"></span>
+                    <span class="item__label">Saved Items</span>
+                    <span class="item__trailing">
+                            <span class="item__count">5</span>
+                        </span>
+                </button>
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="team">
+                    <span class="item__icon" data-icon="users-round"></span>
+                    <span class="item__label">Team</span>
+                    <span class="item__trailing">
+                            <span class="item__metadata">2 members</span>
+                        </span>
+                </button>
+
+            </div>
+
+            <div class="context-menu__divider"></div>
+
+            <div class="context-menu__group">
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="notifications">
+                    <span class="item__icon" data-icon="bell"></span>
+                    <span class="item__label">Notifications</span>
+                </button>
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="theme">
+                    <span class="item__icon" data-icon="moon"></span>
+                    <span class="item__label">Dark mode</span>
+                    <span class="item__trailing">
+                            <span class="context-menu__switch" id="themeSwitch"
+                                  role="switch"
+                                  aria-checked="false"
+                                  aria-label="Dark mode">
+                                <span class="switch__thumb"></span>
+                            </span>
+                        </span>
+                </button>
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="settings">
+                    <span class="item__icon" data-icon="settings-2"></span>
+                    <span class="item__label">Account Settings</span>
+                </button>
+
+                <button class="context-menu__item" role="menuitem"
+                        data-action="help">
+                    <span class="item__icon" data-icon="headset"></span>
+                    <span class="item__label">Help Center</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER CARD -->
+        <section class="context-menu__card context-menu__footer">
+
+            <div class="footer__metadata">
+                <span class="footer__app-name">Leftinyear</span>
+                <span class="footer__version">V1.56 · 2026</span>
+            </div>
+
+            <button class="footer__logout" type="button"
+                    data-action="logout">
+                <span data-icon="log-out"></span>
+                <span>Logout</span>
+            </button>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="context-menu.js"></script>
+</body>
+</html>

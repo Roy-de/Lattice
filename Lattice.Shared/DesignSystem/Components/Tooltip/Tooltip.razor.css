@@ -6,28 +6,34 @@
 .tooltip {
     position: relative;
     display: inline-flex;
+    align-items: center;
     width: fit-content;
     max-width: 100%;
     vertical-align: middle;
 
     --tooltip-background: var(--surface-primary);
     --tooltip-text: var(--content-primary);
+    --tooltip-muted: var(--content-secondary);
     --tooltip-border: var(--border-subtle);
 
     --tooltip-shadow:
-            0 8px 18px rgb(0 0 0 / 12%),
-            0 2px 5px rgb(0 0 0 / 8%);
+            0 4px 10px rgb(0 0 0 / 10%),
+            0 1px 3px rgb(0 0 0 / 8%);
 
-    --tooltip-radius: 11px;
-    --tooltip-arrow-size: 12px;
+    --tooltip-radius: 14px;
+
+    --tooltip-arrow-width: 20px;
+    --tooltip-arrow-height: 11px;
+
+    --tooltip-trigger-size: 20px;
 
     --tooltip-enter-duration: 380ms;
     --tooltip-text-enter-duration: 240ms;
     --tooltip-text-exit-duration: 120ms;
     --tooltip-exit-duration: 260ms;
 
-    --tooltip-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);
-    --tooltip-exit-easing: cubic-bezier(0.34, 1.2, 0.64, 1);
+    --tooltip-enter-easing: cubic-bezier(.22, 1, .36, 1);
+    --tooltip-exit-easing: cubic-bezier(.34, 1.2, .64, 1);
 }
 
 .tooltip--disabled {
@@ -50,9 +56,102 @@
    ========================================================= */
 
 .tooltip__trigger {
+    position: relative;
+
     display: inline-flex;
     align-items: center;
-    min-width: 0;
+    justify-content: center;
+    flex: 0 0 var(--tooltip-trigger-size);
+
+    width: var(--tooltip-trigger-size);
+    height: var(--tooltip-trigger-size);
+    min-width: var(--tooltip-trigger-size);
+
+    padding: 0;
+
+    border: 1.25px solid var(--border-strong);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--content-tertiary);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+
+    cursor: help;
+
+    transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease,
+            transform 220ms cubic-bezier(.22, 1, .36, 1),
+            box-shadow 180ms ease;
+}
+
+.tooltip__trigger:hover,
+.tooltip__trigger:focus-visible,
+.tooltip__trigger[aria-expanded="true"] {
+    background: var(--feedback-info);
+    border-color: var(--feedback-info);
+    color: var(--surface-primary);
+}
+
+.tooltip__trigger[aria-expanded="true"] {
+    transform: scale(1.06);
+    box-shadow: 0 2px 7px rgb(59 130 246 / 25%);
+}
+
+.tooltip__trigger:active {
+    transform: scale(.92);
+}
+
+.tooltip__trigger:focus-visible {
+    outline: 2px solid var(--feedback-info);
+    outline-offset: 3px;
+}
+
+.tooltip__trigger:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   SPOTLIGHT
+   ========================================================= */
+
+.guide-spotlight {
+    position: fixed;
+    z-index: 900;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border: 2px solid var(--feedback-info);
+    border-radius: 11px;
+
+    box-shadow:
+            0 0 0 9999px rgb(13 18 24 / 48%),
+            0 0 0 5px rgb(59 130 246 / 15%);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+            top 360ms cubic-bezier(.22, 1, .36, 1),
+            left 360ms cubic-bezier(.22, 1, .36, 1),
+            width 360ms cubic-bezier(.22, 1, .36, 1),
+            height 360ms cubic-bezier(.22, 1, .36, 1),
+            border-radius 220ms ease,
+            opacity 180ms ease;
+}
+
+.guide-spotlight[data-visible="true"] {
+    opacity: 1;
 }
 
 /* =========================================================
@@ -64,8 +163,9 @@
     z-index: 1000;
 
     display: block;
+
     width: max-content;
-    max-width: min(260px, calc(100vw - 24px));
+    max-width: min(320px, calc(100vw - 24px));
 
     pointer-events: auto;
 
@@ -77,32 +177,39 @@
 
     transition:
             opacity 220ms ease,
-            transform var(--tooltip-enter-duration)
-            var(--tooltip-enter-easing);
+            transform var(--tooltip-enter-duration) var(--tooltip-enter-easing),
+            visibility 0s linear var(--tooltip-exit-duration);
 }
 
-/* Shell enters and remains visible during text exit. */
+/* Shell enters and remains visible while content exits. */
 
 .tooltip__shell[data-phase="entering"],
 .tooltip__shell[data-phase="visible"],
 .tooltip__shell[data-phase="text-exiting"] {
     opacity: 1;
     visibility: visible;
+
     transform: translateY(0) scale(1);
+
+    transition:
+            opacity 220ms ease,
+            transform var(--tooltip-enter-duration) var(--tooltip-enter-easing),
+            visibility 0s;
 }
 
-/* Shell exits only after the text has exited. */
+/* Shell exits after content. */
 
 .tooltip__shell[data-phase="exiting"] {
     opacity: 0;
     visibility: visible;
+    pointer-events: none;
 
     transform: translateY(4px) scale(.92);
 
     transition:
             opacity var(--tooltip-exit-duration) ease,
-            transform var(--tooltip-exit-duration)
-            var(--tooltip-exit-easing);
+            transform var(--tooltip-exit-duration) var(--tooltip-exit-easing),
+            visibility 0s;
 }
 
 .tooltip__shell[data-phase="hidden"] {
@@ -119,8 +226,12 @@
     position: relative;
     z-index: 1;
 
-    display: block;
-    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 4px 8px;
 
     background: var(--tooltip-background);
     color: var(--tooltip-text);
@@ -137,13 +248,48 @@
     letter-spacing: var(--caption1-letter-spacing);
 
     text-align: center;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
-/* Interactive content should be able to receive focus. */
+/* Interactive content is aligned for reading and interaction. */
 
 .tooltip__shell[role="dialog"] .tooltip__surface {
     text-align: left;
+}
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.tooltip__eyebrow {
+    display: none;
+
+    color: var(--tooltip-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.tooltip__title {
+    display: none;
+
+    margin: 0;
+
+    color: var(--tooltip-text);
+
+    font-size: 15px;
+    font-weight: 680;
+    line-height: 1.35;
+    letter-spacing: -.2px;
+
+    overflow-wrap: anywhere;
 }
 
 /* =========================================================
@@ -151,7 +297,10 @@
    ========================================================= */
 
 .tooltip__content {
-    display: inline-block;
+    display: block;
+    min-width: 0;
+
+    color: var(--tooltip-text);
 
     opacity: 0;
     transform: translateY(4px);
@@ -159,10 +308,8 @@
 
     transition:
             opacity var(--tooltip-text-enter-duration) ease,
-            transform var(--tooltip-text-enter-duration)
-            var(--tooltip-enter-easing),
-            clip-path var(--tooltip-text-enter-duration)
-            var(--tooltip-enter-easing);
+            transform var(--tooltip-text-enter-duration) var(--tooltip-enter-easing),
+            clip-path var(--tooltip-text-enter-duration) var(--tooltip-enter-easing);
 }
 
 .tooltip__shell[data-text-visible="true"] .tooltip__content {
@@ -183,13 +330,430 @@
 }
 
 /* =========================================================
+   DIRECTIONAL ARROW
+   ========================================================= */
+
+.tooltip__arrow {
+    position: absolute;
+    z-index: 2;
+
+    width: var(--tooltip-arrow-width);
+    height: var(--tooltip-arrow-height);
+
+    pointer-events: none;
+
+    color: var(--tooltip-background);
+}
+
+.tooltip__arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.tooltip__arrow path {
+    fill: currentColor;
+}
+
+/* Top placement: arrow points down. */
+
+.tooltip__shell[data-placement="top"] .tooltip__arrow {
+    left: var(--tooltip-arrow-x, 50%);
+    bottom: -9px;
+
+    transform: translateX(-50%);
+}
+
+/* Bottom placement: arrow points up. */
+
+.tooltip__shell[data-placement="bottom"] .tooltip__arrow {
+    left: var(--tooltip-arrow-x, 50%);
+    top: -9px;
+
+    transform: translateX(-50%) rotate(180deg);
+}
+
+/* Left placement: arrow points right. */
+
+.tooltip__shell[data-placement="left"] .tooltip__arrow {
+    top: var(--tooltip-arrow-y, 50%);
+    right: -9px;
+
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+/* Right placement: arrow points left. */
+
+.tooltip__shell[data-placement="right"] .tooltip__arrow {
+    top: var(--tooltip-arrow-y, 50%);
+    left: -9px;
+
+    transform: translateY(-50%) rotate(90deg);
+}
+
+/* =========================================================
+   HINT ACTION
+   ========================================================= */
+
+.tooltip__action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+
+    border: 1px solid var(--tooltip-border);
+    border-radius: 8px;
+
+    background: var(--surface-secondary);
+    color: var(--content-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(5px);
+
+    transition:
+            opacity 240ms ease,
+            transform 240ms cubic-bezier(.22, 1, .36, 1),
+            background-color 160ms ease,
+            border-color 160ms ease;
+}
+
+.tooltip__shell[data-text-visible="true"] .tooltip__action {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 70ms, 70ms, 0ms, 0ms;
+}
+
+.tooltip__action:hover {
+    background: var(--surface-tertiary);
+    border-color: var(--border-strong);
+}
+
+.tooltip__action:active {
+    transform: scale(.98);
+}
+
+.tooltip__action:focus-visible,
+.guide-button:focus-visible {
+    outline: 2px solid var(--feedback-info);
+    outline-offset: 3px;
+}
+
+.tooltip__action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+
+    opacity: .8;
+}
+
+.tooltip__action-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.tooltip__shell[data-phase="text-exiting"] .tooltip__action {
+    opacity: 0;
+    transform: translateY(-3px);
+
+    transition:
+            opacity 120ms ease,
+            transform 120ms ease;
+}
+
+/* =========================================================
+   GUIDE MODE
+   ========================================================= */
+
+.tooltip__shell[data-mode="guide"] .tooltip__eyebrow,
+.tooltip__shell[data-mode="guide"] .tooltip__title {
+    display: block;
+}
+
+.tooltip__shell[data-mode="guide"] .tooltip__surface {
+    gap: 11px;
+    padding: 17px;
+}
+
+.tooltip__shell[data-mode="guide"] .tooltip__content {
+    display: block;
+}
+
+/* Hint-only actions are not shown in a guide. */
+
+.tooltip__shell[data-mode="guide"] .tooltip__action {
+    display: none;
+}
+
+/* =========================================================
+   GUIDE PROGRESS
+   ========================================================= */
+
+.guide-progress {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.tooltip__shell[data-mode="guide"] .guide-progress {
+    display: flex;
+}
+
+.guide-progress__label {
+    flex: 0 0 auto;
+
+    color: var(--tooltip-muted);
+
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .04em;
+}
+
+.guide-progress__track {
+    flex: 1;
+
+    height: 4px;
+    overflow: hidden;
+
+    border-radius: 10px;
+    background: var(--surface-tertiary);
+}
+
+.guide-progress__value {
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+    background: var(--feedback-info);
+
+    transition: width 360ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.tooltip__shell[data-guide-status="completed"] .guide-progress__value {
+    background: var(--feedback-success);
+}
+
+/* =========================================================
+   GUIDE STATUS
+   ========================================================= */
+
+.guide-status {
+    display: none;
+
+    color: var(--feedback-info);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.guide-status[data-visible="true"] {
+    display: block;
+}
+
+.guide-status[data-state="complete"] {
+    color: var(--feedback-success);
+}
+
+.guide-status[data-state="waiting"] {
+    color: var(--feedback-info);
+}
+
+/* =========================================================
+   GUIDE ACTIONS
+   ========================================================= */
+
+.guide-actions {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 3px;
+}
+
+.tooltip__shell[data-mode="guide"] .guide-actions {
+    display: flex;
+}
+
+.guide-actions__left,
+.guide-actions__right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* =========================================================
+   GUIDE BUTTONS
+   ========================================================= */
+
+.guide-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 34px;
+    padding: 0 11px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--content-secondary);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease,
+            opacity 150ms ease,
+            transform 180ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.guide-button:hover:not(:disabled) {
+    background: var(--surface-secondary);
+    color: var(--content-primary);
+}
+
+.guide-button:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+.guide-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.guide-button[hidden] {
+    display: none !important;
+}
+
+/* Primary action */
+
+.guide-button--primary {
+    padding-inline: 13px;
+
+    background: var(--feedback-info);
+    color: var(--surface-primary);
+}
+
+.guide-button--primary:hover:not(:disabled) {
+    background: var(--feedback-info);
+    color: var(--surface-primary);
+    filter: brightness(.94);
+}
+
+/* Skip action */
+
+.guide-button--skip {
+    padding-inline: 4px;
+    color: var(--content-tertiary);
+}
+
+.guide-button--skip:hover:not(:disabled) {
+    background: transparent;
+    color: var(--content-primary);
+}
+
+/* Finish action */
+
+.guide-button--finish {
+    background: var(--feedback-success);
+    color: var(--surface-primary);
+}
+
+.guide-button--finish:hover:not(:disabled) {
+    background: var(--feedback-success);
+    color: var(--surface-primary);
+    filter: brightness(.94);
+}
+
+.guide-button svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* =========================================================
+   GUIDE STEP TRANSITIONS
+   ========================================================= */
+
+.tooltip__shell[data-mode="guide"] .tooltip__content,
+.tooltip__shell[data-mode="guide"] .tooltip__title,
+.tooltip__shell[data-mode="guide"] .tooltip__eyebrow {
+    transition:
+            opacity 160ms ease,
+            transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.tooltip__shell[data-step-transition="true"] .tooltip__content,
+.tooltip__shell[data-step-transition="true"] .tooltip__title,
+.tooltip__shell[data-step-transition="true"] .tooltip__eyebrow {
+    opacity: 0;
+    transform: translateY(5px);
+}
+
+/* =========================================================
+   GUIDE COMPLETION
+   ========================================================= */
+
+.tooltip__shell[data-guide-status="completed"] .guide-progress__value {
+    background: var(--feedback-success);
+}
+
+.tooltip__shell[data-guide-status="completed"] .guide-status {
+    color: var(--feedback-success);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .tooltip__shell {
+        max-width: calc(100vw - 24px);
+    }
+
+    .tooltip__shell[data-mode="guide"] .tooltip__surface {
+        padding: 15px;
+    }
+}
+
+/* =========================================================
    REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .tooltip__shell,
-    .tooltip__content {
+    .tooltip__content,
+    .tooltip__action,
+    .tooltip__trigger,
+    .guide-spotlight,
+    .guide-progress__value,
+    .guide-button {
         transition: none !important;
+        animation: none !important;
     }
 
     .tooltip__shell[data-phase="entering"],
@@ -200,9 +764,17 @@
         transform: none;
     }
 
-    .tooltip__shell[data-text-visible="true"] .tooltip__content {
+    .tooltip__shell[data-text-visible="true"] .tooltip__content,
+    .tooltip__shell[data-text-visible="true"] .tooltip__action {
         opacity: 1;
         transform: none;
         clip-path: none;
+    }
+
+    .tooltip__shell[data-step-transition="true"] .tooltip__content,
+    .tooltip__shell[data-step-transition="true"] .tooltip__title,
+    .tooltip__shell[data-step-transition="true"] .tooltip__eyebrow {
+        opacity: 1;
+        transform: none;
     }
 }

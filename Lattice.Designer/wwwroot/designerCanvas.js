@@ -253,6 +253,17 @@ export function attach(root, dotNet) {
         svg.setAttribute("width", `${root.clientWidth}`);
         svg.setAttribute("height", `${root.clientHeight}`);
         const layoutById = new Map(layoutData.map(item => [item.id, item]));
+        const layoutDepth = layout => {
+            let depth = 0;
+            let parentId = layout.parentId;
+            const visited = new Set([layout.id]);
+            while (parentId && layoutById.has(parentId) && !visited.has(parentId)) {
+                visited.add(parentId);
+                depth++;
+                parentId = layoutById.get(parentId).parentId;
+            }
+            return depth;
+        };
         const drawIds = new Set();
         const hoveredAncestors = new Set();
         let hoveredParentId = layoutById.get(hoveredLayoutId)?.parentId;
@@ -289,9 +300,12 @@ export function attach(root, dotNet) {
                     layout.id === hoveredLayoutId ? "hover" :
                         hoveredAncestors.has(layout.id) ? "parent" :
                             layout.parentId && drawIds.has(layout.parentId) ? "nested" : "layout";
+            const depth = layoutDepth(layout);
+            const fillStrength = Math.min(5 + depth * 2, 29);
             svg.append(createSvgElement("rect", {
                 x, y, width, height, rx: 2,
-                class: `designer-layout-outline designer-layout-outline--${kind}`
+                class: `designer-layout-outline designer-layout-outline--${kind}`,
+                style: `--designer-layout-fill-strength: ${fillStrength}%`
             }));
             if (width > 44 && height > 24) {
                 const labelWidth = Math.min(Math.max(layout.name.length * 6.5 + 14, 48), width - 8);

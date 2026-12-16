@@ -1,4 +1,5 @@
 ﻿@namespace Lattice.Shared.DesignSystem.Components.Tooltip
+@using Lattice.Shared.DesignSystem.Components.Tooltip.Models
 @inherits Lattice.SDUI.Registry.LatticeComponentBase
 
 <span @ref="_rootElement"
@@ -6,32 +7,255 @@
       class="@RootClass"
       style="@RootStyle">
 
-    <span class="tooltip__trigger"
-          aria-describedby="@(!Interactive && IsActive ? TooltipId : null)"
-          aria-controls="@(Interactive && IsActive ? TooltipId : null)"
-          aria-expanded="@(Interactive && IsActive ? "true" : "false")">
-        @TriggerContent
-    </span>
+    @* =====================================================
+       STANDARD TOOLTIP TRIGGER
+       ===================================================== *@
 
-    <span @ref="_tooltipElement"
-          id="@TooltipId"
-          class="tooltip__shell"
-          data-phase="@Phase"
-          data-text-visible="@TextVisible.ToString().ToLowerInvariant()"
-          data-placement="@Side.ToString().ToLowerInvariant()"
-          role="@(Interactive ? "dialog" : "tooltip")"
-          aria-label="@AriaLabel"
-          aria-hidden="@(!IsActive ? "true" : "false")">
+    @if (!IsGuide)
+    {
+            @if (TriggerContent is not null)
+            {
+                @TriggerContent
+            }
+            else
+            {
+                <button type="button"
+                        class="tooltip__trigger"
+                        aria-label="@AriaLabel"
+                        aria-controls="@TooltipId"
+                        aria-expanded="@(IsActive ? "true" : "false")"
+                        disabled="@Disabled">
+                    <span aria-hidden="true">?</span>
+                </button>
+            }
+    }
+
+    @* =====================================================
+       GUIDE SPOTLIGHT
+       ===================================================== *@
+
+    @if (IsGuide)
+    {
+        <span @ref="_spotlightElement"
+              class="guide-spotlight"
+              data-visible="@(_guideState is TooltipGuideState.Active
+                                or TooltipGuideState.Transitioning ? "true" : "false")"
+              aria-hidden="true">
+        </span>
+    }
+
+    @* =====================================================
+       SHARED TOOLTIP SHELL
+       ===================================================== *@
+
+    <div @ref="_tooltipElement"
+         id="@TooltipId"
+         class="tooltip__shell"
+         role="@(IsInteractive ? "dialog" : "tooltip")"
+         aria-label="@AriaLabel"
+         aria-modal="false"
+         aria-hidden="@(!IsActive ? "true" : "false")"
+         inert="@(!IsActive)"
+         data-mode="@(IsGuide ? "guide" : "hint")"
+         data-placement="@Side.ToString().ToLowerInvariant()"
+         data-phase="@Phase"
+         data-text-visible="@TextVisible.ToString().ToLowerInvariant()"
+         data-step-transition="@StepTransitioning.ToString().ToLowerInvariant()"
+         data-guide-status="@_guideState.ToString().ToLowerInvariant()">
+
+        @* Directional arrow *@
 
         @if (ShowArrow)
         {
-            <span class="tooltip__arrow" aria-hidden="true"></span>
+            <span class="tooltip__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 11"
+                     preserveAspectRatio="none">
+                    <path d="
+                        M0 0
+                        C4 0 6 1.5 8 4
+                        C9 5.2 9.5 8 10 10
+                        C10.5 8 11 5.2 12 4
+                        C14 1.5 16 0 20 0
+                        Z
+                    " />
+                </svg>
+            </span>
         }
 
-        <span class="tooltip__surface">
-            <span class="tooltip__content">
-                @ChildContent
-            </span>
-        </span>
-    </span>
+        <div class="tooltip__surface">
+
+            @* =================================================
+               STANDARD MODE
+               ================================================= *@
+
+            @if (!IsGuide)
+            {
+                <div class="tooltip__content">
+                    @ChildContent
+                </div>
+            }
+
+            @* =================================================
+               GUIDE MODE
+               ================================================= *@
+
+            @if (IsGuide)
+            {
+                @if (_guideState == TooltipGuideState.Completed)
+                {
+                    <div class="tooltip__eyebrow">
+                        GUIDE COMPLETED
+                    </div>
+
+                    <h3 class="tooltip__title">
+                        @CompletedTitle
+                    </h3>
+
+                    <div class="tooltip__content">
+                        @CompletedDescription
+                    </div>
+
+                    <div class="guide-progress">
+                        <span class="guide-progress__label">
+                            COMPLETED
+                        </span>
+
+                        <div class="guide-progress__track">
+                            <div class="guide-progress__value"
+                                 style="width: 100%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-status"
+                         data-visible="true"
+                         data-state="complete"
+                         aria-live="polite">
+                        All steps completed.
+                    </div>
+
+                    <div class="guide-actions">
+                        <div class="guide-actions__left"></div>
+
+                        <div class="guide-actions__right">
+                            <button type="button"
+                                    class="guide-button guide-button--finish"
+                                    @onclick="FinishGuideAsync">
+                                @FinishLabel
+                            </button>
+                        </div>
+                    </div>
+                }
+                else if (ActiveStep is not null)
+                {
+                    <div class="tooltip__eyebrow">
+                        @(ActiveStep.Eyebrow ?? "GUIDED TOUR")
+                    </div>
+
+                    @* Progress *@
+
+                    <div class="guide-progress">
+                        <span class="guide-progress__label">
+                            @(CurrentStep + 1) OF @Steps.Count
+                        </span>
+
+                        <div class="guide-progress__track">
+                            <div class="guide-progress__value"
+                                 style="width: @ProgressPercentage%">
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Step heading *@
+
+                    <h3 class="tooltip__title">
+                        @ActiveStep.Title
+                    </h3>
+
+                    @* Step content *@
+
+                    <div class="tooltip__content">
+                        @if (ActiveStep.Content is not null)
+                        {
+                            @ActiveStep.Content
+                        }
+                        else
+                        {
+                            @ActiveStep.Description
+                        }
+                    </div>
+
+                    @* Interaction feedback *@
+
+                    @if (ActiveStep.RequiresInteraction)
+                    {
+                        <div class="guide-status"
+                             data-visible="@(CanContinue ? "true" : "true")"
+                             data-state="@(CanContinue ? "complete" : "waiting")"
+                             aria-live="polite">
+
+                            @if (CanContinue)
+                            {
+                                <span>Interaction completed.</span>
+                            }
+                            else
+                            {
+                                @(ActiveStep.InteractionHint ??
+                                  "Complete this action to continue.")
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(ActiveStep.ValidationMessage))
+                            {
+                                <span>@ActiveStep.ValidationMessage</span>
+                            }
+                        </div>
+                    }
+
+                    @* Navigation *@
+
+                    <div class="guide-actions">
+
+                        <div class="guide-actions__left">
+                            <button type="button"
+                                    class="guide-button guide-button--skip"
+                                    @onclick="DismissGuideAsync">
+                                @SkipLabel
+                            </button>
+                        </div>
+
+                        <div class="guide-actions__right">
+
+                            <button type="button"
+                                    class="guide-button"
+                                    disabled="@IsFirstStep"
+                                    @onclick="PreviousStepAsync">
+                                @BackLabel
+                            </button>
+
+                            @if (IsLastStep)
+                            {
+                                <button type="button"
+                                        class="guide-button guide-button--finish"
+                                        disabled="@(!CanContinue)"
+                                        @onclick="CompleteGuideAsync">
+                                    @FinishLabel
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button"
+                                        class="guide-button guide-button--primary"
+                                        disabled="@(!CanContinue)"
+                                        @onclick="NextStepAsync">
+                                    @ContinueLabel
+                                </button>
+                            }
+
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
 </span>

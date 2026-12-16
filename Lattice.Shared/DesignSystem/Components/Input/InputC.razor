@@ -5,160 +5,146 @@
 @namespace Lattice.Shared.DesignSystem.Components.Input
 
 @inherits Lattice.SDUI.Registry.LatticeInputBase<TValue>
+
 <div class="@RootClass"
      style="@RootStyle"
      data-input
      data-size="@Size.ToString().ToLowerInvariant()"
      data-validation="@EffectiveValidationState.ToString().ToLowerInvariant()">
 
+    @* Label stays outside the footer. *@
     @if (!string.IsNullOrWhiteSpace(Label))
     {
-        <label class="input__label"
-               for="@ResolvedId">
-
+        <label class="input__label" for="@ResolvedId">
             @Label
-
             @if (Required)
             {
-                <span class="input__required"
-                      aria-hidden="true">*</span>
+                <span class="input__required" aria-hidden="true">*</span>
             }
-
         </label>
     }
 
-    <div class="input__surface">
-        
-        @if (LeadingContent is not null)
-        {
-            <div class="input__slot input__slot--leading">
-                @LeadingContent
-            </div>
-        }
+    @* The footer is now the outer surface. *@
+    <div class="@FooterClass"
+         data-type="@FooterVariant"
+         data-input-footer>
 
-        @if (!string.IsNullOrWhiteSpace(LeadingIcon))
-        {
-            <span class="input__leading-icon"
-                  aria-hidden="true">
-                <Icon Name="@LeadingIcon"
-                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
-            </span>
-        }
+        @* Independent input surface. *@
+        <div class="@InputShellClass">
 
-        <input @attributes="AdditionalAttributes"
-               id="@ResolvedId"
-               class="input__control"
-               type="@ResolvedHtmlType"
-               value="@CurrentValueAsString"
-               placeholder="@(Placeholder ?? " ")"
-               disabled="@Disabled"
-               readonly="@ReadOnly"
-               spellcheck="false"
-               autocomplete="off"
-               required="@Required"
-               aria-required="@Required"
-               aria-invalid="@(EffectiveValidationState == InputValidationState.Invalid)"
-               aria-describedby="@DescribedBy"
-               @oninput="HandleInput"/>
-        
-        @if (TrailingContent is not null)
-        {
-            <div class="input__slot input__slot--trailing">
-                @TrailingContent
-            </div>
-        }
+            <div class="input-control">
 
-        @if (CanClear)
-        {
-            <button type="button"
-                    class="input__action"
-                    aria-label="Clear input"
-                    @onclick="ClearValue">
-                <Icon Name="x"
-                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
-
-            </button>
-        }
-
-        @if (Type == InputType.Password)
-        {
-            <button type="button"
-                    class="input__action"
-                    aria-label="@(IsPasswordVisible ? "Hide password" : "Show password")"
-                    aria-pressed="@IsPasswordVisible"
-                    disabled="@Disabled"
-                    @onclick="TogglePasswordVisibility">
-
-                <Icon Name="@(IsPasswordVisible ? "eye-off" : "eye")"
-                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
-
-            </button>
-        }
-        else if (!string.IsNullOrWhiteSpace(TrailingIcon))
-        {
-            <span class="input__trailing-icon"
-                  aria-hidden="true">
-
-                <Icon Name="@TrailingIcon"
-                      Size="@(Size == InputSize.Large ? "18" : Size == InputSize.Medium ? "16" : "14")"/>
-            </span>
-        }
-
-    </div>
-    
-    @if (Type == InputType.Password && ShowPasswordStrength)
-    {
-        <div class="password-strength"
-             aria-live="polite"
-             aria-label="Password strength">
-
-            <div class="password-strength__segments">
-                @for (var segment = 1; segment <= 4; segment++)
+                @if (LeadingContent is not null)
                 {
-                    <div class="@GetPasswordStrengthSegmentClass(segment)"
-                         aria-hidden="true">
+                    <div class="input__slot input__slot--leading">
+                        @LeadingContent
                     </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(LeadingIcon))
+                {
+                    <span class="input__leading-icon" aria-hidden="true">
+                        <Icon Name="@LeadingIcon" Size="@ResolvedIconSize" />
+                    </span>
+                }
+
+                <input @attributes="AdditionalAttributes"
+                       id="@ResolvedId"
+                       class="input__control"
+                       type="@ResolvedHtmlType"
+                       value="@CurrentValueAsString"
+                       placeholder="@(Placeholder ?? " ")"
+                       disabled="@Disabled"
+                       readonly="@ReadOnly"
+                       spellcheck="false"
+                       autocomplete="off"
+                       required="@Required"
+                       aria-required="@Required"
+                       aria-invalid="@(EffectiveValidationState == InputValidationState.Invalid)"
+                       aria-describedby="@DescribedBy"
+                       @oninput="HandleInput" />
+
+                @if (TrailingContent is not null)
+                {
+                    <div class="input__slot input__slot--trailing">
+                        @TrailingContent
+                    </div>
+                }
+
+                @if (CanClear)
+                {
+                    <button type="button"
+                            class="input__action"
+                            aria-label="Clear input"
+                            disabled="@Disabled"
+                            @onclick="ClearValue">
+                        <Icon Name="x" Size="@ResolvedIconSize" />
+                    </button>
+                }
+
+                @if (Type == InputType.Password)
+                {
+                    <button type="button"
+                            class="input__action"
+                            aria-label="@(IsPasswordVisible ? "Hide password" : "Show password")"
+                            aria-pressed="@IsPasswordVisible"
+                            disabled="@Disabled"
+                            @onclick="TogglePasswordVisibility">
+                        <Icon Name="@(IsPasswordVisible ? "eye-off" : "eye")"
+                              Size="@ResolvedIconSize" />
+                    </button>
+                }
+                else if (!string.IsNullOrWhiteSpace(TrailingIcon))
+                {
+                    <span class="input__trailing-icon" aria-hidden="true">
+                        <Icon Name="@TrailingIcon" Size="@ResolvedIconSize" />
+                    </span>
                 }
             </div>
         </div>
-    }
 
-    @if (!string.IsNullOrWhiteSpace(EffectiveValidationMessage))
-    {
-        <div id="@ValidationMessageId"
-             class="input__feedback input__feedback--validation"
-             role="alert">
+        @* Contextual footer content. *@
+        @if (ShowFooterContent)
+        {
+            <div class="footer-content"
+                 id="@FooterContentId"
+                 aria-live="polite">
 
-            @EffectiveValidationMessage
-
-        </div>
-    }
-    else if (!string.IsNullOrWhiteSpace(HelperText))
-    {
-        <div id="@HelperTextId"
-             class="input__feedback input__feedback--helper">
-
-            @HelperText
-
-        </div>
-    }
-    
-    @if (Requirements.Count > 0)
-    {
-        <div class="input__requirements"
-             aria-live="polite">
-
-            @foreach (var requirement in Requirements)
-            {
-                <div @key="requirement.Id"
-                     class="@GetRequirementClass(requirement)">
-
-                    @requirement.Label
-
+                <div class="footer-icon" aria-hidden="true">
+                    <Icon Name="@ResolvedFooterIcon" Size="14" />
                 </div>
-            }
 
-        </div>
-    }
+                <div class="footer-body">
 
+                    @if (!string.IsNullOrWhiteSpace(ResolvedFooterTitle))
+                    {
+                        <div class="footer-title">
+                            @ResolvedFooterTitle
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(ResolvedFooterDescription))
+                    {
+                        <div class="footer-description"
+                             id="@FooterDescriptionId">
+                            @ResolvedFooterDescription
+                        </div>
+                    }
+
+                    @if (Requirements.Count > 0)
+                    {
+                        <div class="requirements">
+                            @foreach (var requirement in Requirements)
+                            {
+                                <div @key="requirement.Id"
+                                     class="@GetRequirementClass(requirement)">
+                                    <span>@requirement.Label</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
 </div>

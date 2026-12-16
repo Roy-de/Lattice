@@ -1,45 +1,79 @@
 ﻿
-.slider {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+/* =========================================================
+   SLIDER ROOT
+   ========================================================= */
 
-    width: 360px;
+.slider {
+    --slider-track-height: 42px;
+    --slider-track-radius: 9999px;
+
+    --slider-track-background: var(--surface-secondary);
+    --slider-track-border: var(--border-secondary, transparent);
+
+    --slider-fill-background: var(--content-primary);
+
+    --slider-thumb-width: 2px;
+    --slider-thumb-height: 19px;
+    --slider-thumb-radius: 2px;
+    --slider-thumb-background: var(--content-tertiary);
+
+    --slider-tick-background: var(--content-primary);
+
+    position: relative;
+    display: block;
+
+    width: min(420px, 100%);
     min-width: 200px;
-    max-width: 360px;
 
     color: var(--text-primary);
+    box-sizing: border-box;
 }
+
+.slider *,
+.slider *::before,
+.slider *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SHAPES
+   ========================================================= */
+
+.slider--round {
+    --slider-track-radius: 50%;
+}
+
+.slider--rounded {
+    --slider-track-radius: 12px;
+}
+
+.slider--pill {
+    --slider-track-radius: 9999px;
+}
+
+.slider--square {
+    --slider-track-radius: 0;
+}
+
+/* =========================================================
+   WIDTH
+   ========================================================= */
 
 .slider--full-width {
     width: 100%;
-    max-width: none;
 }
 
-.slider--dragging .slider__thumb {
-    transition: none;
-}
+/* =========================================================
+   CONTROL LAYOUT
+   ========================================================= */
 
-.slider--vertical .slider__track {
-    width: 48px;
-    height: 240px;
-    min-height: 240px;
-    max-height: none;
-}
+.slider__control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 
-.slider--vertical .slider__thumb {
     width: 100%;
-    height: 48px;
-}
-
-.slider--disabled .slider__track {
-    cursor: not-allowed;
-}
-
-.slider--readonly .slider__track {
-    cursor: default;
+    min-width: 0;
 }
 
 /* =========================================================
@@ -48,150 +82,159 @@
 
 .slider__track {
     position: relative;
+
     display: flex;
     align-items: center;
 
-    width: 100%;
-    height: 48px;
-    min-height: 48px;
-    max-height: 56px;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--slider-track-height);
 
-    background: var(--surface-secondary);
-    border: 1px solid transparent;
-    border-radius: 8px;
+    padding: 0 15px;
+    margin: 0;
 
-    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--slider-track-background);
+    border: 1px solid var(--slider-track-border);
+    border-radius: var(--slider-track-radius);
+
+    box-shadow:
+            inset 0 1px 2px rgb(0 0 0 / 3%),
+            0 1px 2px rgb(0 0 0 / 2%);
+
+    cursor: ew-resize;
     touch-action: none;
     user-select: none;
 
-    overflow: hidden;
     outline: none;
 
     transition:
-            border-color 100ms ease,
-            box-shadow 100ms ease;
+            border-color 120ms ease,
+            box-shadow 120ms ease,
+            background-color 120ms ease;
 }
 
-.slider__track-container {
-    position: relative;
-    flex: 1 1 auto;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    padding-bottom: 10px;
+.slider__track:focus-visible {
+    outline: 2px solid var(--border-focus, var(--content-tertiary));
+    outline-offset: 4px;
 }
-
-.slider__markers {
-    --marker-inset: 16px;
-
-    position: absolute;
-    bottom: 0;
-    /*left: var(--marker-inset);*/
-
-    width: 100%;
-    height: 6px;
-
-    pointer-events: none;
-}
-
-.slider__marker {
-    position: absolute;
-    top: 0;
-
-    width: 2px;
-    height: 6px;
-
-    background: var(--content-tertiary);
-    border-radius: 12px;
-
-    transform: translateX(-50%);
-}
-
-.slider--vertical .slider__track-container {
-    flex: 0 0 auto;
-    width: 58px;
-    height: 240px;
-    min-width: 58px;
-    box-sizing: border-box;
-    padding: 0 10px 0 0;
-}
-
-.slider--vertical .slider__markers {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: auto;
-
-    width: 6px;
-    height: 100%;
-}
-
-.slider--vertical .slider__marker {
-    top: auto;
-    left: 0;
-
-    width: 6px;
-    height: 2px;
-
-    transform: translateY(50%);
-}
-
 
 /* =========================================================
    FILL
    ========================================================= */
 
 .slider__fill {
-
     position: absolute;
-    top: 0;
-    bottom: 0;
+    inset: 0 auto 0 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    width: var(--progress, 34%);
 
-    width: 0;
-    height: 100%;
+    background: var(--slider-fill-background);
+    border-radius: 2px;
 
-    background: var(--content-tertiary);
-    border-radius: inherit;
-
-    overflow: hidden;
     pointer-events: none;
+    z-index: 1;
 
     transition: width 100ms ease;
 }
 
-.slider--vertical .slider__fill {
-    top: auto;
-    right: 0;
-    bottom: 16px;
-    left: 0;
-
-    width: 100%;
-    height: 0;
-
-    transition: height 100ms ease;
-}
-
 /* =========================================================
-   CONTENT
+   TICKS
    ========================================================= */
 
-.slider__content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
+.slider__ticks {
+    position: absolute;
+    inset: 0 15px;
 
-    width: 100%;
-    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    pointer-events: none;
+    z-index: 2;
 }
 
+.slider__tick {
+    display: block;
+    flex: 0 0 auto;
+
+    width: 1px;
+    height: 8px;
+
+    background: var(--slider-tick-background);
+    border-radius: 2px;
+
+    opacity: 0.65;
+}
+
+.slider__tick:nth-child(even) {
+    height: 5px;
+    opacity: 0.4;
+}
 
 /* =========================================================
-   VALUE
+   THUMB
+   ========================================================= */
+
+.slider__thumb {
+    position: absolute;
+
+    top: 50%;
+    left: var(--progress, 34%);
+
+    width: var(--slider-thumb-width);
+    height: var(--slider-thumb-height);
+
+    background: var(--slider-thumb-background);
+    border-radius: var(--slider-thumb-radius);
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    z-index: 3;
+
+    transition:
+            height 160ms cubic-bezier(.16, 1, .3, 1),
+            background-color 160ms ease;
+}
+
+.slider__track:hover .slider__thumb {
+    height: 23px;
+}
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.slider__label {
+    position: relative;
+    z-index: 4;
+
+    display: inline-block;
+    flex: 0 1 auto;
+
+    min-width: 0;
+
+    color: var(--content-secondary, var(--text-primary));
+
+    font-family: var(--body-font-family, inherit);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   VALUE - OUTSIDE TRACK
    ========================================================= */
 
 .slider__value {
@@ -200,7 +243,8 @@
     justify-content: flex-end;
 
     flex: 0 0 auto;
-    min-width: 48px;
+
+    min-width: 52px;
 
     color: var(--text-primary);
 
@@ -215,51 +259,112 @@
     white-space: nowrap;
 }
 
-
 /* =========================================================
-   THUMB
+   INLINE EDITOR
    ========================================================= */
 
-.slider__thumb {
+.slider__editor {
     position: absolute;
-    top: 0;
-    left: 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: 50%;
+    right: 10px;
+    z-index: 5;
 
-    width: 3px;
-    height: 100%;
+    width: 65px;
+    height: 27px;
 
-    pointer-events: none;
-    z-index: 2;
+    padding: 0 5px;
+    margin: 0;
 
-    transition: left 100ms ease;
+    color: var(--text-primary);
+    background: var(--surface-primary);
+
+    border: 1px solid var(--border-secondary);
+    border-radius: 5px;
+
+    outline: none;
+
+    font-family: var(--number-md-font-family);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+
+    transform: translateY(-50%);
+
+    appearance: textfield;
+    -moz-appearance: textfield;
 }
 
+.slider__editor::-webkit-inner-spin-button,
+.slider__editor::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.slider__editor:focus {
+    border-color: var(--border-focus, var(--content-tertiary));
+
+    box-shadow:
+            0 0 0 2px var(--focus-ring, rgb(0 0 0 / 8%));
+}
+
+.slider__editor[hidden] {
+    display: none;
+}
 
 /* =========================================================
-   GRIP
+   DRAGGING
    ========================================================= */
 
+.slider__track[data-dragging="true"] {
+    cursor: grabbing;
+}
+
+.slider__track[data-dragging="true"] .slider__thumb {
+    height: 25px;
+    background: var(--text-primary);
+
+    transition:
+            height 100ms ease,
+            background-color 100ms ease;
+}
+
+.slider__track[data-dragging="true"] .slider__fill {
+    transition: none;
+}
+
+/* =========================================================
+   DISABLED
+   ========================================================= */
 
 .slider--disabled {
     opacity: 0.45;
-    pointer-events: none;
 }
 
-.slider--readonly {
+.slider--disabled .slider__track {
+    cursor: not-allowed;
+    touch-action: auto;
+}
+
+/* =========================================================
+   READ ONLY
+   ========================================================= */
+
+.slider--readonly .slider__track {
     cursor: default;
+    touch-action: auto;
 }
 
-.slider--vertical {
-    width: 48px;
-    min-width: 48px;
-    height: 240px;
-}
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
 
-.slider__track:focus-visible {
-    outline: 2px solid var(--content-tertiary);
-    outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+    .slider__track,
+    .slider__fill,
+    .slider__thumb,
+    .slider__editor {
+        transition: none !important;
+    }
 }

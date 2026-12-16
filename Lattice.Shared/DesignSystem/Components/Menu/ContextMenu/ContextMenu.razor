@@ -28,18 +28,36 @@
         </span>
     }
 
-    @if (IsOpen)
-    {
-        <div @ref="_menuElement"
-             class="context-menu__surface"
-             role="menu"
-             tabindex="-1"
-             aria-label="@AriaLabel"
-             aria-orientation="vertical">
+    <div @ref="_menuElement"
+         class="@SurfaceClass"
+         role="menu"
+         tabindex="-1"
+         aria-label="@AriaLabel"
+         aria-orientation="vertical"
+         aria-hidden="@(!IsOpen)">
 
-            @ChildContent
+        @if (HeaderContent is not null)
+        {
+            <div class="context-menu__card context-menu__header"
+                 role="presentation">
+                @HeaderContent
+            </div>
+        }
 
-        </div>
-    }
+        @if (ChildContent is not null)
+        {
+            <div class="context-menu__card context-menu__navigation">
+                @ChildContent
+            </div>
+        }
+
+        @if (FooterContent is not null)
+        {
+            <div class="context-menu__card context-menu__footer"
+                 role="presentation">
+                @FooterContent
+            </div>
+        }
+    </div>
 
 </div>

@@ -45,6 +45,13 @@ public partial class ContextMenu : LatticeComponentBase, IAsyncDisposable
 
     [Parameter, LatticeParameter("Renders the context menu's items.")]
     public RenderFragment? ChildContent { get; set; }
+    [Parameter, LatticeParameter(
+         "Renders content in the context menu's header card.")]
+    public RenderFragment? HeaderContent { get; set; }
+
+    [Parameter, LatticeParameter(
+         "Renders content in the context menu's footer card.")]
+    public RenderFragment? FooterContent { get; set; }
 
     // Visibility
 
@@ -98,6 +105,11 @@ public partial class ContextMenu : LatticeComponentBase, IAsyncDisposable
         Disabled ? "context-menu--disabled" : null,
         Class
     }.Where(x => !string.IsNullOrWhiteSpace(x)));
+    
+    private string SurfaceClass =>
+        IsOpen
+            ? "context-menu__surface is-open"
+            : "context-menu__surface";
 
     private string RootStyle => Style ?? string.Empty;
 

@@ -1,29 +1,29 @@
-﻿using System.Globalization;
+﻿
+using System.Globalization;
 using Lattice.SDUI.Registry;
 using Lattice.Shared.DesignSystem.Components.Slider.Model;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 
 namespace Lattice.Shared.DesignSystem.Components.Slider;
 
-[Lattice.SDUI.Registry.LatticeComponent(
+[LatticeComponent(
     Name = "Slider",
-    Description = "Selects a numeric value within a defined range.",
+    Description = "Selects and precisely adjusts a numeric value within a defined range.",
     Category = "Forms",
     Icon = "sliders-horizontal")]
 public partial class Slider : LatticeComponentBase, IAsyncDisposable
 {
     private ElementReference _trackElement;
-    private ElementReference _fillElement;
-    private ElementReference _thumbElement;
-
+    private ElementReference _editorElement;
     private IJSObjectReference? _jsModule;
     private DotNetObjectReference<Slider>? _dotNetReference;
 
     private int _sliderId;
+
     private double _currentValue;
     private double _lastParameterValue;
+
     private bool _hasInitialized;
     private bool _isAttached;
     private bool _disposed;
@@ -31,7 +31,9 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
     [Inject]
     private IJSRuntime JS { get; set; } = default!;
 
-    // Value
+    // =========================================================
+    // VALUE
+    // =========================================================
 
     [Parameter, LatticeParameter("Sets the slider's current numeric value.")]
     public double Value { get; set; }
@@ -48,9 +50,14 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
     [Parameter, LatticeParameter("Sets the increment between selectable values.")]
     public double Step { get; set; } = 1;
 
-    // Appearance
+    // =========================================================
+    // APPEARANCE
+    // =========================================================
 
-    [Parameter, LatticeParameter("Sets the slider label.")]
+    [Parameter, LatticeParameter("Sets the shape of the slider track.")]
+    public SliderShape Shape { get; set; } = SliderShape.Pill;
+
+    [Parameter, LatticeParameter("Sets the slider label displayed inside the track.")]
     public string? Label { get; set; }
 
     [Parameter, LatticeParameter("Adds CSS classes to the slider.")]
@@ -62,13 +69,12 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
     [Parameter, LatticeParameter("Determines whether the current value is displayed.")]
     public bool ShowValue { get; set; } = true;
 
-    [Parameter, LatticeParameter("Determines whether the slider thumb grip is displayed.")]
-    public bool ShowGrip { get; set; } = true;
-
     [Parameter, LatticeParameter("Sets the numeric format used to display the value.")]
     public string ValueFormat { get; set; } = "0";
 
-    // Behavior
+    // =========================================================
+    // BEHAVIOR
+    // =========================================================
 
     [Parameter, LatticeParameter("Prevents the slider value from being changed.")]
     public bool Disabled { get; set; }
@@ -82,85 +88,32 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
     [Parameter, LatticeParameter("Sets whether the slider is horizontal or vertical.")]
     public SliderOrientation Orientation { get; set; }
         = SliderOrientation.Horizontal;
-    
-    [Parameter, LatticeParameter("Determines whether markers are shown at step values.")]
-    public bool ShowStepMarkers { get; set; } = true;
+
+    // =========================================================
+    // ADDITIONAL ATTRIBUTES
+    // =========================================================
 
     [Parameter(CaptureUnmatchedValues = true)]
     [LatticeParameter("Passes unmatched attributes to the slider root element.")]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
-    // Computed state
-
-    private double Percentage
-    {
-        get
-        {
-            if (Max <= Min)
-                return 0;
-
-            return Math.Clamp(
-                ((_currentValue - Min) / (Max - Min)) * 100,
-                0,
-                100);
-        }
-    }
-    
-    private IReadOnlyList<double> StepMarkerValues
-    {
-        get
-        {
-            if (Max <= Min || Step <= 0)
-                return Array.Empty<double>();
-
-            var stepCount = (int)Math.Floor((Max - Min) / Step);
-
-            var markers = Enumerable
-                .Range(0, stepCount + 1)
-                .Select(index => Min + index * Step)
-                .ToList();
-
-            // Include Max even when the range is not evenly divisible by Step.
-            if (markers.Count == 0 || markers[^1] < Max)
-                markers.Add(Max);
-
-            return markers;
-        }
-    }
-
-    private string GetMarkerStyle(double value)
-    {
-        var percentage = Max <= Min
-            ? 0
-            : Math.Clamp((value - Min) / (Max - Min) * 100, 0, 100);
-
-        var position = percentage.ToString(
-            "0.###",
-            CultureInfo.InvariantCulture);
-
-        return Orientation == SliderOrientation.Horizontal
-            ? $"left: {position}%;"
-            : $"bottom: {position}%;";
-    }
+    // =========================================================
+    // COMPUTED STATE
+    // =========================================================
 
     private string FormattedValue =>
-        _currentValue.ToString(ValueFormat, CultureInfo.InvariantCulture);
+        _currentValue.ToString(
+            ValueFormat,
+            CultureInfo.InvariantCulture);
 
-    private string FillStyle =>
-        Orientation == SliderOrientation.Horizontal
-            ? $"width: calc((100% - 32px) * {Percentage.ToString("0.###", CultureInfo.InvariantCulture)} / 100);"
-            : $"height: calc((100% - 32px) * {Percentage.ToString("0.###", CultureInfo.InvariantCulture)} / 100);";
-
-    private string ThumbStyle =>
-        Orientation == SliderOrientation.Horizontal
-            ? $"left: {Percentage.ToString("0.###", CultureInfo.InvariantCulture)}%;"
-            : $"bottom: {Percentage.ToString("0.###", CultureInfo.InvariantCulture)}%;";
+    private string AriaValueText => FormattedValue;
 
     private string RootClass =>
         string.Join(" ", new[]
         {
             "slider",
             $"slider--{Orientation.ToString().ToLowerInvariant()}",
+            $"slider--{Shape.ToString().ToLowerInvariant()}",
             FullWidth ? "slider--full-width" : null,
             Disabled ? "slider--disabled" : null,
             ReadOnly ? "slider--readonly" : null,
@@ -169,25 +122,48 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
 
     private string RootStyle => Style ?? string.Empty;
 
-    private string AriaValueText => FormattedValue;
+    // =========================================================
+    // PARAMETER LIFECYCLE
+    // =========================================================
 
     protected override void OnParametersSet()
     {
+        if (!double.IsFinite(Min) || !double.IsFinite(Max))
+        {
+            throw new InvalidOperationException(
+                "Slider Min and Max must be finite numbers.");
+        }
+
         if (Max < Min)
+        {
             throw new InvalidOperationException(
                 "Slider Max must be greater than or equal to Min.");
+        }
 
-        if (Step <= 0)
+        if (!double.IsFinite(Step) || Step <= 0)
+        {
             throw new InvalidOperationException(
-                "Slider Step must be greater than zero.");
+                "Slider Step must be a finite number greater than zero.");
+        }
+
+        if (!double.IsFinite(Value))
+        {
+            throw new InvalidOperationException(
+                "Slider Value must be a finite number.");
+        }
 
         if (!_hasInitialized || !Value.Equals(_lastParameterValue))
         {
             _currentValue = NormalizeValue(Value);
+
             _lastParameterValue = Value;
             _hasInitialized = true;
         }
     }
+
+    // =========================================================
+    // JAVASCRIPT INITIALIZATION
+    // =========================================================
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -208,13 +184,10 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
             _sliderId = await _jsModule.InvokeAsync<int>(
                 "attach",
                 _trackElement,
-                _fillElement,
-                _thumbElement,
                 _dotNetReference,
                 Min,
                 Max,
                 Step,
-                Orientation.ToString().ToLowerInvariant(),
                 _currentValue,
                 Disabled,
                 ReadOnly);
@@ -229,12 +202,15 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
                 Min,
                 Max,
                 Step,
-                Orientation.ToString().ToLowerInvariant(),
                 _currentValue,
                 Disabled,
                 ReadOnly);
         }
     }
+
+    // =========================================================
+    // VALUE NORMALIZATION
+    // =========================================================
 
     private double NormalizeValue(double value)
     {
@@ -252,6 +228,10 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
         return Math.Clamp(normalized, Min, Max);
     }
 
+    // =========================================================
+    // VALUE UPDATES
+    // =========================================================
+
     private async Task SetValueAsync(double value)
     {
         var normalized = NormalizeValue(value);
@@ -265,34 +245,20 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
     }
 
     [JSInvokable]
-    public Task HandlePointerValue(double value)
+    public Task HandleValueChanged(double value)
     {
         if (Disabled || ReadOnly || _disposed)
+            return Task.CompletedTask;
+
+        if (!double.IsFinite(value))
             return Task.CompletedTask;
 
         return InvokeAsync(() => SetValueAsync(value));
     }
 
-    private async Task HandleKeyDown(KeyboardEventArgs args)
-    {
-        if (Disabled || ReadOnly)
-            return;
-
-        var increment = Step;
-
-        var nextValue = args.Key switch
-        {
-            "ArrowRight" or "ArrowUp" => _currentValue + increment,
-            "ArrowLeft" or "ArrowDown" => _currentValue - increment,
-            "PageUp" => _currentValue + (increment * 10),
-            "PageDown" => _currentValue - (increment * 10),
-            "Home" => Min,
-            "End" => Max,
-            _ => _currentValue
-        };
-
-        await SetValueAsync(nextValue);
-    }
+    // =========================================================
+    // DISPOSAL
+    // =========================================================
 
     public async ValueTask DisposeAsync()
     {
@@ -307,7 +273,9 @@ public partial class Slider : LatticeComponentBase, IAsyncDisposable
             {
                 if (_isAttached)
                 {
-                    await _jsModule.InvokeVoidAsync("detach", _sliderId);
+                    await _jsModule.InvokeVoidAsync(
+                        "detach",
+                        _sliderId);
                 }
 
                 await _jsModule.DisposeAsync();

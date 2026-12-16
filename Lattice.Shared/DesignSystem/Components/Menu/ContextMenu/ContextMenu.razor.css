@@ -1,18 +1,101 @@
-﻿/* =========================================================
+﻿/*
+
+!* =========================================================
+   CONTEXT MENU TOKENS
+   ========================================================= *!
+
+:root {
+    --context-menu-background: #F2F3F5;
+
+    --context-menu-card-background: #FFFFFF;
+    --context-menu-card-border: #E5E7EB;
+
+    --context-menu-text: #18181B;
+    --context-menu-text-secondary: #71717A;
+    --context-menu-icon: #52525B;
+
+    --context-menu-item-hover: #F4F4F6;
+    --context-menu-item-active: #F3F4F6;
+
+    --context-menu-divider: #ECEEF0;
+
+    --context-menu-badge-background: #DCFCE7;
+    --context-menu-badge-color: #15803D;
+
+    --context-menu-switch-background: #E4E4E7;
+    --context-menu-switch-thumb: #FFFFFF;
+    --context-menu-switch-active: #3D8055;
+
+    --context-menu-logout-background: #F9FAFB;
+    --context-menu-logout-border: #E5E7EB;
+
+    --context-menu-status: #22C55E;
+
+    --context-menu-radius: 15px;
+    --context-menu-item-radius: 8px;
+
+    --context-menu-gap: 7px;
+    --context-menu-width: 272px;
+
+    --context-menu-duration: 160ms;
+    --context-menu-easing: cubic-bezier(.2, .8, .2, 1);
+}
+
+[data-theme="dark"] {
+    --context-menu-background: #101012;
+
+    --context-menu-card-background: #141416;
+    --context-menu-card-border: #262629;
+
+    --context-menu-card-shadow:
+            0 12px 32px rgb(0 0 0 / 24%),
+            0 2px 8px rgb(0 0 0 / 16%);
+
+    --context-menu-text: #F4F4F5;
+    --context-menu-text-secondary: #8E8E93;
+    --context-menu-icon: #B4B4BA;
+
+    --context-menu-item-hover: #222225;
+    --context-menu-item-active: #222225;
+
+    --context-menu-divider: #242426;
+
+    --context-menu-badge-background: #14361D;
+    --context-menu-badge-color: #4ADE80;
+
+    --context-menu-switch-background: #3F3F46;
+    --context-menu-switch-thumb: #F4F4F5;
+    --context-menu-switch-active: #4ADE80;
+
+    --context-menu-logout-background: #1F1F22;
+    --context-menu-logout-border: #2E2E32;
+
+    --context-menu-status: #4ADE80;
+}
+*/
+
+
+/* =========================================================
    ROOT
    ========================================================= */
 
 .context-menu {
     display: contents;
+    --context-menu-radius: 12px;
+    --context-menu-item-radius: 8px;
+
+    --context-menu-gap: 7px;
+    --context-menu-width: 272px;
+
+    --context-menu-duration: 160ms;
+    --context-menu-easing: cubic-bezier(.2, .8, .2, 1);
+    --context-menu-card-shadow:
+            0 8px 24px rgb(24 24 27 / 5%);
 }
 
 .context-menu--disabled {
     pointer-events: none;
 }
-
-/* =========================================================
-   TRIGGER
-   ========================================================= */
 
 .context-menu__trigger {
     display: inline-flex;
@@ -24,8 +107,9 @@
     display: contents;
 }
 
+
 /* =========================================================
-   MENU SURFACE
+   SURFACE
    ========================================================= */
 
 .context-menu__surface {
@@ -35,40 +119,386 @@
     display: flex;
     flex-direction: column;
 
-    width: max-content;
-    min-width: 180px;
-    max-width: min(320px, calc(100vw - 16px));
+    width: var(--context-menu-width);
+    max-width: min(340px, calc(100vw - 16px));
     max-height: calc(100dvh - 16px);
 
     padding: 6px;
-    gap: 2px;
+    gap: var(--context-menu-gap);
 
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: visible;
 
-    background: var(--surface-primary);
-    border: 1px solid var(--border-default);
-    border-radius: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
 
-    color: var(--text-primary);
-
-    box-shadow: 0 8px 28px rgb(0 0 0 / 12%);
+    color: var(--context-menu-text);
 
     visibility: hidden;
 
     transform-origin: top left;
-    animation: context-menu-enter 100ms ease-out;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(5px) scale(.985);
+
+    transition:
+            opacity var(--context-menu-duration) var(--context-menu-easing),
+            transform var(--context-menu-duration) var(--context-menu-easing),
+            visibility 0s linear var(--context-menu-duration);
+
+    animation:
+            context-menu-enter
+            var(--context-menu-duration)
+            var(--context-menu-easing);
+
     overscroll-behavior: contain;
 }
 
+
 /* =========================================================
-   ANIMATION
+   CARDS
+   ========================================================= */
+
+.context-menu__card {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px;
+
+    background: var(--context-menu-card-background);
+    border: 1px solid var(--context-menu-card-border);
+    border-radius: var(--context-menu-radius);
+
+    color: var(--context-menu-text);
+
+    box-shadow: var(--context-menu-card-shadow);
+
+    transition:
+            background-color 180ms ease,
+            border-color 180ms ease;
+}
+
+
+/* =========================================================
+   PROFILE CARD
+   ========================================================= */
+
+.context-menu__header {
+    padding: 0;
+}
+
+.context-menu__profile {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    min-height: 66px;
+    padding: 12px;
+}
+
+.context-menu__avatar {
+    position: relative;
+
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+
+    background: var(--context-menu-item-active);
+    color: var(--context-menu-text);
+
+    font-weight: 600;
+}
+
+.context-menu__avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.context-menu__avatar-status {
+    position: absolute;
+
+    right: -2px;
+    bottom: -2px;
+
+    width: 10px;
+    height: 10px;
+
+    border: 2px solid var(--context-menu-card-background);
+    border-radius: 50%;
+
+    background: var(--context-menu-status);
+}
+
+.context-menu__profile-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 4px;
+}
+
+.context-menu__profile-name {
+    overflow: hidden;
+
+    color: var(--context-menu-text);
+
+    font-weight: 700;
+    line-height: 1.1;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.context-menu__profile-email {
+    overflow: hidden;
+
+    color: var(--context-menu-text-secondary);
+
+    line-height: 1.2;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   NAVIGATION CARD
+   ========================================================= */
+
+.context-menu__navigation {
+    display: flex;
+    flex-direction: column;
+
+    padding: 4px;
+    gap: 2px;
+}
+
+
+/* =========================================================
+   MENU OPTIONS
+   ========================================================= */
+
+.context-menu__navigation .menuoption {
+    width: 100%;
+    min-width: 0;
+
+    border-radius: var(--context-menu-item-radius);
+
+    color: var(--context-menu-text);
+}
+
+.context-menu__navigation .menuoption--subtle {
+    background: transparent;
+}
+
+.context-menu__navigation .menuoption--subtle:hover,
+.context-menu__navigation .menuoption--subtle.is-selected,
+.context-menu__navigation .menuoption--subtle.is-current {
+    background: var(--context-menu-item-hover);
+}
+
+.context-menu__navigation .menuoption__leading {
+    color: var(--context-menu-icon);
+}
+
+.context-menu__navigation .menuoption__description {
+    color: var(--context-menu-text-secondary);
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.context-menu__divider {
+    width: auto;
+    height: 1px;
+    flex: 0 0 1px;
+
+    margin: 6px 5px;
+
+    background: var(--context-menu-divider);
+}
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.context-menu__navigation .menuoption__badge {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.context-menu__navigation .menuoption__badge--success {
+    padding: 4px 7px;
+
+    border-radius: 6px;
+
+    background: var(--context-menu-badge-background);
+    color: var(--context-menu-badge-color);
+}
+
+
+/* =========================================================
+   THEME SWITCH
+   ========================================================= */
+
+.context-menu__switch {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 30px;
+    height: 17px;
+
+    padding: 2px;
+
+    border-radius: 999px;
+
+    background: var(--context-menu-switch-background);
+
+    transition:
+            background-color 160ms ease;
+}
+
+.context-menu__switch-thumb {
+    display: block;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: var(--context-menu-switch-thumb);
+
+    box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+
+    transform: translateX(0);
+
+    transition:
+            transform 160ms var(--context-menu-easing);
+}
+
+.context-menu__switch[aria-checked="true"] {
+    background: var(--context-menu-switch-active);
+}
+
+.context-menu__switch[aria-checked="true"],
+.context-menu__switch-thumb {
+    transform: translateX(13px);
+}
+
+
+/* =========================================================
+   FOOTER CARD
+   ========================================================= */
+
+.context-menu__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding: 11px;
+}
+
+.context-menu__footer-meta {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 4px;
+}
+
+.context-menu__footer-name {
+    color: var(--context-menu-text);
+    font-weight: 700;
+}
+
+.context-menu__footer-version {
+    color: var(--context-menu-text-secondary);
+}
+
+.context-menu__surface.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+
+    transition-delay: 0s, 0s, 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .context-menu__surface {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.context-menu__logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 32px;
+    padding: 0 9px;
+
+    border: 1px solid var(--context-menu-logout-border);
+    border-radius: 8px;
+
+    background: var(--context-menu-logout-background);
+    color: var(--context-menu-text);
+
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+            background-color 120ms ease,
+            border-color 120ms ease;
+}
+
+.context-menu__logout:hover {
+    background: var(--context-menu-item-hover);
+}
+
+
+/* =========================================================
+   MOTION
    ========================================================= */
 
 @keyframes context-menu-enter {
     from {
         opacity: 0;
-        transform: translateY(-3px) scale(0.98);
+        transform: translateY(5px) scale(.985);
     }
 
     to {
@@ -77,8 +507,20 @@
     }
 }
 
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.context-menu__surface :focus-visible {
+    outline: 2px solid var(--context-menu-switch-active);
+    outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .context-menu__surface {
+    .context-menu__surface,
+    .context-menu__surface * {
         animation: none;
+        transition: none;
     }
 }

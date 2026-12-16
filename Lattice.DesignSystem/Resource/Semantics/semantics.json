@@ -408,6 +408,27 @@
       }
     },
     {
+      "id": "content.accent",
+      "category": "content",
+      "name": "Tertiary",
+      "description": "Low-emphasis readable content",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "color",
+      "default": {
+        "light": "neutral-2.600",
+        "dark": "neutral-1.600"
+      }
+    },
+    {
       "id": "content.danger",
       "category": "content",
       "name": "Danger",
@@ -4687,6 +4708,383 @@
         "light": "0 8px 18px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08)",
         "dark": "0 8px 18px rgba(0,0,0,0.36), 0 2px 5px rgba(0,0,0,0.24)"
       }
+    },
+    {
+      "id": "context-menu.background",
+      "category": "context-menu",
+      "name": "Menu background",
+      "description": "Base backdrop behind the context menu card.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.50",
+        "dark": "neutral-1.950"
+      }
+    },
+    {
+      "id": "context-menu.card.background",
+      "category": "context-menu",
+      "name": "Card background",
+      "description": "Surface of the context menu card.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.100"
+      }
+    },
+    {
+      "id": "context-menu.card.border",
+      "category": "context-menu",
+      "name": "Card border",
+      "description": "Boundary around the context menu card.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-2.200",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "context-menu.card.shadow",
+      "category": "context-menu",
+      "name": "Card shadow",
+      "description": "Two-layer elevation shadow under the context menu card.",
+      "type": "shadow",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "format": "css-shadow"
+      },
+      "role": "shadow",
+      "default": {
+        "light": "0 8px 24px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03)",
+        "dark": "0 12px 32px rgba(0,0,0,0.24), 0 2px 8px rgba(0,0,0,0.16)"
+      }
+    },
+    {
+      "id": "context-menu.text",
+      "category": "context-menu",
+      "name": "Text",
+      "description": "Primary text of menu items.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.900",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "context-menu.text-secondary",
+      "category": "context-menu",
+      "name": "Secondary text",
+      "description": "Supporting text and metadata in menu items.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-2.600",
+        "dark": "neutral-1.600"
+      }
+    },
+    {
+      "id": "context-menu.icon",
+      "category": "context-menu",
+      "name": "Icon",
+      "description": "Leading icon color in menu items.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-2.700",
+        "dark": "neutral-1.500"
+      }
+    },
+    {
+      "id": "context-menu.item.hover-background",
+      "category": "context-menu",
+      "name": "Item hover background",
+      "description": "Background of a hovered menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.50",
+        "dark": "neutral-1.200"
+      }
+    },
+    {
+      "id": "context-menu.item.active-background",
+      "category": "context-menu",
+      "name": "Item active background",
+      "description": "Background of a pressed or active menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.100",
+        "dark": "neutral-1.200"
+      }
+    },
+    {
+      "id": "context-menu.divider",
+      "category": "context-menu",
+      "name": "Divider",
+      "description": "Separator line between menu groups.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-2.100",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "context-menu.badge.background",
+      "category": "context-menu",
+      "name": "Badge background",
+      "description": "Background of the inline status badge in a menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "success.100",
+        "dark": "success.900"
+      }
+    },
+    {
+      "id": "context-menu.badge.foreground",
+      "category": "context-menu",
+      "name": "Badge foreground",
+      "description": "Text color of the inline status badge in a menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": true
+      },
+      "role": "foreground",
+      "default": {
+        "light": "success.800",
+        "dark": "success.300"
+      }
+    },
+    {
+      "id": "context-menu.switch.track",
+      "category": "context-menu",
+      "name": "Switch track",
+      "description": "Off-state track of an inline switch in a menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.200",
+        "dark": "neutral-1.400"
+      }
+    },
+    {
+      "id": "context-menu.switch.thumb",
+      "category": "context-menu",
+      "name": "Switch thumb",
+      "description": "Thumb of an inline switch in a menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "foreground",
+      "default": {
+        "light": "neutral-1.50",
+        "dark": "neutral-1.50"
+      }
+    },
+    {
+      "id": "context-menu.switch.active-track",
+      "category": "context-menu",
+      "name": "Switch active track",
+      "description": "On-state track of an inline switch in a menu item.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "success.600",
+        "dark": "success.400"
+      }
+    },
+    {
+      "id": "context-menu.logout.background",
+      "category": "context-menu",
+      "name": "Logout background",
+      "description": "Background of the logout affordance row.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "neutral-2.50",
+        "dark": "neutral-1.200"
+      }
+    },
+    {
+      "id": "context-menu.logout.border",
+      "category": "context-menu",
+      "name": "Logout border",
+      "description": "Boundary of the logout affordance row.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "border",
+      "default": {
+        "light": "neutral-2.200",
+        "dark": "neutral-1.300"
+      }
+    },
+    {
+      "id": "context-menu.status",
+      "category": "context-menu",
+      "name": "Status indicator",
+      "description": "Presence/online status indicator color.",
+      "type": "color",
+      "customization": {
+        "policy": "theme-configurable",
+        "userOverridable": false
+      },
+      "constraints": {
+        "required": true,
+        "allowAlpha": false,
+        "requiresContrastValidation": false
+      },
+      "role": "background",
+      "default": {
+        "light": "success.500",
+        "dark": "success.400"
+      }
     }
   ],
   "themes": {
@@ -4707,6 +5105,7 @@
         "content.primary": "tertiary.900",
         "content.secondary": "neutral-2.700",
         "content.tertiary": "secondary.1000",
+        "content.accent": "accent.1000",
         "content.disabled": "neutral-2.400",
         "content.danger": "error.1000",
         "content.inverse": "neutral-1.50",
@@ -4904,7 +5303,25 @@
         "tooltip.background": "neutral-1.900",
         "tooltip.foreground": "neutral-1.50",
         "tooltip.border": "neutral-1.600",
-        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08)"
+        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08)",
+        "context-menu.background": "neutral-4.50",
+        "context-menu.card.background": "neutral-4.50",
+        "context-menu.card.border": "neutral-1.200",
+        "context-menu.card.shadow": "0 8px 24px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03)",
+        "context-menu.text": "neutral-1.900",
+        "context-menu.text-secondary": "neutral-4.600",
+        "context-menu.icon": "neutral-4.700",
+        "context-menu.item.hover-background": "neutral-4.50",
+        "context-menu.item.active-background": "neutral-4.100",
+        "context-menu.divider": "neutral-4.100",
+        "context-menu.badge.background": "success.100",
+        "context-menu.badge.foreground": "success.800",
+        "context-menu.switch.track": "neutral-4.200",
+        "context-menu.switch.thumb": "neutral-4.50",
+        "context-menu.switch.active-track": "success.600",
+        "context-menu.logout.background": "neutral-4.50",
+        "context-menu.logout.border": "neutral-4.200",
+        "context-menu.status": "success.500"
       }
     },
     "dark": {
@@ -4924,6 +5341,7 @@
         "content.primary": "neutral-1.900",
         "content.secondary": "neutral-1.700",
         "content.tertiary": "neutral-1.600",
+        "content.accent": "accent.1000",
         "content.danger": "error.1000",
         "content.disabled": "neutral-1.400",
         "content.inverse": "neutral-1.50",
@@ -5121,7 +5539,25 @@
         "tooltip.background": "neutral-1.900",
         "tooltip.foreground": "neutral-1.50",
         "tooltip.border": "neutral-1.600",
-        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.36), 0 2px 5px rgba(0,0,0,0.24)"
+        "tooltip.shadow": "0 8px 18px rgba(0,0,0,0.36), 0 2px 5px rgba(0,0,0,0.24)",
+        "context-menu.background": "neutral-1.950",
+        "context-menu.card.background": "neutral-1.100",
+        "context-menu.card.border": "neutral-1.300",
+        "context-menu.card.shadow": "0 12px 32px rgba(0,0,0,0.24), 0 2px 8px rgba(0,0,0,0.16)",
+        "context-menu.text": "neutral-1.50",
+        "context-menu.text-secondary": "neutral-1.600",
+        "context-menu.icon": "neutral-1.500",
+        "context-menu.item.hover-background": "neutral-1.200",
+        "context-menu.item.active-background": "neutral-1.200",
+        "context-menu.divider": "neutral-1.300",
+        "context-menu.badge.background": "success.900",
+        "context-menu.badge.foreground": "success.300",
+        "context-menu.switch.track": "neutral-1.400",
+        "context-menu.switch.thumb": "neutral-1.50",
+        "context-menu.switch.active-track": "success.400",
+        "context-menu.logout.background": "neutral-1.200",
+        "context-menu.logout.border": "neutral-1.300",
+        "context-menu.status": "success.400"
       }
     }
   },
