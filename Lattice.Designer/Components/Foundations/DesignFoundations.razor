@@ -1,0 +1,168 @@
+@page "/designer/foundations"
+@using Lattice.DesignSystem.DesignSystem.Colors.Models
+@using Lattice.DesignSystem.DesignSystem.Colors.Models.Services
+@using Lattice.DesignSystem.DesignSystem.Semantics
+@using Lattice.DesignSystem.DesignSystem.Typography
+@using Lattice.DesignSystem.DesignSystem.Typography.Model
+
+<PageTitle>Design foundations · Lattice Designer</PageTitle>
+
+<main class="foundations-page">
+    <header class="foundations-header">
+        <div class="foundations-header__topline">
+            <a class="foundations-back" href="/designer">← Back to Designer</a>
+            <div class="foundations-theme-controls">
+                <label for="foundation-document">Tokens</label>
+                <select id="foundation-document" value="@_selectedDocumentId" @onchange="SelectDocument">
+                    @foreach (var document in _documents)
+                    {
+                        <option value="@document.Id">@document.Name</option>
+                    }
+                </select>
+                <label for="foundation-theme">Color theme</label>
+                <select id="foundation-theme" value="@_selectedTheme" @onchange="SelectColorTheme">
+                    @foreach (var theme in _selectedDocument?.Themes ?? Array.Empty<ColorExplorerTheme>())
+                    {
+                        <option value="@theme.Id">@theme.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <p class="foundations-eyebrow">LATTICE DESIGN SYSTEM</p>
+        <h1>Color &amp; type foundations</h1>
+        <p class="foundations-intro">Explore generated color palettes, semantic color roles, font families, and responsive text styles from the active Design System resources.</p>
+        <nav class="foundations-nav" aria-label="Foundation sections">
+            <a href="#semantic-colors">Semantic colors</a>
+            <a href="#primitive-palettes">Primitive palettes</a>
+            <a href="#typography">Typography</a>
+            <a href="#type-tokens">Typography tokens</a>
+        </nav>
+    </header>
+
+    <section id="semantic-colors" class="foundations-section">
+        <div class="foundations-section__heading">
+            <div><p class="foundations-eyebrow">COLOR ROLES</p><h2>Semantic colors</h2></div>
+            <span class="foundations-count">@_colorTokens.Count tokens</span>
+        </div>
+        <p class="foundations-description">Named roles used by components and application surfaces. Choose a theme above to compare their resolved values.</p>
+        <div class="foundations-search"><label for="foundation-search">Filter tokens</label><input id="foundation-search" value="@_search" @oninput="UpdateSearch" placeholder="Search token name, role, or description" /></div>
+        @if (_selectedDocument is null)
+        {
+            <p class="foundations-empty">No semantic token document is loaded.</p>
+        }
+        else
+        {
+            @foreach (var category in _selectedDocument.Categories)
+            {
+                var tokens = FilteredColorTokens.Where(token => string.Equals(token.Category, category.Id, StringComparison.OrdinalIgnoreCase)).ToList();
+                @if (tokens.Count > 0)
+                {
+                    <div class="foundations-category">
+                        <div class="foundations-category__heading"><h3>@category.Name</h3><p>@category.Description</p></div>
+                        <div class="foundations-token-grid">
+                            @foreach (var token in tokens)
+                            {
+                                <article class="foundations-token-card" @key="token.Id">
+                                    <div class="foundations-token-card__swatch" style="background: @token.CssValue"></div>
+                                    <div class="foundations-token-card__body">
+                                        <div class="foundations-token-card__title"><strong>@token.Name</strong><code>@token.ResolvedValue</code></div>
+                                        <p>@token.Description</p>
+                                        <div class="foundations-token-card__meta"><code>@token.Id</code><span>@token.Role</span></div>
+                                    </div>
+                                </article>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        }
+    </section>
+
+    <section id="primitive-palettes" class="foundations-section">
+        <div class="foundations-section__heading"><div><p class="foundations-eyebrow">COLOR FOUNDATIONS</p><h2>Primitive palettes</h2></div><span class="foundations-count">@_primitiveFamilies.Count families</span></div>
+        <p class="foundations-description">Generated tonal scales built from the active color resource. Each swatch shows its tone number and source value.</p>
+        @foreach (var family in _primitiveFamilies)
+        {
+            <article class="foundations-palette" @key="family.Name">
+                <h3>@Humanize(family.Name)</h3>
+                <div class="foundations-palette__tones">
+                    @foreach (var tone in family.Tones)
+                    {
+                        <div class="foundations-tone" title="@family.Name @tone.Level · @tone.Hex">
+                            <div class="foundations-tone__swatch" style="background: @tone.Hex"></div>
+                            <div><strong>@tone.Level</strong><code>@tone.Hex</code></div>
+                        </div>
+                    }
+                </div>
+            </article>
+        }
+    </section>
+
+    <section id="typography" class="foundations-section">
+        <div class="foundations-section__heading">
+            <div><p class="foundations-eyebrow">TYPE SYSTEM</p><h2>Typography</h2></div>
+            <select aria-label="Typography theme" value="@_selectedFontThemeName" @onchange="args => SelectFontTheme(args)">
+                @foreach (var name in FontInitializer.Themes.Keys.OrderBy(name => name))
+                {
+                    <option value="@name">@name</option>
+                }
+            </select>
+        </div>
+        @if (_fontTheme is not null)
+        {
+            <p class="foundations-description">@_fontTheme.Description</p>
+            <div class="foundations-font-grid">
+                @foreach (var family in _fontTheme.Fonts)
+                {
+                    <article class="foundations-font-card" @key="family.Key">
+                        <div class="foundations-font-card__meta"><h3>@family.Key</h3><span>@(family.Value.Normal?.Variable is null ? "Static weights" : $"Variable {string.Join("–", family.Value.Normal.Variable.Weight)}")</span></div>
+                        <p style="font-family: '@family.Key', sans-serif">Sphinx of black quartz, judge my vow.</p>
+                        <div class="foundations-font-card__weights">
+                            @foreach (var weight in (IEnumerable<string>?)family.Value.Normal?.Static.Keys.OrderBy(weight => weight) ?? Enumerable.Empty<string>())
+                            {
+                                <span style="font-family: '@family.Key', sans-serif; font-weight: @weight">@weight · Aa Bb 123</span>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+            <div class="foundations-type-list">
+                @foreach (var style in _fontTheme.TextStyles.OrderBy(pair => pair.Value.Desktop.Size, SizeComparer.Instance))
+                {
+                    <article class="foundations-type-row" @key="style.Key">
+                        <div class="foundations-type-row__sample" style="font-family: '@style.Value.Family', sans-serif; font-size: @style.Value.Desktop.Size; line-height: @style.Value.Desktop.LineHeight; letter-spacing: @style.Value.Desktop.LetterSpacing; font-weight: @style.Value.Weight">Almost before we knew it</div>
+                        <div class="foundations-type-row__details"><strong>@Humanize(style.Key)</strong><code>@style.Value.Family · @style.Value.Weight</code><code>@style.Value.Desktop.Size / @style.Value.Desktop.LineHeight</code><code>Mobile @style.Value.Mobile.Size / @style.Value.Mobile.LineHeight</code></div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="foundations-empty">No typography theme is loaded.</p>
+        }
+    </section>
+
+    <section id="type-tokens" class="foundations-section">
+        <div class="foundations-section__heading"><div><p class="foundations-eyebrow">SEMANTIC TYPE</p><h2>Typography tokens</h2></div><span class="foundations-count">@_typographyTokens.Count references</span></div>
+        <p class="foundations-description">Semantic typography roles connect application meaning to text styles in the selected typography theme.</p>
+        @if (_typographyTokens.Count == 0)
+        {
+            <p class="foundations-empty">No typography style tokens are defined in this semantic document.</p>
+        }
+        else
+        {
+            <div class="foundations-semantic-type-grid">
+                @foreach (var item in _typographyTokens)
+                {
+                    <article class="foundations-semantic-type" @key="item.Token.Id">
+                        <div><span>@item.Category</span><h3>@Humanize(item.Token.Name)</h3></div>
+                        <p>@item.Token.Description</p>
+                        <code>@item.Token.Id → @item.Reference</code>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <footer class="foundations-footer">Values are read from the Design System color, semantic token, and typography registries.</footer>
+</main>

@@ -10,20 +10,90 @@
      aria-label="@AccessibleTime"
      @attributes="AdditionalAttributes">
 
-    <span class="clock__hours">@Hours</span>
+    @* HOURS *@
+    <span class="clock__segment clock__hours">
+        @foreach (var digit in HourDigits)
+        {
+            <span class="clock__digit" @key="digit.Position">
+
+                @if (digit.PreviousValue is { } previous)
+                {
+                    <span class="clock__value clock__value--outgoing"
+                          aria-hidden="true">
+                        @previous
+                    </span>
+                }
+
+                <span class="clock__value @(digit.PreviousValue.HasValue
+                                              ? "clock__value--incoming"
+                                              : "")">
+                    @digit.Value
+                </span>
+
+            </span>
+        }
+    </span>
 
     <span class="clock__separator" aria-hidden="true">:</span>
 
-    <span class="clock__minutes">@Minutes</span>
+    @* MINUTES *@
+    <span class="clock__segment clock__minutes">
+        @foreach (var digit in MinuteDigits)
+        {
+            <span class="clock__digit" @key="digit.Position">
 
+                @if (digit.PreviousValue is { } previous)
+                {
+                    <span class="clock__value clock__value--outgoing"
+                          aria-hidden="true">
+                        @previous
+                    </span>
+                }
+
+                <span class="clock__value @(digit.PreviousValue.HasValue
+                                              ? "clock__value--incoming"
+                                              : "")">
+                    @digit.Value
+                </span>
+
+            </span>
+        }
+    </span>
+
+    @* SECONDS *@
     @if (ShowSeconds)
     {
         <span class="clock__separator" aria-hidden="true">:</span>
-        <span class="clock__seconds">@Seconds</span>
+
+        <span class="clock__segment clock__seconds">
+            @foreach (var digit in SecondDigits)
+            {
+                <span class="clock__digit" @key="digit.Position">
+
+                    @if (digit.PreviousValue is { } previous)
+                    {
+                        <span class="clock__value clock__value--outgoing"
+                              aria-hidden="true">
+                            @previous
+                        </span>
+                    }
+
+                    <span class="clock__value @(digit.PreviousValue.HasValue
+                                                  ? "clock__value--incoming"
+                                                  : "")">
+                        @digit.Value
+                    </span>
+
+                </span>
+            }
+        </span>
     }
 
+    @* PERIOD *@
     @if (Format == TimeFormat.TwelveHour)
     {
-        <span class="clock__period">@Period</span>
+        <span class="clock__period">
+            @Period
+        </span>
     }
 </div>
