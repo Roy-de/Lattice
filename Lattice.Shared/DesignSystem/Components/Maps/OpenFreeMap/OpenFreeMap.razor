@@ -1,0 +1,41 @@
+@namespace Lattice.Shared.DesignSystem.Components.Maps.OpenFreeMap
+@inherits  Lattice.SDUI.Registry.LatticeComponentBase
+
+<div class="lattice-map @Class" style="@MapStyle" @ref="_mapElement" aria-label="@AccessibleLabel" role="region">
+    <div class="lattice-map__loading" hidden="@_isReady">Loading map…</div>
+    @if (EnableDestinationSearch || EnableCurrentLocation)
+    {
+        <div class="lattice-map__trip-tools">
+            @if (EnableDestinationSearch)
+            {
+                <label class="lattice-map__search-label" for="@_searchId">Destination</label>
+                <input id="@_searchId" class="lattice-map__search" value="@_searchText" @oninput="UpdateSearch" @onkeydown="HandleSearchKeyDown" placeholder="Search for a place" autocomplete="off" />
+                @if (_searchResults.Count > 0)
+                {
+                    <ul class="lattice-map__results" role="listbox" aria-label="Destination suggestions">
+                        @foreach (var result in _searchResults)
+                        {
+                            <li><button type="button" @onclick="() => ChooseDestination(result)">@result.Label</button></li>
+                        }
+                    </ul>
+                }
+            }
+            @if (EnableCurrentLocation)
+            {
+                <button type="button" class="lattice-map__locate" @onclick="LocateMeAsync" disabled="@_isLocating">@(_isLocating ? "Locating…" : "Use my location")</button>
+            }
+            @if (EnableBuildingSelection)
+            {
+                <p class="lattice-map__trip-message">Tilt and zoom in, then select a 3D building to set the destination.</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(_tripMessage))
+            {
+                <p class="lattice-map__trip-message" role="status">@_tripMessage</p>
+            }
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(_error))
+    {
+        <div class="lattice-map__error" role="status">@_error</div>
+    }
+</div>
